@@ -293,15 +293,13 @@ export default function ActivityContent() {
             <Table>
               <TableHead>
                 <tr>
-                  <TableRow>
-                    <TableHeadCell>Time</TableHeadCell>
-                    <TableHeadCell>Source</TableHeadCell>
-                    <TableHeadCell>Change</TableHeadCell>
-                    <TableHeadCell>Who</TableHeadCell>
-                    <TableHeadCell>Via</TableHeadCell>
-                    <TableHeadCell>Result</TableHeadCell>
-                    <TableHeadCell>Objects</TableHeadCell>
-                  </TableRow>
+                  <TableHeadCell>Time</TableHeadCell>
+                  <TableHeadCell>Source</TableHeadCell>
+                  <TableHeadCell>Change</TableHeadCell>
+                  <TableHeadCell>Who</TableHeadCell>
+                  <TableHeadCell>Via</TableHeadCell>
+                  <TableHeadCell>Result</TableHeadCell>
+                  <TableHeadCell>Objects</TableHeadCell>
                 </tr>
               </TableHead>
               <TableBody className="divide-y">
