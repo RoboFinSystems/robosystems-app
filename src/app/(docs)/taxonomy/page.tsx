@@ -40,7 +40,7 @@ export default async function TaxonomyPage() {
 
   return (
     <VocabularyShell crumbs={crumbs}>
-      <PageHeader eyebrow="Taxonomies" title="Framework taxonomies">
+      <PageHeader title="Framework taxonomies">
         <p className="mt-6 text-lg text-gray-400">
           Accounting vocabulary as data: the concepts a chart of accounts is
           mapped onto and a report is tagged with, published as JSON-LD
