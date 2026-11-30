@@ -123,23 +123,15 @@ describe('reading the catalog', () => {
 describe('getVocabularyPaths', () => {
   afterEach(() => vi.mocked(globalThis.fetch).mockReset())
 
-  it('lists every live term, namespace and concept', async () => {
-    vi.mocked(globalThis.fetch).mockImplementation(async (input) => {
-      const url = String(input)
-      if (url.endsWith('/index.json') && url.includes('/rs-gaap/v1/')) {
-        return json({ namespace: 'x', concepts: [{ name: 'Assets' }] })
-      }
-      if (url.includes('/disclosures/')) return json({}, 403)
-      return json(catalog)
-    })
+  it('lists the indexes and the namespaces, and no term or concept page', async () => {
+    vi.mocked(globalThis.fetch).mockResolvedValue(json(catalog))
     await expect(getVocabularyPaths()).resolves.toEqual([
       '/vocab',
-      '/vocab/Fact',
       '/taxonomy',
       '/taxonomy/rs-gaap/v1',
-      '/taxonomy/rs-gaap/v1/Assets',
       '/taxonomy/rs-gaap/disclosures/v1',
     ])
+    expect(globalThis.fetch).toHaveBeenCalledTimes(1)
   })
 
   it('is empty when the catalog cannot be read', async () => {

@@ -229,30 +229,19 @@ export function namespaceOf(
 }
 
 /**
- * Every vocabulary and taxonomy path on this site, for the sitemap. Fails soft to an empty
- * list: a sitemap missing these pages for one revalidation is better than no sitemap.
+ * The vocabulary and taxonomy pages worth a search engine's time: the two indexes and each
+ * namespace. Term pages are left to be found by link, and concept pages are noindex (their
+ * definitions are the source taxonomy's own wording, published in many places), so neither
+ * is listed. Fails soft to an empty list: a sitemap missing these for one revalidation is
+ * better than no sitemap.
  */
 export async function getVocabularyPaths(): Promise<string[]> {
   try {
     const catalog = await getVocabularyCatalog()
-    const listings = await Promise.all(
-      catalog.namespaces.map(async (namespace) => ({
-        namespace,
-        listing: await getNamespaceListing(namespace),
-      }))
-    )
     return [
       VOCAB_BASE_PATH,
-      ...catalog.vocabulary.terms
-        .filter((term) => !term.deprecated)
-        .map((term) => termPath(term.name)),
       TAXONOMY_BASE_PATH,
-      ...listings.flatMap(({ namespace, listing }) => [
-        `/${namespace.path}`,
-        ...(listing?.concepts ?? []).map(
-          (concept) => `/${namespace.path}/${concept.name}`
-        ),
-      ]),
+      ...catalog.namespaces.map((namespace) => `/${namespace.path}`),
     ]
   } catch {
     return []

@@ -79,13 +79,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     })
   }
   const { concept } = loaded.found
-  return publicPageMetadata({
-    path,
-    title: `${concept.label ?? concept.name} (${concept.qname ?? concept.name}) | RoboSystems`,
-    description:
-      concept.documentation ??
-      `${concept.qname ?? concept.name}, an element of the ${concept.package ?? 'RoboSystems'} taxonomy.`,
-  })
+  // A concept page exists so its IRI resolves, not to be found by search: its definition
+  // is the source taxonomy's own wording, which is published in many other places.
+  return {
+    robots: { index: false, follow: true },
+    ...publicPageMetadata({
+      path,
+      title: `${concept.label ?? concept.name} (${concept.qname ?? concept.name}) | RoboSystems`,
+      description:
+        concept.documentation ??
+        `${concept.qname ?? concept.name}, an element of the ${concept.package ?? 'RoboSystems'} taxonomy.`,
+    }),
+  }
 }
 
 function ElementLink({ element }: { element: ElementRef }) {

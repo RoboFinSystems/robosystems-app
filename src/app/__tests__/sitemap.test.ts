@@ -303,23 +303,19 @@ describe('sitemap', () => {
     expect(urls).not.toContain('https://robosystems.ai/register')
   })
 
-  it('lists the vocabulary and taxonomy pages, undated, concepts below their indexes', async () => {
+  it('lists the vocabulary and taxonomy indexes, undated', async () => {
     mockGetAllPosts.mockResolvedValue(posts)
     mockGetVocabularyPaths.mockResolvedValue([
       '/vocab',
-      '/vocab/Fact',
       '/taxonomy',
       '/taxonomy/rs-gaap/v1',
-      '/taxonomy/rs-gaap/v1/Assets',
     ])
     const entries = await sitemap()
     const at = (path: string) =>
       entries.find((e) => e.url === `https://robosystems.ai${path}`)
 
-    expect(at('/vocab')?.priority).toBe(0.7)
-    expect(at('/vocab/Fact')?.priority).toBe(0.4)
-    expect(at('/taxonomy/rs-gaap/v1/Assets')?.priority).toBe(0.4)
-    expect(at('/taxonomy/rs-gaap/v1/Assets')?.lastModified).toBeUndefined()
+    expect(at('/vocab')?.priority).toBe(0.6)
+    expect(at('/taxonomy/rs-gaap/v1')?.lastModified).toBeUndefined()
   })
 
   it('is byte-identical across fetches', async () => {

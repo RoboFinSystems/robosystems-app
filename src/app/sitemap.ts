@@ -108,15 +108,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ].map((entry) => ({ ...entry, changeFrequency: 'monthly' as const }))
     : []
 
-  // The rs: vocabulary and the framework taxonomies: a page per term and per concept, each
-  // at the address its own IRI names. No lastModified, as with the API reference: the
-  // catalog carries no per-term history.
+  // The rs: vocabulary and the framework taxonomies: the two indexes and each namespace.
+  // The term and concept pages they link are not listed (see getVocabularyPaths). No
+  // lastModified: the catalog carries no per-page history.
   const vocabularyPages: MetadataRoute.Sitemap = (
     await getVocabularyPaths()
   ).map((path) => ({
     url: `${baseUrl}${path}`,
     changeFrequency: 'monthly' as const,
-    priority: path.split('/').length > 2 ? 0.4 : 0.7,
+    priority: 0.6,
   }))
 
   // The research portal lives on roboinvestor.ai (its sitemap lists it); /research and
