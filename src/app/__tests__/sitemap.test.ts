@@ -27,6 +27,12 @@ vi.mock('@/lib/graphql', async (importOriginal) => ({
   getGraphqlCatalog: () => mockGetGraphqlCatalog(),
 }))
 
+const mockGetVocabularyPaths = vi.fn()
+vi.mock('@/lib/vocabulary', async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
+  getVocabularyPaths: async () => mockGetVocabularyPaths(),
+}))
+
 import type { DocsCatalog, DocsLayer, DocsPage } from '@/lib/docs'
 import { buildCatalog } from '@/lib/openapi'
 import { PRODUCT_PAGES } from '@/lib/product-pages'
@@ -126,6 +132,7 @@ const posts = [
 describe('sitemap', () => {
   beforeEach(() => {
     mockGetDocsCatalog.mockResolvedValue(null)
+    mockGetVocabularyPaths.mockResolvedValue([])
   })
 
   afterEach(() => {
@@ -294,6 +301,21 @@ describe('sitemap', () => {
     const urls = (await sitemap()).map((e) => e.url)
 
     expect(urls).not.toContain('https://robosystems.ai/register')
+  })
+
+  it('lists the vocabulary and taxonomy indexes, undated', async () => {
+    mockGetAllPosts.mockResolvedValue(posts)
+    mockGetVocabularyPaths.mockResolvedValue([
+      '/vocab',
+      '/taxonomy',
+      '/taxonomy/rs-gaap/v1',
+    ])
+    const entries = await sitemap()
+    const at = (path: string) =>
+      entries.find((e) => e.url === `https://robosystems.ai${path}`)
+
+    expect(at('/vocab')?.priority).toBe(0.6)
+    expect(at('/taxonomy/rs-gaap/v1')?.lastModified).toBeUndefined()
   })
 
   it('is byte-identical across fetches', async () => {

@@ -1,5 +1,10 @@
 import { DOCS_SITE, getDocsCatalog, getDocsNav } from '@/lib/docs'
 import { publicPageMetadata } from '@/lib/site'
+import {
+  TAXONOMY_BASE_PATH,
+  VOCAB_BASE_PATH,
+  isVocabularyPublished,
+} from '@/lib/vocabulary'
 import { orBuildFallback } from '@robosystems/core/docs/catalog'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -78,6 +83,23 @@ const REFERENCE_DOORS: Door[] = [
   },
 ]
 
+// The model itself, for a reader who wants the definitions and not a way to call them.
+// Shown only once the vocabulary catalog is published, so neither door is a 404.
+const VOCABULARY_DOORS: Door[] = [
+  {
+    title: 'Vocabulary',
+    href: VOCAB_BASE_PATH,
+    body: 'Every class and property that reports and framework packages are written in, from a taxonomy element and a fact to the ledger lines behind it.',
+    external: false,
+  },
+  {
+    title: 'Taxonomies',
+    href: TAXONOMY_BASE_PATH,
+    body: 'The reporting concepts a ledger is mapped onto and a report is tagged with: each with its definition, its place in the statements, and its references.',
+    external: false,
+  },
+]
+
 function DoorGrid({ doors }: { doors: Door[] }) {
   const className =
     'group block rounded-xl border border-gray-800 bg-gray-900/50 p-6 transition-all hover:border-cyan-500/50 hover:bg-gray-900/70'
@@ -113,6 +135,9 @@ export default async function DocsLandingPage() {
   const hasGuides = !!guides && guides.ordered.length > 0
   const hasProductDocs = (site: string) =>
     !!catalog && !!getDocsNav(catalog, site, 'product')?.ordered.length
+  const referenceDoors = (await isVocabularyPublished())
+    ? [...REFERENCE_DOORS, ...VOCABULARY_DOORS]
+    : REFERENCE_DOORS
   const guideDoors = GUIDE_DOORS.filter(
     (door) => !door.productSite || hasProductDocs(door.productSite)
   )
@@ -143,7 +168,7 @@ export default async function DocsLandingPage() {
         <h2 className="font-heading mb-6 text-2xl font-bold text-white">
           Reference
         </h2>
-        <DoorGrid doors={REFERENCE_DOORS} />
+        <DoorGrid doors={referenceDoors} />
       </section>
 
       {guides && hasGuides && (
