@@ -1,4 +1,5 @@
 import {
+  Attribution,
   Mono,
   PageHeader,
   Section,
@@ -137,6 +138,7 @@ export default async function TaxonomyPage() {
           </div>
         </Section>
       ))}
+      <Attribution notices={catalog.notices ?? []} />
     </VocabularyShell>
   )
 }

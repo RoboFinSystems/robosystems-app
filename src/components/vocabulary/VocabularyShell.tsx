@@ -1,5 +1,5 @@
 import type { Crumb } from '@/components/docs/DocsJsonLd'
-import { SITE_ORIGIN } from '@/lib/vocabulary'
+import { SITE_ORIGIN, type FrameworkNotice } from '@/lib/vocabulary'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 
@@ -215,5 +215,32 @@ export function SourceLinks({
         </li>
       ))}
     </ul>
+  )
+}
+
+/**
+ * What a published taxonomy derives from, in its publisher's words, with the full notice
+ * one link away. Shown once, on the taxonomy index.
+ */
+export function Attribution({ notices }: { notices: FrameworkNotice[] }) {
+  if (notices.length === 0) return null
+  return (
+    <footer
+      aria-label="Attribution"
+      className="mt-16 border-t border-gray-800 pt-6 text-xs leading-relaxed text-gray-500"
+    >
+      {notices.map((notice) => (
+        <div key={notice.framework} className="space-y-2">
+          {notice.summary.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+          <p>
+            <a href={notice.file} className="text-cyan-400 hover:text-cyan-300">
+              Read the full notice
+            </a>
+          </p>
+        </div>
+      ))}
+    </footer>
   )
 }

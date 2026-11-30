@@ -86,6 +86,16 @@ export interface PackageSummary {
   file: string
 }
 
+/**
+ * A framework's attribution: what it is derived from, in the publisher's own words, and
+ * the full notice (which quotes the upstream taxonomy's terms) as a file.
+ */
+export interface FrameworkNotice {
+  framework: string
+  summary: string[]
+  file: string
+}
+
 export interface VocabularyCatalog {
   digest: string
   schema_version: number
@@ -98,6 +108,7 @@ export interface VocabularyCatalog {
   }
   namespaces: NamespaceSummary[]
   packages: PackageSummary[]
+  notices?: FrameworkNotice[]
 }
 
 export interface ConceptSummary {
