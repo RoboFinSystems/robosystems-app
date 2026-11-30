@@ -1,0 +1,164 @@
+import {
+  Facts,
+  Mono,
+  PageHeader,
+  Section,
+  SourceLinks,
+  VocabularyShell,
+} from '@/components/vocabulary/VocabularyShell'
+import { publicPageMetadata } from '@/lib/site'
+import {
+  VOCABULARY_CATALOG_URL,
+  VOCAB_BASE_PATH,
+  getTerm,
+  getVocabularyCatalog,
+  qnamePath,
+  termPath,
+} from '@/lib/vocabulary'
+import type { Metadata } from 'next'
+import { notFound, redirect } from 'next/navigation'
+
+// What one rs: IRI resolves to, such as https://robosystems.ai/vocab/Fact: the term's
+// definition, what it applies to, and the file it is declared in.
+
+export const revalidate = 300
+
+// No page is built ahead of time; each is rendered on its first request and kept.
+export function generateStaticParams() {
+  return []
+}
+
+type Props = { params: Promise<{ term: string }> }
+
+// The ontology names itself https://robosystems.ai/vocab/v1; that is the vocabulary page.
+const ONTOLOGY_VERSION = 'v1'
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { term: name } = await params
+  const term = name === ONTOLOGY_VERSION ? null : await getTerm(name)
+  if (!term) return { title: 'Term Not Found | RoboSystems' }
+  return publicPageMetadata({
+    path: termPath(term.name),
+    title: `${term.qname}: ${term.label ?? term.name} | RoboSystems vocabulary`,
+    description:
+      term.comment ??
+      `${term.qname}, a ${term.kind} in the RoboSystems vocabulary.`,
+  })
+}
+
+export default async function TermPage({ params }: Props) {
+  const { term: name } = await params
+  if (name === ONTOLOGY_VERSION) redirect(VOCAB_BASE_PATH)
+  const term = await getTerm(name)
+  if (!term) notFound()
+  const catalog = await getVocabularyCatalog()
+
+  const crumbs = [
+    { name: 'Vocabulary', path: VOCAB_BASE_PATH },
+    { name: term.qname, path: termPath(term.name) },
+  ]
+
+  return (
+    <VocabularyShell
+      crumbs={crumbs}
+      defines={{
+        iri: term.iri,
+        name: term.label ?? term.name,
+        description: term.comment,
+        set: { name: 'The RoboSystems vocabulary', path: VOCAB_BASE_PATH },
+      }}
+    >
+      <PageHeader
+        eyebrow={term.kind === 'class' ? 'Class' : 'Property'}
+        title={term.label ?? term.name}
+        identifier={term.qname}
+        iri={term.iri}
+      >
+        {term.deprecated && (
+          <p className="mt-4 inline-block rounded border border-amber-500/40 bg-amber-500/10 px-3 py-1 text-sm text-amber-300">
+            Retired: no document may use this term.
+          </p>
+        )}
+        {term.comment && (
+          <p className="mt-6 text-lg text-gray-300">{term.comment}</p>
+        )}
+      </PageHeader>
+
+      <Facts
+        rows={[
+          {
+            label: 'Kind',
+            value: term.kind === 'class' ? 'Class' : 'Property',
+          },
+          {
+            label: 'Part of the model',
+            value: (
+              <Mono href={`${VOCAB_BASE_PATH}#${term.section.toLowerCase()}`}>
+                {term.section}
+              </Mono>
+            ),
+          },
+          {
+            label: 'Used on',
+            value: term.domain && (
+              <Mono href={qnamePath(term.domain)}>{term.domain}</Mono>
+            ),
+          },
+          {
+            label: 'Value',
+            value: term.range && (
+              <Mono href={qnamePath(term.range)}>{term.range}</Mono>
+            ),
+          },
+          {
+            label: 'A kind of',
+            value:
+              term.subclass_of.length > 0 &&
+              term.subclass_of.map((parent, i) => (
+                <span key={parent}>
+                  {i > 0 && ', '}
+                  <Mono href={qnamePath(parent)}>{parent}</Mono>
+                </span>
+              )),
+          },
+        ]}
+      />
+
+      {term.properties.length > 0 && (
+        <Section title={`Properties of ${term.qname}`} id="properties">
+          <p className="mb-4 text-sm text-gray-500">
+            The properties declared on this class alone. A property used on
+            several kinds of node says so in its own definition.
+          </p>
+          <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {term.properties.map((property) => (
+              <li key={property}>
+                <Mono href={termPath(property)}>rs:{property}</Mono>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
+      <Section title="Source" id="source">
+        <SourceLinks
+          links={[
+            {
+              label: 'ontology.ttl',
+              href: catalog.vocabulary.files['ontology.ttl'],
+              note: 'the declaration, in Turtle',
+            },
+            {
+              label: `${term.name}.json`,
+              href: new URL(
+                `vocab/${term.name}.json`,
+                VOCABULARY_CATALOG_URL
+              ).toString(),
+              note: 'this page as data',
+            },
+          ]}
+        />
+      </Section>
+    </VocabularyShell>
+  )
+}
