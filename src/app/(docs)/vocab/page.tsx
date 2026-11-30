@@ -72,7 +72,6 @@ export default async function VocabularyPage() {
   return (
     <VocabularyShell crumbs={crumbs}>
       <PageHeader
-        eyebrow="Vocabulary"
         title="The RoboSystems vocabulary"
         identifier="rs:"
         iri={vocabulary.namespace}

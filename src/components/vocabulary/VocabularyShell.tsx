@@ -37,6 +37,9 @@ export function VocabularyShell({
   defines?: DefinedTerm
   children: ReactNode
 }) {
+  // Every trail starts at the docs landing, which is where these pages are linked from. An
+  // index page's trail is then "Docs / Vocabulary" and not its own name alone.
+  crumbs = [{ name: 'Docs', path: '/docs' }, ...crumbs]
   const breadcrumbs = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -98,7 +101,8 @@ export function PageHeader({
   iri,
   children,
 }: {
-  eyebrow: string
+  /** What kind of thing the page is. Left out where the title already says it. */
+  eyebrow?: string
   title: string
   identifier?: string | null
   iri?: string
@@ -106,9 +110,11 @@ export function PageHeader({
 }) {
   return (
     <header className="mb-10 border-b border-gray-800 pb-8">
-      <p className="mb-3 text-sm font-semibold tracking-wide text-cyan-400 uppercase">
-        {eyebrow}
-      </p>
+      {eyebrow && (
+        <p className="mb-3 text-sm font-semibold tracking-wide text-cyan-400 uppercase">
+          {eyebrow}
+        </p>
+      )}
       <h1 className="font-heading text-4xl font-bold break-words text-white md:text-5xl">
         {title}
       </h1>
