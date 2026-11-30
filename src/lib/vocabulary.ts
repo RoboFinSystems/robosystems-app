@@ -232,6 +232,19 @@ export function namespaceOf(
 }
 
 /**
+ * Whether the catalog is there to render from. Never throws: a page that only links to
+ * the vocabulary must not fail because the vocabulary cannot be read.
+ */
+export async function isVocabularyPublished(): Promise<boolean> {
+  try {
+    await getVocabularyCatalog()
+    return true
+  } catch {
+    return false
+  }
+}
+
+/**
  * The vocabulary and taxonomy pages worth a search engine's time: the two indexes and each
  * namespace. Term pages are left to be found by link, and concept pages are noindex (their
  * definitions are the source taxonomy's own wording, published in many places), so neither

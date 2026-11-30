@@ -8,6 +8,7 @@ import {
   getVocabularyPaths,
   groupRelations,
   isSafePath,
+  isVocabularyPublished,
   namespaceOf,
   namespaceTitle,
   qnamePath,
@@ -117,6 +118,17 @@ describe('reading the catalog', () => {
     expect(globalThis.fetch).not.toHaveBeenCalled()
     expect(isSafePath(['rs-gaap', 'v1', 'Assets'])).toBe(true)
     expect(isSafePath(['a?b'])).toBe(false)
+  })
+})
+
+describe('isVocabularyPublished', () => {
+  afterEach(() => vi.mocked(globalThis.fetch).mockReset())
+
+  it('is true when the catalog reads and false, without throwing, when it does not', async () => {
+    vi.mocked(globalThis.fetch).mockResolvedValueOnce(json(catalog))
+    await expect(isVocabularyPublished()).resolves.toBe(true)
+    vi.mocked(globalThis.fetch).mockResolvedValueOnce(json({}, 403))
+    await expect(isVocabularyPublished()).resolves.toBe(false)
   })
 })
 

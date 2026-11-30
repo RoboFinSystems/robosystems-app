@@ -1,11 +1,18 @@
 import { render, screen } from '@testing-library/react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const mockGetDocsCatalog = vi.fn()
 
 vi.mock('@/lib/docs', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   getDocsCatalog: () => mockGetDocsCatalog(),
+}))
+
+const mockIsVocabularyPublished = vi.fn()
+
+vi.mock('@/lib/vocabulary', async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
+  isVocabularyPublished: async () => mockIsVocabularyPublished(),
 }))
 
 import type { DocsCatalog, DocsCollection, DocsPage } from '@/lib/docs'
@@ -66,8 +73,30 @@ async function sectionTitles(): Promise<string[]> {
 }
 
 describe('DocsLandingPage', () => {
+  beforeEach(() => {
+    mockIsVocabularyPublished.mockResolvedValue(false)
+  })
+
   afterEach(() => {
     mockGetDocsCatalog.mockReset()
+    mockIsVocabularyPublished.mockReset()
+  })
+
+  it('adds the vocabulary and taxonomy doors once their catalog is published', async () => {
+    mockGetDocsCatalog.mockResolvedValue(null)
+    mockIsVocabularyPublished.mockResolvedValue(true)
+
+    expect(await doorTitles()).toEqual([
+      'RoboLedger',
+      'Platform API',
+      'Extensions API',
+      'Technical docs',
+      'Vocabulary',
+      'Taxonomies',
+    ])
+    expect(
+      screen.getByRole('link', { name: /^Vocabulary/ }).getAttribute('href')
+    ).toBe('/vocab')
   })
 
   it('shows the RoboInvestor door once the catalog carries its guides', async () => {
