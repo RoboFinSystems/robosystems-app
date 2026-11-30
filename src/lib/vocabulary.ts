@@ -117,7 +117,10 @@ export interface ElementRef {
   iri: string
   qname: string | null
   label: string | null
-  /** The element's page on this site, or null when it is named on another domain. */
+  /**
+   * The element's page on this site, without a leading slash (`taxonomy/rs-gaap/v1/Assets`),
+   * or null when it is named on another domain.
+   */
   path: string | null
 }
 

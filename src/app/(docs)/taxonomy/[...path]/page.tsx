@@ -116,6 +116,8 @@ function ElementLink({ element }: { element: ElementRef }) {
   )
 }
 
+// Plain anchors, not Link: a namespace lists thousands of elements, and a Link each would
+// prefetch them and double the page's payload.
 function ConceptList({
   concepts,
   base,
@@ -300,8 +302,8 @@ function ConceptPage({
             label: 'Other labels',
             value:
               concept.labels.length > 0 &&
-              concept.labels.map((label) => (
-                <span key={`${label.role}-${label.text}`} className="block">
+              concept.labels.map((label, i) => (
+                <span key={`${label.role}-${i}`} className="block">
                   {label.text}
                   <span className="ml-2 text-xs text-gray-500">
                     {label.role}
@@ -330,8 +332,8 @@ function ConceptPage({
                   )}
                 </h3>
                 <ul className="space-y-1 text-sm">
-                  {group.relations.map((relation) => (
-                    <li key={`${relation.element.iri}-${relation.order}`}>
+                  {group.relations.map((relation, i) => (
+                    <li key={`${relation.element.iri}-${i}`}>
                       {relation.weight !== null &&
                         relation.type === 'calculation' && (
                           <span className="mr-2 inline-block w-4 text-center font-mono text-gray-500">
@@ -363,10 +365,10 @@ function ConceptPage({
       {concept.references.length > 0 && (
         <Section title="References" id="references">
           <ul className="space-y-2 text-sm text-gray-300">
-            {concept.references.map((reference) => {
+            {concept.references.map((reference, i) => {
               const citation = formatCitation(reference.citation)
               return (
-                <li key={reference.citation}>
+                <li key={`${reference.citation}-${i}`}>
                   {citation.url ? (
                     <a
                       href={citation.url}
