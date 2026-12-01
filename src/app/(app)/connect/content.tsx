@@ -4,6 +4,7 @@ import { GuideLink } from '@/components/docs/GuideLink'
 import { McpSnippet } from '@/components/mcp/McpSnippets'
 import {
   connectorNameFor,
+  isSubgraphIdOf,
   MCP_API_URL,
   MCP_CONNECTOR_NAME,
   MCP_GRAPHS_CONNECTOR_NAME,
@@ -12,7 +13,6 @@ import {
   MCP_ROBOLEDGER_CONNECTOR_NAME,
   MCP_ROBOLEDGER_URL,
   mcpEndpointFor,
-  parentGraphIdOf,
   servesRoboLedgerMcp,
 } from '@/lib/mcp'
 import { CHATGPT_PLUGIN_URL, CLAUDE_CONNECTOR_URL } from '@/lib/site'
@@ -207,8 +207,8 @@ function ConnectWorkspace() {
         ...subgraphs,
         // A deep-linked subgraph is addressable before the list returns.
         ...(requested &&
-        requested !== currentGraph.graphId &&
-        parentGraphIdOf(requested) === currentGraph.graphId &&
+        !isRepository &&
+        isSubgraphIdOf(currentGraph.graphId, requested) &&
         !subgraphs.some((s) => s.id === requested)
           ? [
               {
