@@ -128,7 +128,8 @@ function ConceptList({
   return (
     <ul className="grid gap-x-8 gap-y-1 text-sm md:grid-cols-2">
       {concepts.map((concept) => (
-        <li key={concept.name} className="truncate">
+        // Wrapped, not truncated: long labels share their first 60 characters.
+        <li key={concept.name} className="break-words">
           <a
             href={`${base}/${concept.name}`}
             className="text-cyan-400 hover:text-cyan-300"
