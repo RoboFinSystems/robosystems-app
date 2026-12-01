@@ -57,9 +57,10 @@ export default function HeroSection() {
             </h1>
 
             <p className="mx-auto mt-6 max-w-3xl text-base leading-relaxed text-gray-300 sm:text-lg md:mt-8 md:text-2xl xl:mx-0 xl:mt-6 xl:text-xl">
-              Your company&apos;s books or portfolio as a knowledge graph your
-              AI reads correctly, beside 8,000+ public companies&apos; SEC
-              filings, on code you keep.
+              Your company&apos;s financial data, the ledger, the bank feeds and
+              the systems around them, on one ontology your AI reads, every
+              number traced to its source. Run it on our platform, or in your
+              own cloud, with the AI inside it.
             </p>
             <p className="mx-auto mt-4 max-w-3xl text-base leading-relaxed text-white sm:text-lg md:text-xl xl:mx-0 xl:text-lg">
               Keep your ERP and your books where they are today, or keep your

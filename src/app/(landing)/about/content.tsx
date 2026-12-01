@@ -93,12 +93,13 @@ export default function AboutContent() {
                 The open-source knowledge graph for finance
               </h1>
               <p className="mx-auto max-w-3xl text-lg text-gray-300 sm:text-xl">
-                RoboSystems gives your AI agents your company&apos;s books or
-                portfolio, and public companies&apos; filings to compare them
-                against, as structured, traceable data, on your infrastructure,
-                with the model you choose. It&apos;s built by an ex-Workiva
-                principal financial knowledge engineer and inactive CPA, and our
-                own companies&apos; books are kept on it.
+                RoboSystems is an open-source knowledge graph for your
+                company&apos;s financial data: the ledger, the bank feeds and
+                the systems around them, on one ontology your AI reads, every
+                number traced to its source. Run it on our platform, or in your
+                own cloud, with the AI inside it. It&apos;s built by an
+                ex-Workiva principal financial knowledge engineer and inactive
+                CPA, and our own companies&apos; books are kept on it.
               </p>
             </div>
           </div>

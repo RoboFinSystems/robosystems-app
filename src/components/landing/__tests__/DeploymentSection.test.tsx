@@ -29,7 +29,7 @@ describe('DeploymentSection', () => {
       screen.getByText(/^Hosting is separate: from \$99 a graph a month/)
     ).toBeInTheDocument()
     expect(
-      screen.getByText(/\$10,000 adds one data source from another system/)
+      screen.getByText(/\$10,000 adds a further source as a graph of its own/)
     ).toBeInTheDocument()
     expect(
       screen.getByText('You keep everything Harbinger builds.')

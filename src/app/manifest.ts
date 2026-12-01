@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'RoboSystems: the open-source knowledge graph for finance',
     short_name: 'RoboSystems',
     description:
-      "The open-source knowledge graph for finance: your company's books or portfolio as traceable data for your AI, beside public companies' SEC filings, over MCP.",
+      'The open-source knowledge graph for finance: your ledger, bank feeds and the systems around them on one ontology, on our platform or in your own cloud.',
     start_url: '/',
     display: 'standalone',
     background_color: '#000000',
