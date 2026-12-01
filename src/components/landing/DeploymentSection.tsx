@@ -7,7 +7,7 @@ const DEPLOYMENT_URL = 'https://harbinger.finance/#deployment'
 // appears. Hosting is always RoboSystems' (speaker-neutral under the Harbinger badge).
 const POINTS = [
   'Variance explanation and a close checklist in your MCP client, every number traced to its source',
-  'Your general ledger and one other source (a bank feed, a workbook, a second system) on one ontology. QuickBooks connects directly; any other ledger comes in through the API or a file.',
+  'Your general ledger and one other source (a workbook, or numbers from another system) on one ontology. QuickBooks connects directly; any other ledger comes in through the API or a file.',
   'Your books stay in the ledger you close in today, or you keep them on RoboLedger. An ERP is only ever read, and nothing writes to QuickBooks until you post an entry.',
   'Your team runs the deploy with Harbinger on a screenshare you control; workflows are built through keys you issue and can revoke',
   'Your people approve every entry. Harbinger never signs in to your books.',
