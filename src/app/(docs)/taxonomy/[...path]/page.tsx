@@ -263,7 +263,9 @@ function ConceptPage({
       >
         {concept.deprecated && (
           <p className="mt-4 inline-block rounded border border-amber-500/40 bg-amber-500/10 px-3 py-1 text-sm text-amber-300">
-            Deprecated: kept for existing data, not for new facts.
+            {concept.qname?.startsWith('rs-gaap:')
+              ? 'Deprecated in us-gaap. rs-gaap keeps it for companies that report without axes.'
+              : 'Deprecated: kept for existing data, not for new facts.'}
           </p>
         )}
         {concept.documentation && (
