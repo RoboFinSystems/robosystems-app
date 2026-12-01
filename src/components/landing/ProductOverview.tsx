@@ -88,10 +88,11 @@ export default function ProductOverview() {
                 Your books stay where they are
               </h4>
               <p className="flex-1 text-sm text-gray-400">
-                Your ERP is only read, and nothing changes for the people who
-                close in it. If the data can&apos;t leave your control, run the
-                whole platform in your own cloud. Your data trains no one&apos;s
-                model.
+                Your ERP stays the book of record: nothing is written back
+                unless you post an entry from RoboLedger, and nothing changes
+                for the people who close in it. If the data can&apos;t leave
+                your control, run the whole platform in your own cloud. Your
+                data trains no one&apos;s model.
               </p>
             </div>
 

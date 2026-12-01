@@ -194,6 +194,25 @@ describe('ConnectContent', () => {
       expect(tab('signin', 'Claude')).toBe(`${API}/v1/mcp`)
     })
 
+    test.each([
+      'kg1a2b3c_dev;echo hi',
+      'kg1a2b3c_dev name',
+      'kg1a2b3c_dev"}',
+      'kg1a2b3c_',
+      'kg1a2b3c_abcdefghijklmnopqrstu',
+    ])('a deep link that is not a subgraph id pins nothing: %s', (id) => {
+      searchParams = new URLSearchParams({ workspace: id })
+      show([ACME], ACME.graphId)
+      expect(tab('signin', 'Claude')).toBe(`${API}/v1/mcp`)
+      expect(tab('signin', 'Claude Code')).not.toContain(id)
+    })
+
+    test('a repository takes no deep link', () => {
+      searchParams = new URLSearchParams('workspace=sec_x')
+      show([SEC], SEC.graphId)
+      expect(tab('signin', 'Claude Code')).not.toContain('sec_x')
+    })
+
     test('no sign-in snippet carries a key', () => {
       show([ACME], ACME.graphId)
       expect(panel('signin').textContent).not.toContain('X-API-Key')

@@ -35,6 +35,16 @@ describe('CancelSubscriptionModal', () => {
     ).toBeInTheDocument()
   })
 
+  it.each(['paused', 'pending', 'pending_payment', 'provisioning'])(
+    'offers only deletion, with no credit, for a %s graph',
+    (status) => {
+      renderModal(status)
+
+      expect(screen.queryByText(/At end of billing period/)).toBeNull()
+      expect(screen.getByText(/Nothing is credited/)).toBeInTheDocument()
+    }
+  )
+
   it('reads the period end as UTC', () => {
     renderModal('active')
 

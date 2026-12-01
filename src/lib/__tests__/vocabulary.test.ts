@@ -106,6 +106,14 @@ describe('reading the catalog', () => {
     await expect(getConcept(['rs-gaap', 'v1', 'Nope'])).resolves.toBeNull()
   })
 
+  it("never reads a namespace's listing as a concept", async () => {
+    vi.mocked(globalThis.fetch).mockResolvedValue(
+      json({ namespace: 'x', concepts: [] })
+    )
+    await expect(getConcept(['rs-gaap', 'v1', 'index'])).resolves.toBeNull()
+    expect(globalThis.fetch).not.toHaveBeenCalled()
+  })
+
   it('throws on any other failure, so a blip is not cached as a 404', async () => {
     vi.mocked(globalThis.fetch).mockResolvedValue(json({}, 503))
     await expect(getTerm('Fact')).rejects.toThrow()

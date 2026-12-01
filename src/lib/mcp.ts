@@ -83,9 +83,6 @@ export const subgraphIdFor = (parentGraphId: string, name: string) =>
   `${parentGraphId}_${name}`
 
 /** Subgraph ids are `{parent}_{name}`; a parent id never contains `_`. */
-export const parentGraphIdOf = (workspaceId: string) =>
-  workspaceId.split('_')[0]
-
 export const isSubgraphId = (workspaceId: string) => workspaceId.includes('_')
 
 /**
@@ -96,3 +93,11 @@ export const isSubgraphId = (workspaceId: string) => workspaceId.includes('_')
  */
 export const SUBGRAPH_NAME_PATTERN = /^[a-z0-9]{1,20}$/
 export const SUBGRAPH_NAME_MAX_LENGTH = 20
+
+/** The API's id parser: the name half of `{parent}_{name}`. */
+const SUBGRAPH_ID_NAME = /^[a-zA-Z0-9]{1,20}$/
+
+/** Whether `workspaceId` is a well-formed subgraph id under `parentGraphId`. */
+export const isSubgraphIdOf = (parentGraphId: string, workspaceId: string) =>
+  workspaceId.startsWith(`${parentGraphId}_`) &&
+  SUBGRAPH_ID_NAME.test(workspaceId.slice(parentGraphId.length + 1))

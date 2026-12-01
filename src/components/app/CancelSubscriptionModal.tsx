@@ -38,7 +38,7 @@ export interface CancelSubscriptionModalProps {
   billingInterval?: string
   /** ISO timestamp shown for the period_end option */
   currentPeriodEnd?: string | null
-  /** The subscription's status. A graph whose payment failed has no paid
+  /** The subscription's status. A graph that is not active has no paid
    *  period to run out, so it can only be deleted now, with nothing credited. */
   status?: string
 }
@@ -72,9 +72,10 @@ export default function CancelSubscriptionModal({
 }: CancelSubscriptionModalProps) {
   const isGraph = resourceType === 'graph'
   const paymentFailed = status === 'past_due' || status === 'unpaid'
-  // The server defers a graph's teardown only for a subscription in good
-  // standing; one whose payment failed is deleted now or not at all.
-  const periodEndAllowed = !(isGraph && paymentFailed)
+  // The server defers a graph's teardown, and credits unused time, only for
+  // an active subscription; any other is deleted now or not at all.
+  const paidPeriod = status === 'active'
+  const periodEndAllowed = !isGraph || paidPeriod
   const defaultMode: CancelMode = periodEndAllowed ? 'period_end' : 'immediate'
   const [mode, setMode] = useState<CancelMode>(defaultMode)
   const [confirmText, setConfirmText] = useState('')
@@ -104,8 +105,8 @@ export default function CancelSubscriptionModal({
 
   const destructiveLabel = isGraph ? 'Delete Graph Now' : 'Cancel Now'
   const destructiveExplain = isGraph
-    ? paymentFailed
-      ? 'Subscription is canceled immediately. The graph database is torn down within ~10 minutes — data cannot be recovered without a backup. Nothing is credited: the current period was not paid.'
+    ? !paidPeriod
+      ? `Subscription is canceled immediately. The graph database is torn down within ~10 minutes — data cannot be recovered without a backup. Nothing is credited: ${paymentFailed ? 'the current period was not paid' : 'only an active subscription has a paid period to credit'}.`
       : 'Subscription is canceled immediately. The graph database is torn down within ~10 minutes — data cannot be recovered without a backup. The unused part of this billing period is credited, not refunded: to your organization’s account balance on a card-billed plan, or on this period’s invoice on an invoiced plan.'
     : 'Subscription is canceled immediately. Access to the repository ends now; remaining paid time is forfeited.'
 

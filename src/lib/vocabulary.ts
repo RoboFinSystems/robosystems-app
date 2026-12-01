@@ -217,6 +217,8 @@ export async function getTerm(name: string): Promise<Term | null> {
 /** The concept at a path under /taxonomy, such as ['rs-gaap', 'v1', 'Assets']. */
 export async function getConcept(segments: string[]): Promise<Concept | null> {
   if (!isSafePath(segments)) return null
+  // `<namespace>/index.json` is the namespace's listing, not a concept record.
+  if (segments[segments.length - 1] === 'index') return null
   return getRecord<Concept>(`taxonomy/${segments.join('/')}.json`)
 }
 
