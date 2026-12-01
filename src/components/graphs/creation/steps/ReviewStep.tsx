@@ -17,7 +17,8 @@ function schemaSummary(schemaText: string | undefined): string {
       return `${n} ${noun}${n === 1 ? '' : 's'}`
     }
     const name = typeof schema.name === 'string' ? `${schema.name}: ` : ''
-    return `${name}${count(schema.nodes, 'node')}, ${count(schema.relationships, 'relationship')}`
+    const base = schema.extends === 'base' ? ', extends base' : ''
+    return `${name}${count(schema.nodes, 'node')}, ${count(schema.relationships, 'relationship')}${base}`
   } catch {
     return 'Invalid schema'
   }

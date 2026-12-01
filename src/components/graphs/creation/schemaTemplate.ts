@@ -56,9 +56,16 @@ export function parseGraphSchema(text: string): Record<string, unknown> {
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
     throw new SchemaInputError('The schema must be a JSON object.')
   }
-  const { nodes } = parsed as { nodes?: unknown }
-  if (!Array.isArray(nodes) || nodes.length === 0) {
-    throw new SchemaInputError('The schema must define at least one node.')
+  // The API's rule: at least one node, unless the schema extends `base`, which
+  // brings the base tables with it.
+  const { nodes, extends: base } = parsed as {
+    nodes?: unknown
+    extends?: unknown
+  }
+  if ((!Array.isArray(nodes) || nodes.length === 0) && base !== 'base') {
+    throw new SchemaInputError(
+      "The schema must define at least one node, or extend 'base'."
+    )
   }
   return parsed as Record<string, unknown>
 }

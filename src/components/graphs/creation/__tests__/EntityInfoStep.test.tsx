@@ -1,6 +1,26 @@
 import { fireEvent, render, screen } from '@testing-library/react'
+import { useState } from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { EntityInfoStep } from '../steps/EntityInfoStep'
+
+/** The step under a parent that holds its tags, as the wizard does. */
+function WithTagState({ onTags }: { onTags: (tags: string[]) => void }) {
+  const [tags, setTags] = useState<string[]>([])
+  return (
+    <EntityInfoStep
+      entityName=""
+      entityTags={tags}
+      createEntity={true}
+      onUpdate={(u) => {
+        if (u.entityTags) {
+          setTags(u.entityTags)
+          onTags(u.entityTags)
+        }
+      }}
+      validationError={null}
+    />
+  )
+}
 
 describe('EntityInfoStep', () => {
   const mockOnUpdate = vi.fn()
@@ -220,6 +240,20 @@ describe('EntityInfoStep', () => {
       expect(mockOnUpdate).toHaveBeenCalledWith({
         entityDescription: 'New description',
       })
+    })
+
+    it('keeps a typed comma, so more than one tag can be typed', () => {
+      const onTags = vi.fn()
+      render(<WithTagState onTags={onTags} />)
+      const input = screen.getByPlaceholderText(
+        'e.g., consulting, professional-services, production'
+      ) as HTMLInputElement
+
+      fireEvent.change(input, { target: { value: 'prod,' } })
+      expect(input.value).toBe('prod,')
+      fireEvent.change(input, { target: { value: 'prod, acme' } })
+      expect(input.value).toBe('prod, acme')
+      expect(onTags).toHaveBeenLastCalledWith(['prod', 'acme'])
     })
 
     it('should parse tags correctly from comma-separated input', () => {

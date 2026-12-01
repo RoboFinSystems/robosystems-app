@@ -1,5 +1,6 @@
 import { Label, Textarea, TextInput } from '@robosystems/core/ui'
 import { parseGraphSchema, STARTER_SCHEMA_JSON } from '../schemaTemplate'
+import { TagsInput } from '../TagsInput'
 
 interface GenericGraphStepProps {
   graphName: string
@@ -61,19 +62,11 @@ export function GenericGraphStep({
 
         <div>
           <Label htmlFor="tags">Tags (Optional)</Label>
-          <TextInput
+          <TagsInput
             id="tags"
-            type="text"
             placeholder="e.g., analytics, customers, production"
-            value={tags.join(', ')}
-            onChange={(e) =>
-              onTagsChange(
-                e.target.value
-                  .split(',')
-                  .map((t) => t.trim())
-                  .filter((t) => t)
-              )
-            }
+            tags={tags}
+            onTagsChange={onTagsChange}
           />
           <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
             Comma-separated tags for organizing your graphs
