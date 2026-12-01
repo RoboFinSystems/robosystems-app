@@ -6,6 +6,7 @@ import {
   ToggleSwitch,
 } from '@robosystems/core/ui'
 import { HiInformationCircle } from 'react-icons/hi'
+import { TagsInput } from '../TagsInput'
 import type { EntityCreate } from '../types'
 
 interface EntityInfoStepProps {
@@ -121,19 +122,11 @@ export function EntityInfoStep({
 
           <div>
             <Label htmlFor="entityTags">Tags (Optional)</Label>
-            <TextInput
+            <TagsInput
               id="entityTags"
-              type="text"
               placeholder="e.g., analytics, customers, production"
-              value={entityTags.join(', ')}
-              onChange={(e) =>
-                onUpdate({
-                  entityTags: e.target.value
-                    .split(',')
-                    .map((t) => t.trim())
-                    .filter((t) => t),
-                })
-              }
+              tags={entityTags}
+              onTagsChange={(entityTags) => onUpdate({ entityTags })}
             />
             <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
               Comma-separated tags for organizing your graphs
@@ -171,19 +164,11 @@ export function EntityInfoStep({
 
           <div>
             <Label htmlFor="entityTags">Tags (Optional)</Label>
-            <TextInput
+            <TagsInput
               id="entityTags"
-              type="text"
               placeholder="e.g., consulting, professional-services, production"
-              value={entityTags.join(', ')}
-              onChange={(e) =>
-                onUpdate({
-                  entityTags: e.target.value
-                    .split(',')
-                    .map((t) => t.trim())
-                    .filter((t) => t),
-                })
-              }
+              tags={entityTags}
+              onTagsChange={(entityTags) => onUpdate({ entityTags })}
             />
             <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
               Comma-separated tags for organizing your graphs
