@@ -18,7 +18,7 @@ export const organizationJsonLd = {
   url: 'https://robosystems.ai',
   logo: 'https://robosystems.ai/images/logos/robosystems-icon.png',
   description:
-    "The open-source knowledge graph for finance: a company's books or portfolio and public companies' SEC filings as traceable data for AI agents.",
+    "The open-source knowledge graph for finance: a company's ledger, bank feeds and the systems around them on one ontology its AI reads, every number traced to its source.",
   sameAs: [
     'https://github.com/RoboFinSystems',
     'https://x.com/robofinsystems',
@@ -55,7 +55,7 @@ export const softwareJsonLd = {
     priceCurrency: 'USD',
   },
   description:
-    "An open-source knowledge graph for finance, holding your company's books or portfolio beside 8,000+ public companies' SEC filings, served to your AI over MCP.",
+    "An open-source knowledge graph for your company's financial data: the ledger, the bank feeds and the systems around them, on one ontology your AI reads over MCP, on our platform or in your own cloud.",
   screenshot: 'https://robosystems.ai/images/og-preview.png',
   featureList: [
     'Knowledge graph database',
