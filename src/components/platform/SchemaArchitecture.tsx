@@ -78,6 +78,12 @@ const ACCESS: {
     line: 'One set of tools from Claude, ChatGPT or any MCP client',
   },
   {
+    name: 'Graph',
+    line: 'Query the whole graph in Cypher, read-only, from your AI or the API. It is backed up nightly, and a backup downloads as a LadybugDB file to open in G.V() or query from Python',
+    formats: ['Cypher', 'LadybugDB (.lbdb)'],
+    links: [{ label: 'Open one in G.V()', href: 'https://gdotv.com' }],
+  },
+  {
     name: 'AI Operators',
     line: 'The platform’s own AI behind the console and the background work, Claude through AWS Bedrock, paid in credits. MCP and the API use none',
   },
@@ -92,12 +98,6 @@ const ACCESS: {
     links: [
       { label: 'Open one in the xbrlkit viewer', href: 'https://xbrlkit.com' },
     ],
-  },
-  {
-    name: 'Graph',
-    line: 'Query the whole graph in Cypher, read-only, from your AI or the API. It is backed up nightly, and a backup downloads as a LadybugDB file to open in G.V() or query from Python',
-    formats: ['Cypher', 'LadybugDB (.lbdb)'],
-    links: [{ label: 'Open one in G.V()', href: 'https://gdotv.com' }],
   },
 ]
 
