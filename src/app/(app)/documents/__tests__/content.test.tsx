@@ -680,6 +680,50 @@ describe('DocumentsPageContent', () => {
       })
     })
 
+    test('deletes from the viewer a document the list does not carry yet', async () => {
+      // A new document opens in the viewer straight from its create; the list
+      // refetch here does not include it.
+      mockIndexDocument.mockResolvedValue({
+        data: { result: { id: 'doc_1', sections_indexed: 2 } },
+        error: undefined,
+      } as any)
+      mockDeleteDocument.mockResolvedValue({
+        data: { status: 'completed' },
+        error: undefined,
+      } as any)
+
+      render(<DocumentsPageContent />)
+
+      await waitFor(() => {
+        expect(screen.getByText('New Document')).toBeInTheDocument()
+      })
+      fireEvent.click(screen.getByText('New Document'))
+      fireEvent.change(screen.getByPlaceholderText('Document title...'), {
+        target: { value: 'Revenue Policy' },
+      })
+      fireEvent.change(screen.getByTestId('markdown-editor'), {
+        target: { value: '# Revenue' },
+      })
+      fireEvent.click(screen.getByText('Save'))
+
+      await waitFor(() => {
+        expect(screen.getByTestId('markdown-prose')).toBeInTheDocument()
+      })
+      fireEvent.click(screen.getByText('Delete'))
+
+      await waitFor(() => {
+        expect(screen.getByTestId('confirm-modal')).toBeInTheDocument()
+      })
+      fireEvent.click(screen.getByTestId('confirm-button'))
+
+      await waitFor(() => {
+        expect(mockDeleteDocument).toHaveBeenCalledWith({
+          path: { graph_id: 'kg_test' },
+          body: { document_id: 'doc_1' },
+        })
+      })
+    })
+
     test('a delete the API refuses shows its reason', async () => {
       mockListResponse([FILE_LIST_ITEM])
       mockDeleteDocument.mockResolvedValue({

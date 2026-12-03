@@ -56,6 +56,25 @@ function isDeletable(sourceType: string): boolean {
   return sourceType === TEXT_SOURCE_TYPE || sourceType === FILE_SOURCE_TYPE
 }
 
+/**
+ * The open document as the delete confirm takes it. Built from the detail
+ * itself, so deleting from the viewer never depends on the document also
+ * being in the loaded list.
+ */
+function asListItem(doc: DocumentDetailResponse): DocumentListItem {
+  return {
+    id: doc.id,
+    document_title: doc.title,
+    section_count: doc.sections_indexed,
+    source_type: doc.source_type,
+    folder: doc.folder,
+    tags: doc.tags,
+    file: doc.file,
+    created_at: doc.created_at,
+    updated_at: doc.updated_at,
+  }
+}
+
 /** The API's `detail` when it sent one, so a refusal reads as a sentence. */
 function errorMessage(error: unknown, fallback: string): string {
   const detail = (error as { detail?: unknown } | null)?.detail
@@ -488,13 +507,8 @@ export function DocumentsPageContent() {
                     color="gray"
                     disabled={citedBy.length > 0}
                     onClick={() => {
-                      const listItem = documents.find(
-                        (d) => d.id === selectedDoc.id
-                      )
-                      if (listItem) {
-                        setDeleteTarget(listItem)
-                        setShowDeleteModal(true)
-                      }
+                      setDeleteTarget(asListItem(selectedDoc))
+                      setShowDeleteModal(true)
                     }}
                   >
                     <HiTrash className="mr-1 h-4 w-4 text-red-500" />
