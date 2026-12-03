@@ -80,6 +80,7 @@ vi.mock('@robosystems/core/hooks/use-toast', () => ({
 vi.mock('@robosystems/client', () => ({
   listDocuments: vi.fn(),
   getDocument: vi.fn(),
+  getDocumentFile: vi.fn(),
   indexDocument: vi.fn(),
   deleteDocument: vi.fn(),
 }))
@@ -121,7 +122,9 @@ vi.mock('react-icons/hi', () => ({
   HiArrowLeft: () => <span>Icon</span>,
   HiDocumentAdd: () => <span>Icon</span>,
   HiDocumentText: () => <span>Icon</span>,
+  HiDownload: () => <span>Icon</span>,
   HiExclamation: () => <span>Icon</span>,
+  HiPaperClip: () => <span>Icon</span>,
   HiPencil: () => <span>Icon</span>,
   HiPlus: () => <span>Icon</span>,
   HiRefresh: () => <span>Icon</span>,
@@ -174,6 +177,7 @@ const mockListDocuments = vi.mocked(RoboClient.listDocuments)
 const mockGetDocument = vi.mocked(RoboClient.getDocument)
 const mockIndexDocument = vi.mocked(RoboClient.indexDocument)
 const mockDeleteDocument = vi.mocked(RoboClient.deleteDocument)
+const mockGetDocumentFile = vi.mocked(RoboClient.getDocumentFile)
 
 const DOC_LIST_ITEM = {
   id: 'doc_1',
@@ -200,6 +204,50 @@ const DOC_DETAIL = {
   sections_indexed: 2,
   created_at: '2026-07-01T12:00:00Z',
   updated_at: '2026-07-02T12:00:00Z',
+}
+
+const STORED_FILE = {
+  file_name: 'mercury-2026-10.pdf',
+  content_type: 'application/pdf',
+  size_bytes: 52_429,
+  sha256: 'ab'.repeat(32),
+}
+
+const FILE_LIST_ITEM = {
+  id: 'doc_file',
+  document_title: 'Mercury Checking statement, October 2026',
+  section_count: 0,
+  source_type: 'uploaded_file',
+  folder: 'statements',
+  tags: ['statement'],
+  file: STORED_FILE,
+  created_at: '2026-11-01T12:00:00Z',
+  updated_at: '2026-11-01T12:00:00Z',
+}
+
+const FILE_DETAIL = {
+  id: 'doc_file',
+  graph_id: 'kg_test',
+  user_id: 'user_1',
+  title: 'Mercury Checking statement, October 2026',
+  content: '',
+  tags: ['statement'],
+  folder: 'statements',
+  external_id: null,
+  source_type: 'uploaded_file',
+  source_provider: null,
+  sections_indexed: 0,
+  file: STORED_FILE,
+  evidence_for: [],
+  created_at: '2026-11-01T12:00:00Z',
+  updated_at: '2026-11-01T12:00:00Z',
+}
+
+const CITING_EVENT = {
+  event_id: 'evt_1',
+  event_type: 'statement_balance',
+  status: 'posted',
+  occurred_at: '2026-10-31T00:00:00Z',
 }
 
 function setGraph(graphId: string | null, isRepository = false) {
@@ -506,6 +554,158 @@ describe('DocumentsPageContent', () => {
         expect(screen.getByText('Knowledge base is empty')).toBeInTheDocument()
       })
       expect(screen.queryByText('Revenue Policy')).not.toBeInTheDocument()
+    })
+  })
+
+  describe('stored files', () => {
+    async function openFile(detail: any = FILE_DETAIL) {
+      mockListResponse([FILE_LIST_ITEM])
+      mockGetDocument.mockResolvedValue({
+        data: detail,
+        error: undefined,
+      } as any)
+      render(<DocumentsPageContent />)
+      await waitFor(() => {
+        expect(
+          screen.getByText(FILE_LIST_ITEM.document_title)
+        ).toBeInTheDocument()
+      })
+      fireEvent.click(screen.getByText(FILE_LIST_ITEM.document_title))
+      await waitFor(() => {
+        expect(screen.getByText('mercury-2026-10.pdf')).toBeInTheDocument()
+      })
+    }
+
+    test('lists a file as a File, deletable but not editable', async () => {
+      mockListResponse([FILE_LIST_ITEM])
+
+      render(<DocumentsPageContent />)
+
+      await waitFor(() => {
+        expect(
+          screen.getByText(FILE_LIST_ITEM.document_title)
+        ).toBeInTheDocument()
+      })
+      expect(screen.getByText('File')).toBeInTheDocument()
+      expect(screen.queryByText('0 sections')).not.toBeInTheDocument()
+      expect(screen.queryByTitle('Edit')).not.toBeInTheDocument()
+      expect(screen.getByTitle('Delete')).toBeInTheDocument()
+    })
+
+    test('shows the file in place of a markdown body', async () => {
+      await openFile()
+
+      expect(screen.queryByTestId('markdown-prose')).not.toBeInTheDocument()
+      expect(screen.getByText('application/pdf · 51.2 KB')).toBeInTheDocument()
+      expect(screen.getByText(STORED_FILE.sha256)).toBeInTheDocument()
+      expect(
+        screen.getByText('No event on the books cites this file.')
+      ).toBeInTheDocument()
+      expect(screen.queryByText('Edit')).not.toBeInTheDocument()
+    })
+
+    test('downloads through a short-lived link', async () => {
+      const assign = vi.fn()
+      vi.stubGlobal('location', { ...window.location, assign })
+      mockGetDocumentFile.mockResolvedValue({
+        data: {
+          document_id: 'doc_file',
+          download_url: 'https://bucket.example/signed',
+          expires_in: 300,
+          file: STORED_FILE,
+        },
+        error: undefined,
+      } as any)
+
+      await openFile()
+      fireEvent.click(screen.getByText('Download'))
+
+      await waitFor(() => {
+        expect(assign).toHaveBeenCalledWith('https://bucket.example/signed')
+      })
+      expect(mockGetDocumentFile).toHaveBeenCalledWith({
+        path: { graph_id: 'kg_test', document_id: 'doc_file' },
+      })
+      vi.unstubAllGlobals()
+    })
+
+    test('shows the API detail when a download is refused', async () => {
+      mockGetDocumentFile.mockResolvedValue({
+        data: undefined,
+        error: { detail: 'Document not found' },
+      } as any)
+
+      await openFile()
+      fireEvent.click(screen.getByText('Download'))
+
+      await waitFor(() => {
+        expect(mockShowError).toHaveBeenCalledWith('Document not found', 8000)
+      })
+    })
+
+    test('a file cited as evidence lists its events and cannot be deleted', async () => {
+      await openFile({ ...FILE_DETAIL, evidence_for: [CITING_EVENT] })
+
+      expect(screen.getByText('Statement balance')).toBeInTheDocument()
+      expect(screen.getByText('posted')).toBeInTheDocument()
+      expect(screen.getByText('2026-10-31')).toBeInTheDocument()
+      expect(screen.getByText('Delete').closest('button')).toBeDisabled()
+      expect(
+        screen.getByTitle(/Evidence for 1 event on the books/)
+      ).toBeInTheDocument()
+    })
+
+    test('an uncited file deletes from the viewer', async () => {
+      mockDeleteDocument.mockResolvedValue({
+        data: { status: 'completed' },
+        error: undefined,
+      } as any)
+
+      await openFile()
+      fireEvent.click(screen.getByText('Delete'))
+
+      await waitFor(() => {
+        expect(screen.getByTestId('confirm-modal')).toBeInTheDocument()
+      })
+      expect(
+        screen.getByText('The stored file will be deleted')
+      ).toBeInTheDocument()
+      fireEvent.click(screen.getByTestId('confirm-button'))
+
+      await waitFor(() => {
+        expect(mockDeleteDocument).toHaveBeenCalledWith({
+          path: { graph_id: 'kg_test' },
+          body: { document_id: 'doc_file' },
+        })
+      })
+    })
+
+    test('a delete the API refuses shows its reason', async () => {
+      mockListResponse([FILE_LIST_ITEM])
+      mockDeleteDocument.mockResolvedValue({
+        data: undefined,
+        error: {
+          detail: 'Document doc_file is the evidence for live event evt_1',
+        },
+      } as any)
+
+      render(<DocumentsPageContent />)
+
+      await waitFor(() => {
+        expect(screen.getByTitle('Delete')).toBeInTheDocument()
+      })
+      fireEvent.click(within(screen.getByTitle('Delete')).getByRole('button'))
+      await waitFor(() => {
+        expect(screen.getByTestId('confirm-modal')).toBeInTheDocument()
+      })
+      fireEvent.click(screen.getByTestId('confirm-button'))
+
+      await waitFor(() => {
+        expect(mockShowError).toHaveBeenCalledWith(
+          'Document doc_file is the evidence for live event evt_1',
+          8000
+        )
+      })
     })
   })
 

@@ -8,6 +8,7 @@ import type {
 import {
   deleteDocument,
   getDocument,
+  getDocumentFile,
   indexDocument,
   listDocuments,
 } from '@robosystems/client'
@@ -44,12 +45,30 @@ import {
 
 import type { DocumentFormValues } from './components/DocumentEditorModal'
 import { DocumentEditorModal } from './components/DocumentEditorModal'
+import { DocumentFilePanel } from './components/DocumentFilePanel'
+
+// Text documents are edited in place; a stored file never changes, so it can
+// only be downloaded or deleted.
+const TEXT_SOURCE_TYPE = 'uploaded_doc'
+const FILE_SOURCE_TYPE = 'uploaded_file'
+
+function isDeletable(sourceType: string): boolean {
+  return sourceType === TEXT_SOURCE_TYPE || sourceType === FILE_SOURCE_TYPE
+}
+
+/** The API's `detail` when it sent one, so a refusal reads as a sentence. */
+function errorMessage(error: unknown, fallback: string): string {
+  const detail = (error as { detail?: unknown } | null)?.detail
+  if (typeof detail === 'string' && detail) return detail
+  return error ? JSON.stringify(error) : fallback
+}
 
 // --- Source Type Badge ---
 
 function SourceBadge({ sourceType }: { sourceType: string }) {
   const colors: Record<string, string> = {
     uploaded_doc: 'info',
+    uploaded_file: 'indigo',
     memory: 'purple',
     xbrl_textblock: 'success',
     narrative_section: 'success',
@@ -58,6 +77,7 @@ function SourceBadge({ sourceType }: { sourceType: string }) {
   }
   const labels: Record<string, string> = {
     uploaded_doc: 'Uploaded',
+    uploaded_file: 'File',
     memory: 'Memory',
     xbrl_textblock: 'XBRL',
     narrative_section: 'Narrative',
@@ -93,6 +113,7 @@ export function DocumentsPageContent() {
     null
   )
   const [detailLoading, setDetailLoading] = useState(false)
+  const [downloading, setDownloading] = useState(false)
 
   // Editor modal state
   const [editor, setEditor] = useState<EditorState>({ open: false })
@@ -108,7 +129,14 @@ export function DocumentsPageContent() {
   // --- Computed ---
 
   const isInDetailView = selectedDoc !== null || detailLoading
-  const canEdit = !isRepository && selectedDoc?.source_type === 'uploaded_doc'
+  const canEdit = !isRepository && selectedDoc?.source_type === TEXT_SOURCE_TYPE
+  const canDelete =
+    !isRepository &&
+    selectedDoc !== null &&
+    isDeletable(selectedDoc.source_type)
+  // The API refuses to delete a document a live event cites as its evidence;
+  // say so here rather than offer a button that can only fail.
+  const citedBy = selectedDoc?.evidence_for ?? []
 
   // Suggestions come from the already-loaded document list.
   const folderSuggestions = useMemo(
@@ -229,6 +257,26 @@ export function DocumentsPageContent() {
     setDetailLoading(false)
   }
 
+  // --- File download ---
+
+  const handleDownload = async () => {
+    if (!selectedGraphId || !selectedDoc) return
+    try {
+      setDownloading(true)
+      const response = await getDocumentFile({
+        path: { graph_id: selectedGraphId, document_id: selectedDoc.id },
+      })
+      if (!response.data?.download_url) {
+        throw new Error(errorMessage(response.error, 'Download failed'))
+      }
+      window.location.assign(response.data.download_url)
+    } catch (err) {
+      showError(err instanceof Error ? err.message : 'Download failed', 8000)
+    } finally {
+      setDownloading(false)
+    }
+  }
+
   // --- Editor entry points ---
 
   const handleNewDocument = () => {
@@ -317,7 +365,7 @@ export function DocumentsPageContent() {
 
         fetchDocuments()
       } else if (response.error) {
-        throw new Error(JSON.stringify(response.error))
+        throw new Error(errorMessage(response.error, 'Delete failed'))
       }
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Delete failed'
@@ -415,32 +463,45 @@ export function DocumentsPageContent() {
               {selectedDoc?.title || ''}
             </h1>
           </div>
-          {canEdit && selectedDoc && (
+          {selectedDoc && (canEdit || canDelete) && (
             <div className="flex flex-shrink-0 items-center gap-2">
-              <Button
-                size="sm"
-                color="gray"
-                onClick={() => setEditor({ open: true, doc: selectedDoc })}
-              >
-                <HiPencil className="mr-1 h-4 w-4" />
-                Edit
-              </Button>
-              <Button
-                size="sm"
-                color="gray"
-                onClick={() => {
-                  const listItem = documents.find(
-                    (d) => d.id === selectedDoc.id
-                  )
-                  if (listItem) {
-                    setDeleteTarget(listItem)
-                    setShowDeleteModal(true)
+              {canEdit && (
+                <Button
+                  size="sm"
+                  color="gray"
+                  onClick={() => setEditor({ open: true, doc: selectedDoc })}
+                >
+                  <HiPencil className="mr-1 h-4 w-4" />
+                  Edit
+                </Button>
+              )}
+              {canDelete && (
+                <Tooltip
+                  content={
+                    citedBy.length > 0
+                      ? `Evidence for ${citedBy.length} event${citedBy.length !== 1 ? 's' : ''} on the books. Point ${citedBy.length !== 1 ? 'them' : 'it'} at another document, or void ${citedBy.length !== 1 ? 'them' : 'it'}, first.`
+                      : 'Delete'
                   }
-                }}
-              >
-                <HiTrash className="mr-1 h-4 w-4 text-red-500" />
-                Delete
-              </Button>
+                >
+                  <Button
+                    size="sm"
+                    color="gray"
+                    disabled={citedBy.length > 0}
+                    onClick={() => {
+                      const listItem = documents.find(
+                        (d) => d.id === selectedDoc.id
+                      )
+                      if (listItem) {
+                        setDeleteTarget(listItem)
+                        setShowDeleteModal(true)
+                      }
+                    }}
+                  >
+                    <HiTrash className="mr-1 h-4 w-4 text-red-500" />
+                    Delete
+                  </Button>
+                </Tooltip>
+              )}
             </div>
           )}
         </div>
@@ -462,10 +523,12 @@ export function DocumentsPageContent() {
               )}
               <div className="flex-1" />
               <SourceBadge sourceType={selectedDoc.source_type} />
-              <span className="text-xs text-gray-500 dark:text-gray-400">
-                {selectedDoc.sections_indexed} section
-                {selectedDoc.sections_indexed !== 1 ? 's' : ''}
-              </span>
+              {!selectedDoc.file && (
+                <span className="text-xs text-gray-500 dark:text-gray-400">
+                  {selectedDoc.sections_indexed} section
+                  {selectedDoc.sections_indexed !== 1 ? 's' : ''}
+                </span>
+              )}
             </div>
             {/* Row 2: Tags */}
             <div className="flex flex-wrap items-center gap-4">
@@ -495,6 +558,15 @@ export function DocumentsPageContent() {
           {detailLoading ? (
             <div className="flex h-full items-center justify-center">
               <Spinner size="lg" />
+            </div>
+          ) : selectedDoc?.file ? (
+            <div className="h-full overflow-y-auto">
+              <DocumentFilePanel
+                file={selectedDoc.file}
+                evidenceFor={citedBy}
+                downloading={downloading}
+                onDownload={handleDownload}
+              />
             </div>
           ) : selectedDoc ? (
             <div className="h-full overflow-y-auto">
@@ -536,8 +608,9 @@ export function DocumentsPageContent() {
                   {deleteTarget.document_title}
                 </p>
                 <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  {deleteTarget.section_count} section
-                  {deleteTarget.section_count !== 1 ? 's' : ''} will be deleted
+                  {deleteTarget.file
+                    ? 'The stored file will be deleted'
+                    : `${deleteTarget.section_count} section${deleteTarget.section_count !== 1 ? 's' : ''} will be deleted`}
                 </p>
               </div>
             )}
@@ -623,11 +696,13 @@ export function DocumentsPageContent() {
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="text-xs text-gray-500 dark:text-gray-400">
-                    {doc.section_count} section
-                    {doc.section_count !== 1 ? 's' : ''}
-                  </span>
-                  {!isRepository && doc.source_type === 'uploaded_doc' && (
+                  {!doc.file && (
+                    <span className="text-xs text-gray-500 dark:text-gray-400">
+                      {doc.section_count} section
+                      {doc.section_count !== 1 ? 's' : ''}
+                    </span>
+                  )}
+                  {!isRepository && isDeletable(doc.source_type) && (
                     <div
                       role="toolbar"
                       aria-label="Document actions"
@@ -639,15 +714,17 @@ export function DocumentsPageContent() {
                         }
                       }}
                     >
-                      <Tooltip content="Edit">
-                        <Button
-                          size="xs"
-                          color="gray"
-                          onClick={() => handleEditFromList(doc)}
-                        >
-                          <HiPencil className="h-3.5 w-3.5" />
-                        </Button>
-                      </Tooltip>
+                      {doc.source_type === TEXT_SOURCE_TYPE && (
+                        <Tooltip content="Edit">
+                          <Button
+                            size="xs"
+                            color="gray"
+                            onClick={() => handleEditFromList(doc)}
+                          >
+                            <HiPencil className="h-3.5 w-3.5" />
+                          </Button>
+                        </Tooltip>
+                      )}
                       <Tooltip content="Delete">
                         <Button
                           size="xs"
@@ -700,8 +777,9 @@ export function DocumentsPageContent() {
                 {deleteTarget.document_title}
               </p>
               <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                {deleteTarget.section_count} section
-                {deleteTarget.section_count !== 1 ? 's' : ''} will be deleted
+                {deleteTarget.file
+                  ? 'The stored file will be deleted'
+                  : `${deleteTarget.section_count} section${deleteTarget.section_count !== 1 ? 's' : ''} will be deleted`}
               </p>
             </div>
           )}
