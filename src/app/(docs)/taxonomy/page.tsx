@@ -26,7 +26,7 @@ const TITLE = 'Framework taxonomies | RoboSystems'
 const DESCRIPTION =
   'The reporting taxonomies RoboSystems ships: rs-gaap and its disclosures, metrics and drivers, built on the fac and cm frameworks, with every concept, its definition, its place in the calculation and presentation networks, and its references.'
 
-/** Frameworks in reading order: the reporting vocabulary first, then what it builds on. */
+/** Frameworks in reading order: the reporting taxonomy first, then what it builds on. */
 const FRAMEWORK_ORDER = ['rs-gaap', 'fac', 'cm']
 
 function frameworkDescription(
@@ -36,9 +36,9 @@ function frameworkDescription(
   const count = elements ? elements.toLocaleString('en-US') : null
   switch (framework) {
     case 'rs-gaap':
-      return `The reporting vocabulary: ${count ?? 'the'} US GAAP concepts, chosen by what filers use in their latest 10-Ks, with the calculations, presentation, labels, ASC references and disclosures a statement is built from. Concepts keep their us-gaap names.`
+      return `The reporting taxonomy: ${count ?? 'the'} US GAAP concepts, chosen by what filers use in their latest 10-Ks, with the calculations, presentation, labels, ASC references and disclosures a statement is built from. Concepts keep their us-gaap names.`
     case 'fac':
-      return `Fundamental Accounting Concepts: ${count ?? 'the'} high-level concepts (assets, revenue, net income) and the accounting identities that tie them together, plus the trait vocabulary every framework uses to classify an element. Derived from Charlie Hoffman's FAC.`
+      return `Fundamental Accounting Concepts: ${count ?? 'the'} high-level concepts (assets, revenue, net income) and the accounting identities that tie them together, plus the traits every framework uses to classify an element. Derived from Charlie Hoffman's FAC.`
     case 'cm':
       return 'Conceptual Model: two concepts, Debit and Credit, that give each chart-of-accounts line its posting side. It is not a reporting taxonomy.'
     default:
@@ -72,7 +72,7 @@ export default async function TaxonomyPage() {
     <VocabularyShell crumbs={crumbs}>
       <PageHeader title="Framework taxonomies">
         <p className="mt-6 text-lg text-gray-400">
-          Accounting vocabulary as data: the concepts a chart of accounts is
+          Accounting taxonomies as data: the concepts a chart of accounts is
           mapped onto and a report is tagged with, published as JSON-LD
           packages. Every concept named on this domain has a page at its own
           address.
