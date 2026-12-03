@@ -24,10 +24,10 @@ export const revalidate = 300
 
 const TITLE = 'Framework taxonomies | RoboSystems'
 const DESCRIPTION =
-  'The reporting taxonomies RoboSystems ships: rs-gaap and its disclosures, metrics and drivers, built on the fac and cm frameworks, with every concept, its definition, its place in the calculation and presentation networks, and its references.'
+  'The reporting taxonomies RoboSystems ships: rs-gaap and its disclosures, metrics and drivers and the fac framework it builds on, with every concept, its definition, its place in the calculation and presentation networks, and its references.'
 
 /** Frameworks in reading order: the reporting taxonomy first, then what it builds on. */
-const FRAMEWORK_ORDER = ['rs-gaap', 'fac', 'cm']
+const FRAMEWORK_ORDER = ['rs-gaap', 'fac']
 
 function frameworkDescription(
   framework: string,
@@ -39,8 +39,6 @@ function frameworkDescription(
       return `The reporting taxonomy: ${count ?? 'the'} US GAAP concepts, chosen by what filers use in their latest 10-Ks, with the calculations, presentation, labels, ASC references and disclosures a statement is built from. Concepts keep their us-gaap names.`
     case 'fac':
       return `Fundamental Accounting Concepts: ${count ?? 'the'} high-level concepts (assets, revenue, net income) and the accounting identities that tie them together, plus the traits every framework uses to classify an element. Derived from Charlie Hoffman's FAC.`
-    case 'cm':
-      return 'Conceptual Model: two concepts, Debit and Credit, that give each chart-of-accounts line its posting side. It is not a reporting taxonomy.'
     default:
       return null
   }
