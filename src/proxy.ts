@@ -19,7 +19,7 @@ export function proxy(_request: NextRequest) {
   const isDevelopment = process.env.NODE_ENV === 'development'
 
   // CloudFront CDN serving the research/blog portal's images, video, and audio
-  // (the catalog + per-report assets produced by robosystems-content-machine).
+  // (the catalog + per-report assets produced by the content pipeline).
   const RESEARCH_ASSETS = 'https://assets.robosystems.ai'
 
   // The Data Lake upload PUTs the file straight to the presigned URL the API
