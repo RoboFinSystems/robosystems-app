@@ -52,6 +52,7 @@ export default async function TermPage({ params }: Props) {
   const term = await getTerm(name)
   if (!term) notFound()
   const catalog = await getVocabularyCatalog()
+  const parents = [...term.subclass_of, ...(term.subproperty_of ?? [])]
 
   const crumbs = [
     { name: 'Vocabulary', path: VOCAB_BASE_PATH },
@@ -113,13 +114,21 @@ export default async function TermPage({ params }: Props) {
           {
             label: 'A kind of',
             value:
-              term.subclass_of.length > 0 &&
-              term.subclass_of.map((parent, i) => (
+              parents.length > 0 &&
+              parents.map((parent, i) => (
                 <span key={parent}>
                   {i > 0 && ', '}
                   <Mono href={qnamePath(parent)}>{parent}</Mono>
                 </span>
               )),
+          },
+          {
+            label: 'See also',
+            value: <IriList iris={term.see_also} />,
+          },
+          {
+            label: 'Derived from',
+            value: <IriList iris={term.derived_from} />,
           },
         ]}
       />
@@ -160,5 +169,19 @@ export default async function TermPage({ params }: Props) {
         />
       </Section>
     </VocabularyShell>
+  )
+}
+
+/** Links out of the vocabulary: a standard's IRI or the work a term came from. */
+function IriList({ iris }: { iris?: string[] }) {
+  if (!iris || iris.length === 0) return null
+  return (
+    <ul className="space-y-1">
+      {iris.map((iri) => (
+        <li key={iri}>
+          <Mono href={iri}>{iri}</Mono>
+        </li>
+      ))}
+    </ul>
   )
 }

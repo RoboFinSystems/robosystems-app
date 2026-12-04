@@ -63,6 +63,12 @@ export interface Term extends TermSummary {
   domain: string | null
   range: string | null
   subclass_of: string[]
+  /** Absent from records published before these fields existed. */
+  subproperty_of?: string[]
+  /** Full IRIs of what the term stands for in another standard. */
+  see_also?: string[]
+  /** Full IRIs of the work the term was derived from. */
+  derived_from?: string[]
   properties: string[]
 }
 
