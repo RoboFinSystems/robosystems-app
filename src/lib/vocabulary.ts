@@ -285,6 +285,10 @@ export async function getVocabularyPaths(): Promise<string[]> {
   }
 }
 
+/** What the label role group is, shown above it on the index and on a class page. */
+export const LABEL_GROUP_NOTE =
+  'One property per XBRL label role, each a kind of rdfs:label, in families: the common roles first, then the negated, the positive, negative and zero variants, and the older US roles.'
+
 /** A label role term: the vocabulary declares each a kind of rdfs:label. */
 export function isLabelTerm(
   term: Pick<TermSummary, 'subproperty_of'>
