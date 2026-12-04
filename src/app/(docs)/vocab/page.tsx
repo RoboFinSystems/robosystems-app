@@ -12,6 +12,7 @@ import {
   VOCAB_BASE_PATH,
   getVocabularyCatalog,
   orBuildFallback,
+  splitLabelTerms,
   termPath,
   type TermSummary,
 } from '@/lib/vocabulary'
@@ -120,7 +121,9 @@ export default async function VocabularyPage() {
         const terms = vocabulary.terms.filter((t) => t.section === section.key)
         if (terms.length === 0) return null
         const classes = terms.filter((t) => t.kind === 'class')
-        const properties = terms.filter((t) => t.kind === 'property')
+        const { labels, others: properties } = splitLabelTerms(
+          terms.filter((t) => t.kind === 'property')
+        )
         return (
           <Section
             key={section.key}
@@ -142,6 +145,19 @@ export default async function VocabularyPage() {
                   Properties
                 </h3>
                 <TermTable terms={properties} />
+              </>
+            )}
+            {labels.length > 0 && (
+              <>
+                <h3 className="mt-8 mb-3 text-sm font-semibold tracking-wide text-gray-500 uppercase">
+                  Labels
+                </h3>
+                <p className="mb-4 text-sm text-gray-500">
+                  One property per XBRL label role, each a kind of rdfs:label,
+                  in families: the common roles first, then the negated, the
+                  positive, negative and zero variants, and the older US roles.
+                </p>
+                <TermTable terms={labels} />
               </>
             )}
           </Section>
