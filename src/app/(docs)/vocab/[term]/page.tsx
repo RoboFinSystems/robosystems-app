@@ -13,7 +13,9 @@ import {
   getTerm,
   getVocabularyCatalog,
   qnamePath,
+  splitLabelTerms,
   termPath,
+  type TermSummary,
 } from '@/lib/vocabulary'
 import type { Metadata } from 'next'
 import { notFound, redirect } from 'next/navigation'
@@ -52,6 +54,21 @@ export default async function TermPage({ params }: Props) {
   const term = await getTerm(name)
   if (!term) notFound()
   const catalog = await getVocabularyCatalog()
+  const parents = [...term.subclass_of, ...(term.subproperty_of ?? [])]
+  const summaries = new Map(catalog.vocabulary.terms.map((t) => [t.name, t]))
+  const { labels, others } = splitLabelTerms(
+    term.properties.map(
+      (name): TermSummary =>
+        summaries.get(name) ?? {
+          name,
+          kind: 'property',
+          section: term.section,
+          label: null,
+          comment: null,
+          deprecated: false,
+        }
+    )
+  )
 
   const crumbs = [
     { name: 'Vocabulary', path: VOCAB_BASE_PATH },
@@ -113,30 +130,43 @@ export default async function TermPage({ params }: Props) {
           {
             label: 'A kind of',
             value:
-              term.subclass_of.length > 0 &&
-              term.subclass_of.map((parent, i) => (
+              parents.length > 0 &&
+              parents.map((parent, i) => (
                 <span key={parent}>
                   {i > 0 && ', '}
                   <Mono href={qnamePath(parent)}>{parent}</Mono>
                 </span>
               )),
           },
+          {
+            label: 'See also',
+            value: <IriList iris={term.see_also} />,
+          },
+          {
+            label: 'Derived from',
+            value: <IriList iris={term.derived_from} />,
+          },
         ]}
       />
 
-      {term.properties.length > 0 && (
+      {others.length > 0 && (
         <Section title={`Properties of ${term.qname}`} id="properties">
           <p className="mb-4 text-sm text-gray-500">
             The properties declared on this class alone. A property used on
             several kinds of node says so in its own definition.
           </p>
-          <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {term.properties.map((property) => (
-              <li key={property}>
-                <Mono href={termPath(property)}>rs:{property}</Mono>
-              </li>
-            ))}
-          </ul>
+          <TermNames terms={others} />
+        </Section>
+      )}
+
+      {labels.length > 0 && (
+        <Section title={`Labels of ${term.qname}`} id="labels">
+          <p className="mb-4 text-sm text-gray-500">
+            One property per XBRL label role, in families: the common roles
+            first, then the negated, the positive, negative and zero variants,
+            and the older US roles.
+          </p>
+          <TermNames terms={labels} />
         </Section>
       )}
 
@@ -160,5 +190,31 @@ export default async function TermPage({ params }: Props) {
         />
       </Section>
     </VocabularyShell>
+  )
+}
+
+/** Links out of the vocabulary: a standard's IRI or the work a term came from. */
+function IriList({ iris }: { iris?: string[] }) {
+  if (!iris || iris.length === 0) return null
+  return (
+    <ul className="space-y-1">
+      {iris.map((iri) => (
+        <li key={iri}>
+          <Mono href={iri}>{iri}</Mono>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function TermNames({ terms }: { terms: TermSummary[] }) {
+  return (
+    <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+      {terms.map((t) => (
+        <li key={t.name}>
+          <Mono href={termPath(t.name)}>rs:{t.name}</Mono>
+        </li>
+      ))}
+    </ul>
   )
 }

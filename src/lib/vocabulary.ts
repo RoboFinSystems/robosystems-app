@@ -55,6 +55,10 @@ export interface TermSummary {
   label: string | null
   comment: string | null
   deprecated: boolean
+  /** The term's place in ontology.ttl. Absent from older catalogs. */
+  order?: number
+  /** Absent from records published before these fields existed. */
+  subproperty_of?: string[]
 }
 
 export interface Term extends TermSummary {
@@ -63,6 +67,10 @@ export interface Term extends TermSummary {
   domain: string | null
   range: string | null
   subclass_of: string[]
+  /** Full IRIs of what the term stands for in another standard. */
+  see_also?: string[]
+  /** Full IRIs of the work the term was derived from. */
+  derived_from?: string[]
   properties: string[]
 }
 
@@ -275,6 +283,33 @@ export async function getVocabularyPaths(): Promise<string[]> {
   } catch {
     return []
   }
+}
+
+/** A label role term: the vocabulary declares each a kind of rdfs:label. */
+export function isLabelTerm(
+  term: Pick<TermSummary, 'subproperty_of'>
+): boolean {
+  return term.subproperty_of?.includes('rdfs:label') ?? false
+}
+
+/**
+ * Split terms into label roles, in the order ontology.ttl declares them (in
+ * families: standard, terse, total, negated, ...), and the rest, by name.
+ */
+export function splitLabelTerms<T extends TermSummary>(
+  terms: T[]
+): { labels: T[]; others: T[] } {
+  const labels = terms
+    .filter(isLabelTerm)
+    .sort(
+      (a, b) =>
+        (a.order ?? Number.MAX_SAFE_INTEGER) -
+        (b.order ?? Number.MAX_SAFE_INTEGER)
+    )
+  const others = terms
+    .filter((t) => !isLabelTerm(t))
+    .sort((a, b) => a.name.localeCompare(b.name))
+  return { labels, others }
 }
 
 export function termPath(name: string): string {

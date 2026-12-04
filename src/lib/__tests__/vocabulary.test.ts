@@ -7,11 +7,13 @@ import {
   getVocabularyCatalog,
   getVocabularyPaths,
   groupRelations,
+  isLabelTerm,
   isSafePath,
   isVocabularyPublished,
   namespaceOf,
   namespaceTitle,
   qnamePath,
+  splitLabelTerms,
   tail,
   type Relation,
   type VocabularyCatalog,
@@ -235,5 +237,41 @@ describe('groupRelations', () => {
     expect(groupRelations([relation({ type: 'custom' })])[0].title).toBe(
       'custom (to)'
     )
+  })
+})
+
+describe('splitLabelTerms', () => {
+  const term = (name: string, order?: number, subproperty_of?: string[]) => ({
+    name,
+    kind: 'property' as const,
+    section: 'Taxonomy',
+    label: null,
+    comment: null,
+    deprecated: false,
+    order,
+    subproperty_of,
+  })
+
+  it('lists label roles in declaration order and the rest by name', () => {
+    const { labels, others } = splitLabelTerms([
+      term('negatedTotal', 40, ['rdfs:label']),
+      term('itemType', 5),
+      term('terseLabel', 21, ['rdfs:label']),
+      term('abstract', 9),
+      term('negatedTotalLabel', 30, ['rdfs:label']),
+    ])
+    expect(labels.map((t) => t.name)).toEqual([
+      'terseLabel',
+      'negatedTotalLabel',
+      'negatedTotal',
+    ])
+    expect(others.map((t) => t.name)).toEqual(['abstract', 'itemType'])
+  })
+
+  it('treats a catalog without the new fields as having no labels', () => {
+    expect(isLabelTerm(term('terseLabel'))).toBe(false)
+    const { labels, others } = splitLabelTerms([term('b'), term('a')])
+    expect(labels).toEqual([])
+    expect(others.map((t) => t.name)).toEqual(['a', 'b'])
   })
 })
