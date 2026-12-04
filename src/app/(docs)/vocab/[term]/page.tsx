@@ -8,6 +8,7 @@ import {
 } from '@/components/vocabulary/VocabularyShell'
 import { publicPageMetadata } from '@/lib/site'
 import {
+  LABEL_GROUP_NOTE,
   VOCABULARY_CATALOG_URL,
   VOCAB_BASE_PATH,
   getTerm,
@@ -140,11 +141,11 @@ export default async function TermPage({ params }: Props) {
           },
           {
             label: 'See also',
-            value: <IriList iris={term.see_also} />,
+            value: iriList(term.see_also),
           },
           {
             label: 'Derived from',
-            value: <IriList iris={term.derived_from} />,
+            value: iriList(term.derived_from),
           },
         ]}
       />
@@ -161,11 +162,7 @@ export default async function TermPage({ params }: Props) {
 
       {labels.length > 0 && (
         <Section title={`Labels of ${term.qname}`} id="labels">
-          <p className="mb-4 text-sm text-gray-500">
-            One property per XBRL label role, in families: the common roles
-            first, then the negated, the positive, negative and zero variants,
-            and the older US roles.
-          </p>
+          <p className="mb-4 text-sm text-gray-500">{LABEL_GROUP_NOTE}</p>
           <TermNames terms={labels} />
         </Section>
       )}
@@ -193,8 +190,12 @@ export default async function TermPage({ params }: Props) {
   )
 }
 
-/** Links out of the vocabulary: a standard's IRI or the work a term came from. */
-function IriList({ iris }: { iris?: string[] }) {
+/**
+ * Links out of the vocabulary: a standard's IRI or the work a term came from.
+ * Null when there are none, so Facts leaves the row out rather than showing it
+ * empty (it hides null values, and an element is never null).
+ */
+function iriList(iris?: string[]) {
   if (!iris || iris.length === 0) return null
   return (
     <ul className="space-y-1">

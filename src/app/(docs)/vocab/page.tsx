@@ -7,6 +7,7 @@ import {
 } from '@/components/vocabulary/VocabularyShell'
 import { publicPageMetadata } from '@/lib/site'
 import {
+  LABEL_GROUP_NOTE,
   TAXONOMY_BASE_PATH,
   VOCABULARY_SECTIONS,
   VOCAB_BASE_PATH,
@@ -152,11 +153,7 @@ export default async function VocabularyPage() {
                 <h3 className="mt-8 mb-3 text-sm font-semibold tracking-wide text-gray-500 uppercase">
                   Labels
                 </h3>
-                <p className="mb-4 text-sm text-gray-500">
-                  One property per XBRL label role, each a kind of rdfs:label,
-                  in families: the common roles first, then the negated, the
-                  positive, negative and zero variants, and the older US roles.
-                </p>
+                <p className="mb-4 text-sm text-gray-500">{LABEL_GROUP_NOTE}</p>
                 <TermTable terms={labels} />
               </>
             )}
