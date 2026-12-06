@@ -68,8 +68,8 @@ export default function HeroSection() {
               graph of them.
             </p>
             <p className="mx-auto mt-4 max-w-3xl text-sm text-gray-400 sm:text-base xl:mx-0">
-              Built by an ex-Workiva principal financial knowledge engineer and
-              inactive CPA. Our own companies&apos; books are kept on it.
+              Built by a former Workiva principal financial knowledge engineer
+              and inactive CPA. Our own companies&apos; books are kept on it.
             </p>
 
             {/* CTA Buttons */}
