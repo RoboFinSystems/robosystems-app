@@ -1,6 +1,6 @@
 'use client'
 
-import { GraphGalaxies, GraphOrb } from '@robosystems/core/graph-stage'
+import { Dust, GraphGalaxies, GraphOrb } from '@robosystems/core/graph-stage'
 import { LogoBadge } from '@robosystems/core/ui-components/Logo'
 import Link from 'next/link'
 
@@ -10,6 +10,7 @@ export default function ApplicationsSection() {
       id="applications"
       className="relative bg-linear-to-b from-black to-zinc-900 py-16 sm:py-24"
     >
+      <Dust />
       <GraphOrb side="left" count={3} />
       <GraphGalaxies count={2} keepClear="left" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

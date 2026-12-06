@@ -2,7 +2,7 @@
 
 import { mcpEndpointFor } from '@/lib/mcp'
 import { CHATGPT_PLUGIN_URL, CLAUDE_CONNECTOR_URL } from '@/lib/site'
-import { GraphGalaxies, GraphOrb } from '@robosystems/core/graph-stage'
+import { Dust, GraphGalaxies, GraphOrb } from '@robosystems/core/graph-stage'
 import { LiveDemo } from '@robosystems/core/ui-components'
 import Link from 'next/link'
 
@@ -12,6 +12,7 @@ export default function SECRepositorySection() {
       id="sec-repository"
       className="relative overflow-hidden bg-black py-16 sm:py-24"
     >
+      <Dust />
       <GraphOrb side="right" count={1} />
       <GraphGalaxies count={2} keepClear="right" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

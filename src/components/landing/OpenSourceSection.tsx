@@ -1,12 +1,13 @@
 'use client'
 
 import { BOOK_PATH } from '@/lib/site'
-import { GraphGalaxies, GraphOrb } from '@robosystems/core/graph-stage'
+import { Dust, GraphGalaxies, GraphOrb } from '@robosystems/core/graph-stage'
 import Link from 'next/link'
 
 export default function OpenSourceSection() {
   return (
     <section id="opensource" className="relative bg-black py-16 sm:py-24">
+      <Dust />
       <GraphOrb side="right" count={2} />
       <GraphGalaxies count={2} keepClear="right" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

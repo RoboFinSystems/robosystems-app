@@ -7,7 +7,7 @@ export default function FeaturesGrid() {
       id="features"
       className="relative overflow-hidden bg-black py-16 sm:py-24"
     >
-      <Dust className="[mask-image:linear-gradient(to_bottom,black_55%,transparent)]" />
+      <Dust />
       <GraphGalaxies count={3} />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-16 text-center">
