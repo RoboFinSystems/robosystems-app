@@ -20,8 +20,14 @@ export default function FeaturesGrid() {
             all of them over MCP.
           </p>
           <p className="mx-auto mt-4 max-w-3xl text-sm text-gray-400 sm:text-base">
-            Your company&apos;s graph and the SEC repository share one ontology,
-            labelled in XBRL&apos;s standard terms wherever XBRL has one, so
+            Your company&apos;s graph and the SEC repository share{' '}
+            <Link
+              href="/vocab"
+              className="text-secondary-400 hover:text-secondary-300"
+            >
+              one ontology
+            </Link>
+            , labelled in XBRL&apos;s standard terms wherever XBRL has one, so
             your numbers and a public company&apos;s compare line for line.
           </p>
         </div>
