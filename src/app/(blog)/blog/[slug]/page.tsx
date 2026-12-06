@@ -215,7 +215,7 @@ export default async function BlogPostPage({
             <h3 className="font-bold text-white">{post.author}</h3>
             <p className="mt-1 text-gray-400">
               RoboSystems, the open-source knowledge graph for finance, is built
-              by an ex-Workiva principal financial knowledge engineer and
+              by a former Workiva principal financial knowledge engineer and
               inactive CPA. Our own companies&apos; books are kept on it.
             </p>
           </div>

@@ -5,14 +5,14 @@ import AboutContent from './content'
 export const metadata: Metadata = {
   title: 'About | RoboSystems',
   description:
-    'Who builds RoboSystems, the open-source knowledge graph for finance: an ex-Workiva principal financial knowledge engineer and inactive CPA.',
+    'Who builds RoboSystems, the open-source knowledge graph for finance: a former Workiva principal financial knowledge engineer and inactive CPA.',
   alternates: { canonical: 'https://robosystems.ai/about' },
   openGraph: {
     type: 'website',
     url: 'https://robosystems.ai/about',
     title: 'About RoboSystems',
     description:
-      'Who builds RoboSystems, the open-source knowledge graph for finance: an ex-Workiva principal financial knowledge engineer and inactive CPA.',
+      'Who builds RoboSystems, the open-source knowledge graph for finance: a former Workiva principal financial knowledge engineer and inactive CPA.',
     images: [OG_IMAGE],
   },
 }

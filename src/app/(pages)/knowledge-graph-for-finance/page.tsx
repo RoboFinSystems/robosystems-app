@@ -256,8 +256,8 @@ export default function KnowledgeGraphForFinancePage() {
               your own hardware.
             </p>
             <p>
-              Built by an ex-Workiva principal financial knowledge engineer and
-              inactive CPA. Our own companies&apos; books are kept on it.
+              Built by a former Workiva principal financial knowledge engineer
+              and inactive CPA. Our own companies&apos; books are kept on it.
             </p>
           </Section>
 
