@@ -70,6 +70,7 @@ export default async function TermPage({ params }: Props) {
         }
     )
   )
+  const otherProperties = term.other_properties ?? []
 
   const crumbs = [
     { name: 'Vocabulary', path: VOCAB_BASE_PATH },
@@ -164,6 +165,33 @@ export default async function TermPage({ params }: Props) {
         <Section title={`Labels of ${term.qname}`} id="labels">
           <p className="mb-4 text-sm text-gray-500">{LABEL_GROUP_NOTE}</p>
           <TermNames terms={labels} />
+        </Section>
+      )}
+
+      {otherProperties.length > 0 && (
+        <Section title="From other vocabularies" id="other-vocabularies">
+          <p className="mb-4 text-sm text-gray-500">
+            What {term.qname} carries under another standard&apos;s own term.
+            The vocabulary declares none of these: each is defined where it
+            comes from.
+          </p>
+          <div className="overflow-hidden rounded-xl border border-gray-800">
+            <table className="w-full text-left text-sm">
+              <tbody>
+                {otherProperties.map((other) => (
+                  <tr
+                    key={other.qname}
+                    className="border-b border-gray-800 align-top last:border-b-0"
+                  >
+                    <th scope="row" className="w-64 px-4 py-3 font-normal">
+                      <Mono href={other.iri}>{other.qname}</Mono>
+                    </th>
+                    <td className="px-4 py-3 text-gray-300">{other.note}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </Section>
       )}
 

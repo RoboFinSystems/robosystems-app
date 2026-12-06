@@ -61,6 +61,23 @@ export interface TermSummary {
   subproperty_of?: string[]
 }
 
+/**
+ * A term a class carries that another vocabulary names (a period's xbrli:instant), with
+ * what it holds on that class. From shapes.ttl; the rs: vocabulary declares none of them.
+ */
+export interface OtherProperty {
+  qname: string
+  iri: string
+  note: string
+}
+
+/** One such term, once, with the names of the classes that carry it. */
+export interface OtherTerm {
+  qname: string
+  iri: string
+  used_on: string[]
+}
+
 export interface Term extends TermSummary {
   iri: string
   qname: string
@@ -72,6 +89,8 @@ export interface Term extends TermSummary {
   /** Full IRIs of the work the term was derived from. */
   derived_from?: string[]
   properties: string[]
+  /** Absent from records published before the field existed. */
+  other_properties?: OtherProperty[]
 }
 
 export interface NamespaceSummary {
@@ -113,6 +132,8 @@ export interface VocabularyCatalog {
     namespace: string
     files: Record<string, string>
     terms: TermSummary[]
+    /** Absent from catalogs published before the field existed. */
+    other_terms?: OtherTerm[]
   }
   namespaces: NamespaceSummary[]
   packages: PackageSummary[]
