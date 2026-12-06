@@ -200,7 +200,21 @@ export default function OpenSourceSection() {
                       wherever XBRL has one. Ledger reports use rs-gaap, the
                       RoboSystems reporting taxonomy, and leave as a holon
                       (RDF), a DataBook, Tavi JSON or XBRL 2.1. A graph you
-                      model yourself takes your own schema.
+                      model yourself takes your own schema. Browse{' '}
+                      <Link
+                        href="/vocab"
+                        className="text-secondary-400 hover:text-secondary-300"
+                      >
+                        the vocabulary
+                      </Link>{' '}
+                      and{' '}
+                      <Link
+                        href="/taxonomy"
+                        className="text-secondary-400 hover:text-secondary-300"
+                      >
+                        the taxonomies
+                      </Link>
+                      .
                     </p>
                   </div>
                 </li>
