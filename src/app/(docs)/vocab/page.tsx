@@ -70,6 +70,7 @@ export default async function VocabularyPage() {
   if (!catalog) notFound()
   const { vocabulary } = catalog
   const crumbs = [{ name: 'Vocabulary', path: VOCAB_BASE_PATH }]
+  const otherTerms = vocabulary.other_terms ?? []
 
   return (
     <VocabularyShell crumbs={crumbs}>
@@ -160,6 +161,42 @@ export default async function VocabularyPage() {
           </Section>
         )
       })}
+
+      {otherTerms.length > 0 && (
+        <Section title="From other vocabularies" id="other-vocabularies">
+          <p className="mb-6 text-gray-400">
+            The terms the documents take from another standard in place of an
+            rs: one, and the classes that carry each. None is declared here:
+            each is defined where it comes from.
+          </p>
+          <div className="overflow-hidden rounded-xl border border-gray-800">
+            <table className="w-full text-left text-sm">
+              <tbody>
+                {otherTerms.map((other) => (
+                  <tr
+                    key={other.qname}
+                    className="border-b border-gray-800 align-top last:border-b-0"
+                  >
+                    <th scope="row" className="w-64 px-4 py-3 font-normal">
+                      <Mono href={other.iri}>{other.qname}</Mono>
+                    </th>
+                    <td className="px-4 py-3 text-gray-300">
+                      {other.used_on.map((name, i) => (
+                        <span key={name}>
+                          {i > 0 && ', '}
+                          <Mono href={`${termPath(name)}#other-vocabularies`}>
+                            rs:{name}
+                          </Mono>
+                        </span>
+                      ))}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Section>
+      )}
     </VocabularyShell>
   )
 }
