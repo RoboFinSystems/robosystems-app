@@ -57,6 +57,7 @@ export default function PricingContent({
 
         {/* Pricing Section */}
         <section className="relative bg-zinc-950 py-16 sm:py-20">
+          <Dust />
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <GraphPricing
               isAuthenticated={isAuthenticated}
@@ -180,8 +181,9 @@ export default function PricingContent({
         <DeploymentSection />
 
         {/* CTA Section */}
-        <section className="bg-black py-16">
-          <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+        <section className="relative bg-black py-16">
+          <Dust />
+          <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
             <h2 className="font-heading mb-4 text-3xl font-bold text-white">
               Not sure which fits?
             </h2>

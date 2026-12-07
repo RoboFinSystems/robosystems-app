@@ -50,6 +50,7 @@ export default function PlatformContent() {
 
         {/* Platform Overview with Screenshots */}
         <section className="relative bg-zinc-950 py-16 sm:py-20">
+          <Dust />
           <GraphGalaxies count={1} />
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-12 text-center">
@@ -85,6 +86,7 @@ export default function PlatformContent() {
 
         {/* AI-Powered Console */}
         <section className="relative bg-black py-16 sm:py-20">
+          <Dust />
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-12 text-center">
               <h2 className="font-heading mb-4 text-3xl font-bold text-white sm:text-4xl">
@@ -188,8 +190,9 @@ export default function PlatformContent() {
         <SchemaArchitecture />
 
         {/* CTA Section */}
-        <section className="bg-zinc-950 py-16">
-          <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+        <section className="relative bg-zinc-950 py-16">
+          <Dust />
+          <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
             <h2 className="font-heading mb-4 text-3xl font-bold text-white">
               Talk it through in 20 minutes
             </h2>
