@@ -89,6 +89,16 @@ export interface Term extends TermSummary {
   /** Full IRIs of the work the term was derived from. */
   derived_from?: string[]
   properties: string[]
+  /**
+   * On a class, the properties it has in common with other classes. Absent
+   * from records published before the field existed.
+   */
+  shared_properties?: string[]
+  /**
+   * On a property used on several classes, their qnames. A property with a
+   * `domain` has none. Absent from records published before the field existed.
+   */
+  used_on?: string[]
   /** Absent from records published before the field existed. */
   other_properties?: OtherProperty[]
 }
