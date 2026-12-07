@@ -354,7 +354,7 @@ export default function BackupManagementContent() {
     return Math.round(bytes / Math.pow(k, i)) + ' ' + sizes[i]
   }
 
-  const formatDate = (dateString?: string) => {
+  const formatDate = (dateString?: string | null) => {
     if (!dateString) return '-'
     return new Date(dateString).toLocaleString()
   }
@@ -706,7 +706,7 @@ export default function BackupManagementContent() {
                   <span>{createOperationMonitor.progress}%</span>
                 </div>
                 <Progress
-                  progress={createOperationMonitor.progress}
+                  progress={createOperationMonitor.progress ?? 0}
                   color="blue"
                 />
                 {createOperationMonitor.currentStep && (

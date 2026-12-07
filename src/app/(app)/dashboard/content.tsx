@@ -65,6 +65,7 @@ export function GraphDashboardContent() {
   }, [graphId])
 
   const fetchDashboardData = async () => {
+    if (!graphId) return
     const requestedGraphId = graphId
     setLoading(true)
     setError(null)

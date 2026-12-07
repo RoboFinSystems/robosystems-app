@@ -390,6 +390,9 @@ function clip(text: string, max: number): string {
 /** What the selected AI run was asked and what it answered. */
 function RunCard({ run }: { run: OperatorRunDetail }) {
   const seconds = (run.duration_ms / 1000).toFixed(1)
+  const credits = run.credits_consumed ?? 0
+  const callCount = run.call_count ?? 0
+  const toolsCalled = run.tools_called ?? []
   return (
     <Card>
       <div className="flex flex-wrap items-center gap-2">
@@ -400,11 +403,9 @@ function RunCard({ run }: { run: OperatorRunDetail }) {
         <Badge color={RUN_STATUS_COLORS[run.status]}>{run.status}</Badge>
         <span className="text-sm text-gray-500 dark:text-gray-400">
           {new Date(run.started_at).toLocaleString()} · {seconds}s
-          {run.credits_consumed > 0
-            ? ` · ${run.credits_consumed.toFixed(1)} credits`
-            : ''}
-          {run.call_count > 0
-            ? ` · ${run.call_count} model ${run.call_count === 1 ? 'call' : 'calls'}`
+          {credits > 0 ? ` · ${credits.toFixed(1)} credits` : ''}
+          {callCount > 0
+            ? ` · ${callCount} model ${callCount === 1 ? 'call' : 'calls'}`
             : ''}
         </span>
       </div>
@@ -423,13 +424,13 @@ function RunCard({ run }: { run: OperatorRunDetail }) {
               ? clip(run.answer, 1200)
               : 'No answer was reached.'}
         </dd>
-        {run.tools_called.length > 0 && (
+        {toolsCalled.length > 0 && (
           <>
             <dt className="font-medium text-gray-700 dark:text-gray-300">
               Tools
             </dt>
             <dd className="text-gray-900 dark:text-white">
-              {run.tools_called.join(', ')}
+              {toolsCalled.join(', ')}
             </dd>
           </>
         )}
