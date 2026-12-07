@@ -195,6 +195,7 @@ export function UsageContent() {
   }, [graphId])
 
   const fetchUsageData = async () => {
+    if (!graphId) return
     const requestedGraphId = graphId
     setLoading(true)
     setError(null)

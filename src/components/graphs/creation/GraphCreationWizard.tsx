@@ -186,7 +186,7 @@ export function GraphCreationWizard({
         result = await graphCreation.createEntityGraph({
           entity_name: graphName,
           entity_identifier: formData.createEntity
-            ? formData.entityDetails?.ein
+            ? (formData.entityDetails?.ein ?? undefined)
             : undefined,
           entity_identifier_type:
             formData.createEntity && formData.entityDetails?.ein
@@ -201,7 +201,7 @@ export function GraphCreationWizard({
         })
       } else {
         result = await graphCreation.createGenericGraph({
-          graph_name: formData.genericGraphName,
+          graph_name: formData.genericGraphName ?? '',
           description: formData.genericGraphDescription,
           tags: formData.genericGraphTags,
           custom_schema: parseGraphSchema(formData.genericCustomSchema || ''),
@@ -289,9 +289,9 @@ export function GraphCreationWizard({
       case 'generic-graph':
         return (
           <GenericGraphStep
-            graphName={formData.genericGraphName}
+            graphName={formData.genericGraphName ?? ''}
             description={formData.genericGraphDescription || ''}
-            tags={formData.genericGraphTags}
+            tags={formData.genericGraphTags ?? []}
             customSchema={formData.genericCustomSchema || ''}
             onGraphNameChange={(name) =>
               setFormData({ ...formData, genericGraphName: name })
