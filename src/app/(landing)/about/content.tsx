@@ -107,6 +107,7 @@ export default function AboutContent() {
 
         {/* Why */}
         <section className="relative bg-zinc-950 py-16 sm:py-20">
+          <Dust />
           <GraphGalaxies count={1} />
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-12 text-center">
@@ -150,7 +151,8 @@ export default function AboutContent() {
 
         {/* What we make */}
         <section className="relative bg-black py-16 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Dust />
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-12 text-center">
               <h2 className={sectionHeading}>What we make</h2>
               <p className={sectionLede}>
@@ -182,7 +184,8 @@ export default function AboutContent() {
 
         {/* Founder */}
         <section id="founder" className="relative bg-zinc-950 py-16 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Dust />
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-5">
               <div className="lg:col-span-2">
                 <h2 className={sectionHeading}>Who builds it</h2>
@@ -261,7 +264,8 @@ export default function AboutContent() {
 
         {/* The companies */}
         <section className="relative bg-black py-16 sm:py-20">
-          <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+          <Dust />
+          <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
             <h2 className={sectionHeading}>The companies behind it</h2>
             <p className="text-lg text-gray-300">
               RoboSystems is built and operated by RFS LLC.{' '}
@@ -285,7 +289,8 @@ export default function AboutContent() {
 
         {/* Trust + CTA */}
         <section className="relative bg-zinc-950 py-16 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Dust />
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-3">
               <a
                 href="https://github.com/RoboFinSystems"
