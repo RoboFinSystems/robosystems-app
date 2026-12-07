@@ -14,7 +14,7 @@ import {
 import { startAuthentication, startRegistration } from '@simplewebauthn/browser'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { SignInForm } from '../SignInForm'
+import { loginErrorMessage, SignInForm } from '../SignInForm'
 
 const mockedGetCurrentAuthUser = vi.mocked(getCurrentAuthUser)
 const mockedLoginUser = vi.mocked(loginUser)
@@ -527,5 +527,24 @@ describe('SignInForm passkey MFA lanes', () => {
         )
       ).toBeInTheDocument()
     })
+  })
+})
+
+describe('loginErrorMessage', () => {
+  it('tells a blocked visitor how long the block has left', () => {
+    expect(
+      loginErrorMessage({
+        status: 429,
+        message: 'Too many failed attempts. Try again in about 12 minutes.',
+      })
+    ).toBe('Too many sign-in attempts. Try again in about 12 minutes.')
+    expect(
+      loginErrorMessage({
+        status: 429,
+        message: 'Too many failed attempts. Try again in about 1 minute.',
+      })
+    ).toBe('Too many sign-in attempts. Try again in about 1 minute.')
+    // A plain rate limit, or an older server, carries no time.
+    expect(loginErrorMessage({ status: 429 })).toMatch(/wait a few minutes/i)
   })
 })
