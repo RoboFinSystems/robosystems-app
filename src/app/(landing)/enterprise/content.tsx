@@ -255,6 +255,7 @@ export default function EnterpriseContent() {
 
         {/* The three modes */}
         <section className="relative bg-zinc-950 py-16 sm:py-20">
+          <Dust />
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-12 text-center">
               <h2 className={sectionHeading}>Pick where it runs</h2>
@@ -331,7 +332,8 @@ export default function EnterpriseContent() {
 
         {/* Comparison */}
         <section className="relative bg-black py-16 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Dust />
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-10 text-center">
               <h2 className={sectionHeading}>Side by side</h2>
               <p className={sectionLede}>
@@ -388,6 +390,7 @@ export default function EnterpriseContent() {
 
         {/* Identity & access */}
         <section className="relative bg-zinc-950 py-16 sm:py-20">
+          <Dust />
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-12 text-center">
               <h2 className={sectionHeading}>Identity &amp; access</h2>
@@ -419,7 +422,8 @@ export default function EnterpriseContent() {
 
         {/* Security & attestation */}
         <section className="relative bg-black py-16 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Dust />
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-5">
               <div className="lg:col-span-2">
                 <h2 className={sectionHeading}>
@@ -466,7 +470,8 @@ export default function EnterpriseContent() {
 
         {/* Nothing held hostage */}
         <section className="relative bg-zinc-950 py-16 sm:py-20">
-          <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+          <Dust />
+          <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
             <h2 className={sectionHeading}>Nothing held hostage</h2>
             <p className="text-lg text-gray-300">
               Every backup is a downloadable archive. Every graph is a remote
@@ -485,7 +490,8 @@ export default function EnterpriseContent() {
 
         {/* How buying works + CTA */}
         <section className="relative bg-black py-16 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Dust />
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-10 text-center">
               <h2 className={sectionHeading}>How buying works</h2>
             </div>
