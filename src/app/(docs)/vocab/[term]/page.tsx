@@ -57,19 +57,18 @@ export default async function TermPage({ params }: Props) {
   const catalog = await getVocabularyCatalog()
   const parents = [...term.subclass_of, ...(term.subproperty_of ?? [])]
   const summaries = new Map(catalog.vocabulary.terms.map((t) => [t.name, t]))
-  const { labels, others } = splitLabelTerms(
-    term.properties.map(
-      (name): TermSummary =>
-        summaries.get(name) ?? {
-          name,
-          kind: 'property',
-          section: term.section,
-          label: null,
-          comment: null,
-          deprecated: false,
-        }
-    )
-  )
+  const summarize = (name: string): TermSummary =>
+    summaries.get(name) ?? {
+      name,
+      kind: 'property',
+      section: term.section,
+      label: null,
+      comment: null,
+      deprecated: false,
+    }
+  const { labels, others } = splitLabelTerms(term.properties.map(summarize))
+  const shared = (term.shared_properties ?? []).map(summarize)
+  const usedOn = term.domain ? [term.domain] : (term.used_on ?? [])
   const otherProperties = term.other_properties ?? []
 
   const crumbs = [
@@ -119,9 +118,14 @@ export default async function TermPage({ params }: Props) {
           },
           {
             label: 'Used on',
-            value: term.domain && (
-              <Mono href={qnamePath(term.domain)}>{term.domain}</Mono>
-            ),
+            value:
+              usedOn.length > 0 &&
+              usedOn.map((cls, i) => (
+                <span key={cls}>
+                  {i > 0 && ', '}
+                  <Mono href={qnamePath(cls)}>{cls}</Mono>
+                </span>
+              )),
           },
           {
             label: 'Value',
@@ -154,10 +158,19 @@ export default async function TermPage({ params }: Props) {
       {others.length > 0 && (
         <Section title={`Properties of ${term.qname}`} id="properties">
           <p className="mb-4 text-sm text-gray-500">
-            The properties declared on this class alone. A property used on
-            several kinds of node says so in its own definition.
+            The properties declared on this class alone.
           </p>
           <TermNames terms={others} />
+        </Section>
+      )}
+
+      {shared.length > 0 && (
+        <Section title="Shared with other classes" id="shared-properties">
+          <p className="mb-4 text-sm text-gray-500">
+            Properties {term.qname} carries that other classes carry too. Each
+            says in its own definition what it means on this one.
+          </p>
+          <TermNames terms={shared} />
         </Section>
       )}
 
