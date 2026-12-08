@@ -104,8 +104,10 @@ export default function TermsOfService() {
               environments that share the parent graph's infrastructure and
               credit pool. The number of subgraphs available varies by
               subscription tier. Use subgraphs for development/staging
-              environments, department-specific data isolation, AI memory
-              layers, or version-controlled snapshots of your data.
+              environments, separate datasets, AI memory layers, or
+              version-controlled snapshots of your data. A subgraph separates
+              data, not people: everyone with access to the parent graph has the
+              same access to its subgraphs.
             </li>
             <li>
               <strong>Shared Data Repository Subscriptions: </strong>Access to
@@ -447,10 +449,7 @@ export default function TermsOfService() {
             <li>
               Managing user access and permissions within your organization
             </li>
-            <li>
-              Controlling access to specific subgraphs for different teams or
-              use cases
-            </li>
+            <li>Deciding who has access to each graph, and with which role</li>
             <li>Ensuring users comply with these Terms</li>
             <li>Activities conducted by users under your subscription</li>
             <li>Maintaining the confidentiality of access credentials</li>
@@ -458,8 +457,8 @@ export default function TermsOfService() {
 
           <p>
             <strong>Subgraph Access Control: </strong>You can create subgraphs
-            with granular access permissions, up to the limit included with your
-            subscription tier:
+            up to the limit included with your subscription tier. Access is
+            granted on the parent graph and covers every subgraph beneath it:
           </p>
           <ul className="mb-6 list-disc space-y-3 pl-6">
             <li>
@@ -471,8 +470,11 @@ export default function TermsOfService() {
               resources
             </li>
             <li>
-              You can grant users read, write, or admin access to specific
-              subgraphs
+              A user's role on the parent graph (viewer, member, or admin)
+              applies to all of its subgraphs. A viewer can read, a member can
+              read and write, and an admin can also manage members and
+              subgraphs. Access cannot be granted or restricted for one subgraph
+              alone
             </li>
             <li>
               All subgraph operations count against the parent graph's credit
