@@ -104,8 +104,10 @@ export default function TermsOfService() {
               environments that share the parent graph's infrastructure and
               credit pool. The number of subgraphs available varies by
               subscription tier. Use subgraphs for development/staging
-              environments, department-specific data isolation, AI memory
-              layers, or version-controlled snapshots of your data.
+              environments, separate datasets, AI memory layers, or
+              version-controlled snapshots of your data. A subgraph separates
+              data, not people: everyone with access to the parent graph has the
+              same access to its subgraphs.
             </li>
             <li>
               <strong>Shared Data Repository Subscriptions: </strong>Access to
@@ -204,16 +206,16 @@ export default function TermsOfService() {
 
           <p>
             <strong>Service Availability: </strong>We strive to maintain high
-            availability of our Platform, with different service levels and
-            support options based on your subscription tier. Higher tiers
-            receive priority support and enhanced infrastructure isolation.
+            availability of our Platform. Every graph database runs on its own
+            dedicated instance. Subscription tiers differ in memory, storage,
+            the number of subgraphs, backup retention, and AI credit allocation.
           </p>
 
           <p>
-            <strong>Data Backup and Recovery: </strong>We maintain regular
-            backups of your graph database with retention periods varying by
-            subscription tier. However, You are responsible for maintaining your
-            own backups of critical data.
+            <strong>Data Backups: </strong>We take a backup of your graph
+            database each night and keep it for a retention period that varies
+            by subscription tier. Backups are copies You can download. You are
+            responsible for maintaining your own backups of critical data.
           </p>
 
           <p>
@@ -447,10 +449,7 @@ export default function TermsOfService() {
             <li>
               Managing user access and permissions within your organization
             </li>
-            <li>
-              Controlling access to specific subgraphs for different teams or
-              use cases
-            </li>
+            <li>Deciding who has access to each graph, and with which role</li>
             <li>Ensuring users comply with these Terms</li>
             <li>Activities conducted by users under your subscription</li>
             <li>Maintaining the confidentiality of access credentials</li>
@@ -458,8 +457,8 @@ export default function TermsOfService() {
 
           <p>
             <strong>Subgraph Access Control: </strong>You can create subgraphs
-            with granular access permissions, up to the limit included with your
-            subscription tier:
+            up to the limit included with your subscription tier. Access is
+            granted on the parent graph and covers every subgraph beneath it:
           </p>
           <ul className="mb-6 list-disc space-y-3 pl-6">
             <li>
@@ -471,8 +470,11 @@ export default function TermsOfService() {
               resources
             </li>
             <li>
-              You can grant users read, write, or admin access to specific
-              subgraphs
+              A user's role on the parent graph (viewer, member, or admin)
+              applies to all of its subgraphs. A viewer can read, a member can
+              read and write, and an admin can also manage members and
+              subgraphs. Access cannot be granted or restricted for one subgraph
+              alone
             </li>
             <li>
               All subgraph operations count against the parent graph's credit
@@ -660,8 +662,9 @@ export default function TermsOfService() {
             <li>
               <strong>AI Credit System: </strong>Only AI operations (agent
               calls, natural language analysis, AI-powered features) consume
-              credits. All database operations, queries, imports, and exports
-              are free and unlimited within your storage allocation.
+              credits. Database operations, queries, imports, and exports are
+              included and consume no credits, subject to the rate and capacity
+              limits of your tier.
             </li>
           </ul>
 
@@ -705,7 +708,10 @@ export default function TermsOfService() {
             <li>
               Graph database instances with specified AI credit allocations
             </li>
-            <li>Unlimited database operations (queries, imports, exports)</li>
+            <li>
+              Database operations (queries, imports, exports) at no credit cost,
+              subject to the rate and capacity limits of your tier
+            </li>
             <li>
               Storage included with your tier's dedicated infrastructure
               (capacity varies by tier)
@@ -727,10 +733,14 @@ export default function TermsOfService() {
           </p>
           <ul className="mb-6 list-disc space-y-3 pl-6">
             <li>
-              Upgrade your subscription tier at any time (prorated billing
-              applies)
+              Change your subscription tier at any time. A change in either
+              direction takes effect immediately and is prorated: a charge for a
+              move up, a credit for a move down
             </li>
-            <li>Downgrade at the end of your current billing period</li>
+            <li>
+              Move to a smaller tier only when the graph fits within that tier's
+              subgraph and storage limits
+            </li>
             <li>Add or remove shared repository subscriptions</li>
           </ul>
 
