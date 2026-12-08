@@ -456,9 +456,9 @@ export default function TermsOfService() {
           </ul>
 
           <p>
-            <strong>Subgraph Access Control: </strong>You can create subgraphs
-            up to the limit included with your subscription tier. Access is
-            granted on the parent graph and covers every subgraph beneath it:
+            <strong>Subgraph Access: </strong>You can create subgraphs up to the
+            limit included with your subscription tier. Access is granted on the
+            parent graph and covers every subgraph beneath it:
           </p>
           <ul className="mb-6 list-disc space-y-3 pl-6">
             <li>
@@ -782,6 +782,11 @@ export default function TermsOfService() {
             <li>Dissatisfaction with Services</li>
             <li>Changes in your business requirements</li>
           </ul>
+
+          <p>
+            A proration credit for a move to a smaller tier is applied to your
+            account against future invoices. It is not a refund.
+          </p>
 
           <p>
             <strong>Data Retention After Cancellation:</strong>
