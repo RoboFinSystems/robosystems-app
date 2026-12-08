@@ -29,7 +29,7 @@ export const revalidate = 300
 
 const TITLE = 'The RoboSystems vocabulary (rs:) | RoboSystems'
 const DESCRIPTION =
-  'Every class and property in the RoboSystems RDF vocabulary: the terms framework packages and holon reports are written in, from taxonomy elements and facts to the ledger lines behind them.'
+  'Every class and property in the RoboSystems RDF vocabulary: the terms framework packages and holon reports are written in, from the ledger lines behind a fact to the taxonomy elements it is tagged with.'
 
 export const metadata: Metadata = publicPageMetadata({
   path: VOCAB_BASE_PATH,

@@ -19,8 +19,21 @@ export const VOCAB_BASE_PATH = '/vocab'
 export const TAXONOMY_BASE_PATH = '/taxonomy'
 export const SITE_ORIGIN = 'https://robosystems.ai'
 
-/** The parts of ontology.ttl, in the order a number travels. */
+/**
+ * The parts of ontology.ttl, in the order a number travels: from the books to the report,
+ * then what the report is tagged with. The file itself declares them in definition order.
+ */
 export const VOCABULARY_SECTIONS = [
+  {
+    key: 'Ledger',
+    title: 'Ledger',
+    body: 'The books a number starts in: events, transactions, entries and ledger lines, the agents and accounts they name, and the contributions that sum them into a fact.',
+  },
+  {
+    key: 'Report',
+    title: 'Report',
+    body: 'The report and its facts: the entity, the period, the unit and the dimensions each value points at.',
+  },
   {
     key: 'Taxonomy',
     title: 'Taxonomy',
@@ -30,16 +43,6 @@ export const VOCABULARY_SECTIONS = [
     key: 'Packages',
     title: 'Packages',
     body: 'What only a framework package or a chart template says: traits, disclosure rules, reporting styles, rules.',
-  },
-  {
-    key: 'Report',
-    title: 'Report',
-    body: 'The report and its facts: the entity, the period, the unit and the dimensions each value points at.',
-  },
-  {
-    key: 'Ledger',
-    title: 'Ledger',
-    body: 'The books behind the facts: contributions, ledger lines, entries, transactions, events and agents.',
   },
   {
     key: 'Retired',
