@@ -206,16 +206,16 @@ export default function TermsOfService() {
 
           <p>
             <strong>Service Availability: </strong>We strive to maintain high
-            availability of our Platform, with different service levels and
-            support options based on your subscription tier. Higher tiers
-            receive priority support and enhanced infrastructure isolation.
+            availability of our Platform. Every graph database runs on its own
+            dedicated instance. Subscription tiers differ in memory, storage,
+            the number of subgraphs, backup retention, and AI credit allocation.
           </p>
 
           <p>
-            <strong>Data Backup and Recovery: </strong>We maintain regular
-            backups of your graph database with retention periods varying by
-            subscription tier. However, You are responsible for maintaining your
-            own backups of critical data.
+            <strong>Data Backups: </strong>We take a backup of your graph
+            database each night and keep it for a retention period that varies
+            by subscription tier. Backups are copies You can download. You are
+            responsible for maintaining your own backups of critical data.
           </p>
 
           <p>
@@ -662,8 +662,9 @@ export default function TermsOfService() {
             <li>
               <strong>AI Credit System: </strong>Only AI operations (agent
               calls, natural language analysis, AI-powered features) consume
-              credits. All database operations, queries, imports, and exports
-              are free and unlimited within your storage allocation.
+              credits. Database operations, queries, imports, and exports are
+              included and consume no credits, subject to the rate and capacity
+              limits of your tier.
             </li>
           </ul>
 
@@ -707,7 +708,10 @@ export default function TermsOfService() {
             <li>
               Graph database instances with specified AI credit allocations
             </li>
-            <li>Unlimited database operations (queries, imports, exports)</li>
+            <li>
+              Database operations (queries, imports, exports) at no credit cost,
+              subject to the rate and capacity limits of your tier
+            </li>
             <li>
               Storage included with your tier's dedicated infrastructure
               (capacity varies by tier)
@@ -729,10 +733,14 @@ export default function TermsOfService() {
           </p>
           <ul className="mb-6 list-disc space-y-3 pl-6">
             <li>
-              Upgrade your subscription tier at any time (prorated billing
-              applies)
+              Change your subscription tier at any time. A change in either
+              direction takes effect immediately and is prorated: a charge for a
+              move up, a credit for a move down
             </li>
-            <li>Downgrade at the end of your current billing period</li>
+            <li>
+              Move to a smaller tier only when the graph fits within that tier's
+              subgraph and storage limits
+            </li>
             <li>Add or remove shared repository subscriptions</li>
           </ul>
 
