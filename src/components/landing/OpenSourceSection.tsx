@@ -16,8 +16,8 @@ export default function OpenSourceSection() {
             Run it your way
           </h2>
           <p className="mx-auto max-w-3xl text-base text-gray-300 sm:text-lg md:text-xl">
-            Let us run it, or run it in a segregated AWS account we operate
-            under our SOC 2 program and hand over when you say. On both, the
+            Let us run it, or run it in a separate AWS account we operate under
+            our SOC 2 program and hand over when you say. On both, the
             platform&apos;s own AI runs Claude through AWS Bedrock. Or self-host
             on a box you own, on bare metal, or in your own AWS, where an
             open-weight model is an option, with help from Harbinger FinLab if
@@ -266,7 +266,7 @@ export default function OpenSourceSection() {
                   <span className="text-accent-400 mr-2">•</span>
                   <span>
                     <strong className="text-white">Dedicated</strong>: a
-                    segregated AWS account, quoted per engagement.{' '}
+                    separate AWS account, quoted per engagement.{' '}
                     <Link
                       href="/enterprise"
                       className="text-accent-400 hover:text-accent-300"

@@ -330,7 +330,7 @@ export default function FeaturesGrid() {
               </h3>
               <p className="mb-4 text-sm text-gray-300 sm:text-base">
                 A dedicated graph-database instance per subscription, or a
-                Dedicated Deployment: a segregated AWS account RoboSystems runs,
+                Dedicated Deployment: a separate AWS account RoboSystems runs,
                 transferable to you.
               </p>
               <ul className="space-y-2 text-sm text-gray-400">

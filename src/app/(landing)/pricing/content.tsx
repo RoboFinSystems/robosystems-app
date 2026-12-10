@@ -152,7 +152,7 @@ export default function PricingContent({
                     provider, and the option to transfer the account to your own
                     ownership later. Start with a subscription; a Dedicated
                     Deployment fits when procurement, identity or isolation
-                    requirements call for a segregated account.{' '}
+                    requirements call for a separate account.{' '}
                     <Link
                       href="/enterprise"
                       className="text-cyan-400 hover:text-cyan-300"
