@@ -63,7 +63,7 @@ const MODES: Mode[] = [
   {
     name: 'Dedicated Deployment',
     tagline: 'A separate AWS account · run by us',
-    body: 'The same platform in a separate AWS account, run by us under our SOC 2 program and handed over when you say. The platform’s own AI runs Claude through AWS Bedrock. Sign in from your identity provider and provision users from it. Read-only visibility into the account, always.',
+    body: 'The same platform in a separate, single-tenant AWS account, run by us under our SOC 2 program and handed over when you say. The platform’s own AI runs Claude through AWS Bedrock. Sign in from your identity provider and provision users from it. Read-only visibility into the account, always.',
     facts: [
       {
         label: 'Price',
