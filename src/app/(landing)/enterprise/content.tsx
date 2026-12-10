@@ -62,8 +62,8 @@ const MODES: Mode[] = [
   },
   {
     name: 'Dedicated Deployment',
-    tagline: 'A segregated AWS account · run by us',
-    body: 'The same platform in a segregated AWS account, run by us under our SOC 2 program and handed over when you say. The platform’s own AI runs Claude through AWS Bedrock. Sign in from your identity provider and provision users from it. Read-only visibility into the account, always.',
+    tagline: 'A separate AWS account · run by us',
+    body: 'The same platform in a separate, single-tenant AWS account, run by us under our SOC 2 program and handed over when you say. The platform’s own AI runs Claude through AWS Bedrock. Sign in from your identity provider and provision users from it. Read-only visibility into the account, always.',
     facts: [
       {
         label: 'Price',
@@ -97,7 +97,7 @@ const COMPARISON: Array<{ row: string; m: string; d: string; s: string }> = [
   {
     row: 'Who owns the AWS account',
     m: 'RoboSystems',
-    d: 'RoboSystems: a segregated account for you',
+    d: 'RoboSystems: a separate account for you',
     s: 'You',
   },
   {
@@ -151,7 +151,7 @@ const COMPARISON: Array<{ row: string; m: string; d: string; s: string }> = [
   {
     row: 'AI models',
     m: 'Claude through AWS Bedrock, plus any MCP client you connect',
-    d: 'Claude through AWS Bedrock in your segregated account, plus any MCP client you connect',
+    d: 'Claude through AWS Bedrock in your separate account, plus any MCP client you connect',
     s: 'Your choice, including an open-weight model on your own hardware',
   },
 ]
@@ -233,10 +233,9 @@ export default function EnterpriseContent() {
                 One platform. Three ways to run it.
               </h1>
               <p className="mx-auto max-w-3xl text-lg text-gray-300 sm:text-xl">
-                Start on the managed platform in minutes. Move to a segregated
-                AWS account, run by us under our SOC 2 program, when you need
-                one. Or run it yourself. Same open-source software, same public
-                API.
+                Start on the managed platform in minutes. Move to a separate AWS
+                account, run by us under our SOC 2 program, when you need one.
+                Or run it yourself. Same open-source software, same public API.
               </p>
               <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
                 <Link href="/register" className={primaryButton}>

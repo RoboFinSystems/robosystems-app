@@ -184,7 +184,7 @@ export default function GraphPricing({
     <div>
       <div className="mb-10 text-center">
         {/* Not "Dedicated Graphs": the word dedicated names the Dedicated
-            Deployment (a segregated AWS account, MSA Schedule B). The per-graph
+            Deployment (a separate AWS account, MSA Schedule B). The per-graph
             isolation claim lives in each tier's description instead. */}
         <div className="mb-4 inline-block rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-sm font-medium text-cyan-400">
           Managed by RFS · Claude via AWS Bedrock

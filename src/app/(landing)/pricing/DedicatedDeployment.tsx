@@ -7,7 +7,7 @@ interface DedicatedDeploymentProps {
 }
 
 const POINTS = [
-  'A segregated AWS account, run by RFS under our SOC 2 program',
+  'A separate AWS account, run by RFS under our SOC 2 program',
   'SSO (OIDC) and SCIM provisioning from your identity provider',
   'AWS at cost, plus an operations fee and an annual platform fee',
   'Transferable to your own ownership: Account Transfer terms in the MSA from day one',
@@ -48,7 +48,7 @@ export default function DedicatedDeployment({
         <div className="relative grid gap-8 lg:grid-cols-5">
           <div className="lg:col-span-2">
             <div className="mb-3 inline-block rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-medium tracking-wide text-cyan-400 uppercase">
-              Segregated AWS account
+              Separate AWS account
             </div>
             <h3 className="font-heading mb-2 text-2xl font-bold text-white">
               Dedicated Deployment
@@ -58,8 +58,8 @@ export default function DedicatedDeployment({
               <span className="ml-2 text-gray-400">quoted per engagement</span>
             </div>
             <p className="text-gray-400">
-              The whole platform in a segregated AWS account, run by us under
-              our SOC 2 program and handed over when you say.
+              The whole platform in a separate, single-tenant AWS account, run
+              by us under our SOC 2 program and handed over when you say.
             </p>
           </div>
           <div className="lg:col-span-3">

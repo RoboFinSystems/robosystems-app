@@ -27,6 +27,9 @@ const RETIRED = [
   // The headline until 2026-11-18, when the category line took the H1; the
   // band under the hero carried it as a heading until 2026-11-24.
   'finance ai that ties to the books',
+  // The Dedicated Deployment runs in a separate AWS account. "Segregated AWS
+  // account" is not a term anyone searches for (retired 2026-12-10).
+  'segregated',
 ]
 
 const landingDir = path.resolve(__dirname, '..')
@@ -38,6 +41,12 @@ const files = [
   path.resolve(__dirname, '../../../app/(landing)/metadata.ts'),
   path.resolve(__dirname, '../../../app/(landing)/enterprise/content.tsx'),
   path.resolve(__dirname, '../../../app/(landing)/pricing/content.tsx'),
+  path.resolve(__dirname, '../../../app/(landing)/enterprise/page.tsx'),
+  path.resolve(
+    __dirname,
+    '../../../app/(landing)/pricing/DedicatedDeployment.tsx'
+  ),
+  path.resolve(__dirname, '../../../app/(landing)/pricing/GraphPricing.tsx'),
   // The animated demos carry landing copy of their own.
   ...readdirSync(demosDir)
     .filter((f) => f.endsWith('.js'))
