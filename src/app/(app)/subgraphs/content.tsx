@@ -479,7 +479,7 @@ export function SubgraphsContent() {
           <EmptyState
             icon={HiChip}
             title="No subgraphs found"
-            description="A subgraph is an isolated, writable graph inside this one — its own schema and data, with its own MCP connector. Create one to get started."
+            description="A subgraph is a graph of its own beside this one — writable, with its own tables and data and its own MCP connector. Create one to get started."
           />
         </Card>
       )}
