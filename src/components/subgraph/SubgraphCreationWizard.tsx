@@ -292,10 +292,11 @@ export function SubgraphCreationWizard({
       {/* Info Alert */}
       {!isComplete && (
         <Alert color="info" icon={HiInformationCircle} className="mt-6">
-          <span className="font-medium">About Subgraphs:</span> Subgraphs are
-          isolated graph environments within your main graph. Use them for AI
-          memory and knowledge graphs, data workspaces with fork and publish
-          workflows, or development and testing environments.
+          <span className="font-medium">About Subgraphs:</span> A subgraph is a
+          graph of its own beside your main graph that you or your AI client
+          write to directly. One created here starts with this graph&apos;s
+          tables and no rows; add tables of your own, or load data, once it is
+          connected.
         </Alert>
       )}
     </div>
