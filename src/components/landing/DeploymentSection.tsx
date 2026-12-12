@@ -39,8 +39,8 @@ const CHECK = (
 )
 
 /**
- * The offer, on the homepage, described as a forward-deployed engineer for finance (one
- * engineer; the Finance AI Deployment is the posted entry scope, larger scopes are quoted). A full-width band in the shape of the pricing page's
+ * The offer, on the homepage, described as a forward-deployed engineer for finance (said in
+ * the singular, with no count; the Finance AI Deployment is the posted entry scope, larger scopes are quoted). A full-width band in the shape of the pricing page's
  * DedicatedDeployment: the Finance AI Deployment is a fixed-fee engagement delivered by
  * Harbinger FinLab, so it states a price range rather than a per-graph price. It is not the
  * Dedicated Deployment product; it runs on whichever deployment the client picks, so the
@@ -62,12 +62,12 @@ export default function DeploymentSection() {
                 A forward-deployed engineer for finance
               </h2>
               <p className="text-gray-300">
-                One engineer works beside your team until AI runs on your real
-                numbers. The entry scope is the Finance AI Deployment:
-                RoboSystems where you choose (the RoboSystems managed platform,
-                a Dedicated Deployment RoboSystems runs, or your own cloud), on
-                your books, with working agent workflows, in two to three weeks,
-                at a fixed fee.
+                A forward-deployed engineer works beside your team until AI runs
+                on your real numbers. The entry scope is the Finance AI
+                Deployment: RoboSystems where you choose (the RoboSystems
+                managed platform, a Dedicated Deployment RoboSystems runs, or
+                your own cloud), on your books, with working agent workflows, in
+                two to three weeks, at a fixed fee.
               </p>
               <p className="mt-4 text-sm text-gray-400">
                 <a
