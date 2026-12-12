@@ -55,7 +55,7 @@ export const softwareJsonLd = {
     priceCurrency: 'USD',
   },
   description:
-    "An open-source knowledge graph for your company's financial data: the ledger, the bank feeds and the systems around them, on one ontology your AI reads over MCP, on our platform or in your own cloud.",
+    "An open-source knowledge graph for your company's financial data: the ledger, the bank feeds and the systems around them, on one ontology your AI reads over MCP. Free to self-host in your own cloud, or run by us.",
   screenshot: 'https://robosystems.ai/images/og-preview.png',
   featureList: [
     'Knowledge graph database',

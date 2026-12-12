@@ -17,8 +17,9 @@ export default function FinalCTA() {
         </h2>
         <p className="mb-12 text-xl text-gray-300">
           Tell us which job you have. We&apos;ll say plainly which route fits:
-          the SEC trial, a graph of your own, or the Finance AI Deployment at a
-          fixed fee.
+          free self-hosting, the SEC trial, a graph of your own, or a
+          forward-deployed engineer for finance, from the fixed-fee Finance AI
+          Deployment to a larger scope quoted on a call.
         </p>
         <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
           <a

@@ -59,13 +59,15 @@ export default function HeroSection() {
             <p className="mx-auto mt-6 max-w-3xl text-base leading-relaxed text-gray-300 sm:text-lg md:mt-8 md:text-2xl xl:mx-0 xl:mt-6 xl:text-xl">
               Your company&apos;s financial data, the ledger, the bank feeds and
               the systems around them, on one ontology your AI reads, every
-              number traced to its source. Run it on our platform, or in your
-              own cloud, with the AI inside it.
+              number traced to its source. Use it today for free, deploy it in
+              your own cloud, and offer it to your own customers as a service.
+              We help you get the most from it, as your forward-deployed
+              engineer.
             </p>
             <p className="mx-auto mt-4 max-w-3xl text-base leading-relaxed text-white sm:text-lg md:text-xl xl:mx-0 xl:text-lg">
-              Keep your ERP and your books where they are today, or keep your
-              books on RoboLedger. Either way, your AI works from a knowledge
-              graph of them.
+              The knowledge layer for finance AI: on top of the ledger and
+              documents you already have, with no need to replace your system of
+              record. If you choose, RoboLedger can keep the books too.
             </p>
             <p className="mx-auto mt-4 max-w-3xl text-sm text-gray-400 sm:text-base xl:mx-0">
               Built by a former Workiva principal financial knowledge engineer
@@ -104,8 +106,8 @@ export default function HeroSection() {
               </a>
             </div>
             <p className="mx-auto mt-4 max-w-2xl text-sm text-gray-400 xl:mx-0">
-              14 days on the SEC repository, no card. Graphs start at $99 a
-              month.
+              Free to self-host. Or 14 days on the SEC repository, no card;
+              managed graphs from $99 a month.
             </p>
           </div>
 
