@@ -1,6 +1,7 @@
 'use client'
 
 import { GuideLink } from '@/components/docs/GuideLink'
+import '@/lib/monaco-loader'
 import Editor from '@monaco-editor/react'
 import * as SDK from '@robosystems/client'
 import {
