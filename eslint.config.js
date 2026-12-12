@@ -20,6 +20,8 @@ export default [
       'out/',
       // compiled from @robosystems/core; refreshed by npm run sync:demos
       'public/demos/runtime.js',
+      // copied from monaco-editor by scripts/copy-monaco.mjs
+      'public/monaco/',
     ],
   },
 

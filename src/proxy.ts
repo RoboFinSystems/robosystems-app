@@ -43,24 +43,22 @@ export function proxy(_request: NextRequest) {
     isDevelopment
       ? "script-src 'self' 'unsafe-eval' 'unsafe-inline' 'wasm-unsafe-eval' " +
         'https://challenges.cloudflare.com https://static.cloudflareinsights.com ' +
-        'https://cdn.jsdelivr.net ' +
         'https://www.googletagmanager.com https://www.google-analytics.com ' +
         'https://tagmanager.google.com https://analytics.google.com'
       : "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' " +
         'https://challenges.cloudflare.com https://static.cloudflareinsights.com ' +
-        'https://cdn.jsdelivr.net ' +
         'https://www.googletagmanager.com https://www.google-analytics.com ' +
         'https://tagmanager.google.com https://analytics.google.com',
 
     // Style sources - Allow unsafe-inline for Next.js Image component and other inline styles
     "style-src 'self' 'unsafe-inline' " +
-      'https://fonts.googleapis.com https://cdn.jsdelivr.net ' +
+      'https://fonts.googleapis.com ' +
       'https://challenges.cloudflare.com ' +
       'https://tagmanager.google.com',
 
     // Image sources - Allow common image hosts and data URIs
     "img-src 'self' data: blob: " +
-      'https://images.unsplash.com https://cdn.jsdelivr.net ' +
+      'https://images.unsplash.com ' +
       'https://github.com https://avatars.githubusercontent.com ' +
       'https://raw.githubusercontent.com ' +
       'https://www.google-analytics.com https://www.googletagmanager.com ' +
@@ -68,8 +66,7 @@ export function proxy(_request: NextRequest) {
       RESEARCH_ASSETS,
 
     // Font sources - Allow Google Fonts and common CDNs
-    "font-src 'self' data: " +
-      'https://fonts.gstatic.com https://cdn.jsdelivr.net',
+    "font-src 'self' data: " + 'https://fonts.gstatic.com',
 
     // Connection sources - APIs, WebSockets, analytics, and development
     isDevelopment
@@ -78,13 +75,7 @@ export function proxy(_request: NextRequest) {
         'https://cloudflareinsights.com https://static.cloudflareinsights.com ' +
         'https://www.google-analytics.com https://analytics.google.com ' +
         'https://region1.google-analytics.com https://www.googletagmanager.com ' +
-        'https://tagmanager.google.com wss://ws-us3.pusher.com https://sockjs-us3.pusher.com ' +
-        // Monaco Editor loads its AMD loader, workers, and source maps from
-        // jsdelivr. Allow it on every route, not per-route: the CSP is fixed at
-        // the initial document load and persists across client-side navigation,
-        // so a route-gated allowance never applies once you navigate into the
-        // editor. script-src already trusts jsdelivr app-wide.
-        'https://cdn.jsdelivr.net'
+        'https://tagmanager.google.com wss://ws-us3.pusher.com https://sockjs-us3.pusher.com'
       : "connect-src 'self' " +
         'https://api.robosystems.ai https://staging.api.robosystems.ai ' +
         (CONFIGURED_API_ORIGIN ? `${CONFIGURED_API_ORIGIN} ` : '') +
@@ -92,8 +83,7 @@ export function proxy(_request: NextRequest) {
         'https://cloudflareinsights.com https://static.cloudflareinsights.com ' +
         'https://www.google-analytics.com https://analytics.google.com ' +
         'https://region1.google-analytics.com https://www.googletagmanager.com ' +
-        'https://tagmanager.google.com wss://ws-us3.pusher.com https://sockjs-us3.pusher.com ' +
-        'https://cdn.jsdelivr.net',
+        'https://tagmanager.google.com wss://ws-us3.pusher.com https://sockjs-us3.pusher.com',
 
     // Frame sources - Allow Cloudflare CAPTCHA and common embeds
     "frame-src 'self' " +
@@ -101,9 +91,7 @@ export function proxy(_request: NextRequest) {
       'https://www.google.com https://docs.google.com',
 
     // Media sources - Allow video and audio from common hosts
-    "media-src 'self' data: blob: " +
-      'https://cdn.jsdelivr.net ' +
-      RESEARCH_ASSETS,
+    "media-src 'self' data: blob: " + RESEARCH_ASSETS,
 
     // Object sources - Restrict to self for security
     "object-src 'none'",

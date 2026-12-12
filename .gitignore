@@ -54,3 +54,6 @@ local/
 
 # CI build tarball (build.yml); left behind by a local image reproduction
 next-build.tar.gz
+
+# the editor runtime, copied from node_modules by scripts/copy-monaco.mjs
+public/monaco/

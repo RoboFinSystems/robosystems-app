@@ -1,5 +1,6 @@
 'use client'
 
+import '@/lib/monaco-loader'
 import { monacoEditorOptions, robosystemsTheme } from '@/lib/monaco-theme'
 import type { Monaco } from '@monaco-editor/react'
 import { MarkdownProse } from '@robosystems/core'

@@ -34,6 +34,7 @@ vi.mock('@monaco-editor/react', () => ({
   default: ({ value }: any) => (
     <textarea data-testid="sql-editor" readOnly value={value} />
   ),
+  loader: { config: () => {} },
 }))
 
 vi.mock('react-icons/hi', () => ({

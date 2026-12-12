@@ -80,3 +80,4 @@ Editor.propTypes = {
 
 module.exports = Editor
 module.exports.default = Editor
+module.exports.loader = { config: () => {} }
