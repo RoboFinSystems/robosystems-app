@@ -96,10 +96,12 @@ export default function AboutContent() {
                 RoboSystems is an open-source knowledge graph for your
                 company&apos;s financial data: the ledger, the bank feeds and
                 the systems around them, on one ontology your AI reads, every
-                number traced to its source. Run it on our platform, or in your
-                own cloud, with the AI inside it. It&apos;s built by a former
-                Workiva principal financial knowledge engineer and inactive CPA,
-                and our own companies&apos; books are kept on it.
+                number traced to its source. Use it today for free, deploy it in
+                your own cloud, and offer it to your own customers as a service.
+                We help you get the most from it, as your forward-deployed
+                engineer. It&apos;s built by a former Workiva principal
+                financial knowledge engineer and inactive CPA, and our own
+                companies&apos; books are kept on it.
               </p>
             </div>
           </div>

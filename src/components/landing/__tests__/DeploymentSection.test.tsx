@@ -14,7 +14,7 @@ describe('DeploymentSection', () => {
     expect(
       screen.getByRole('heading', {
         level: 2,
-        name: 'The Finance AI Deployment',
+        name: 'A forward-deployed engineer for finance',
       })
     ).toBeInTheDocument()
     expect(
@@ -30,6 +30,9 @@ describe('DeploymentSection', () => {
     ).toBeInTheDocument()
     expect(
       screen.getByText(/\$10,000 adds a further source as a graph of its own/)
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(/^Larger scopes are scoped on a call and quoted/)
     ).toBeInTheDocument()
     expect(
       screen.getByText('You keep everything Harbinger builds.')

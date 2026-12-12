@@ -3,6 +3,8 @@ import { Dust } from '@robosystems/core/graph-stage'
 import EmailForATime from './EmailForATime'
 
 const DEPLOYMENT_URL = 'https://harbinger.finance/#deployment'
+const FDE_GUIDE_URL =
+  'https://harbinger.finance/learn/forward-deployed-engineer-for-finance'
 
 // The fee and what it leaves out are the lock's fee line, said together wherever the price
 // appears. Hosting is always RoboSystems' (speaker-neutral under the Harbinger badge).
@@ -14,6 +16,7 @@ const POINTS = [
   'Your people approve every entry. Harbinger never signs in to your books.',
   '$7,500 to $10,000, fixed by scope: half up front, half at handover.',
   '$7,500 sets up your ledger and one other source as a knowledge graph, with the workflows on top; $10,000 adds a further source as a graph of its own.',
+  'Larger scopes are scoped on a call and quoted: a deployment for a data team in your own cloud, or the financial statements you receive from other companies read into your own template, every value traced to its page.',
   'Hosting is separate: from $99 a graph a month on the managed platform, Dedicated quoted, or free to self-host.',
   'You keep everything Harbinger builds.',
 ]
@@ -36,7 +39,8 @@ const CHECK = (
 )
 
 /**
- * The offer, on the homepage. A full-width band in the shape of the pricing page's
+ * The offer, on the homepage, described as a forward-deployed engineer for finance (one
+ * engineer; the Finance AI Deployment is the posted entry scope, larger scopes are quoted). A full-width band in the shape of the pricing page's
  * DedicatedDeployment: the Finance AI Deployment is a fixed-fee engagement delivered by
  * Harbinger FinLab, so it states a price range rather than a per-graph price. It is not the
  * Dedicated Deployment product; it runs on whichever deployment the client picks, so the
@@ -55,13 +59,25 @@ export default function DeploymentSection() {
                 Delivered by Harbinger FinLab
               </div>
               <h2 className="font-heading mb-4 text-3xl font-bold text-white">
-                The Finance AI Deployment
+                A forward-deployed engineer for finance
               </h2>
               <p className="text-gray-300">
+                One engineer works beside your team until AI runs on your real
+                numbers. The entry scope is the Finance AI Deployment:
                 RoboSystems where you choose (the RoboSystems managed platform,
                 a Dedicated Deployment RoboSystems runs, or your own cloud), on
                 your books, with three working agent workflows, in two to three
                 weeks, at a fixed fee.
+              </p>
+              <p className="mt-4 text-sm text-gray-400">
+                <a
+                  href={FDE_GUIDE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-cyan-400 hover:text-cyan-300"
+                >
+                  What a forward-deployed engineer does &rarr;
+                </a>
               </p>
             </div>
             <div className="lg:col-span-3">

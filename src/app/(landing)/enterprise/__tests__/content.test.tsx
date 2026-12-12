@@ -99,7 +99,9 @@ describe('EnterpriseContent', () => {
     render(<EnterpriseContent />)
 
     expect(
-      screen.getByRole('heading', { name: 'The Finance AI Deployment' })
+      screen.getByRole('heading', {
+        name: 'A forward-deployed engineer for finance',
+      })
     ).toBeInTheDocument()
     expect(
       screen.getAllByRole('link', { name: 'Book 20 minutes' })[0]
