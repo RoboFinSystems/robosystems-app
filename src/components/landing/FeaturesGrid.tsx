@@ -58,8 +58,8 @@ export default function FeaturesGrid() {
                 Entity graph
               </p>
               <p className="mb-4 text-sm text-gray-300 sm:text-base">
-                One reporting entity or a whole group. Its books, kept on
-                RoboLedger or read from the ledger you close in today. Or its
+                One reporting entity or a whole group. Its books, read from the
+                ledger you close in today or kept on RoboLedger. Or its
                 portfolio on RoboInvestor: positions, and the reports your
                 portfolio companies send.
               </p>
@@ -239,7 +239,7 @@ export default function FeaturesGrid() {
               <p className="mb-4 text-sm text-gray-300 sm:text-base">
                 A subgraph is a workspace beside your graph, where your AI can
                 model something new and query it without touching your books.
-                Memory keeps what it learns about your company between
+                Memory keeps what your AI notes about your company between
                 conversations.
               </p>
               <ul className="space-y-2 text-sm text-gray-400">

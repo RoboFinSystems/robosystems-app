@@ -66,8 +66,8 @@ export default function DeploymentSection() {
                 numbers. The entry scope is the Finance AI Deployment:
                 RoboSystems where you choose (the RoboSystems managed platform,
                 a Dedicated Deployment RoboSystems runs, or your own cloud), on
-                your books, with three working agent workflows, in two to three
-                weeks, at a fixed fee.
+                your books, with working agent workflows, in two to three weeks,
+                at a fixed fee.
               </p>
               <p className="mt-4 text-sm text-gray-400">
                 <a

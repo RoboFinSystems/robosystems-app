@@ -280,11 +280,13 @@ export default function AboutContent() {
                 Harbinger FinLab
               </a>{' '}
               is an affiliated company under the same ownership, the
-              technology-services firm that runs the Finance AI Deployment:
+              technology-services firm whose forward-deployed engineer for
+              finance delivers the Finance AI Deployment, the entry scope:
               RoboSystems where you choose (the RoboSystems managed platform, a
               Dedicated Deployment RoboSystems runs, or your own cloud), on your
-              books, in two to three weeks. Your people approve every entry;
-              Harbinger never signs in to your books.
+              books, in two to three weeks. Larger scopes are scoped on a call
+              and quoted. Your people approve every entry; Harbinger never signs
+              in to your books.
             </p>
           </div>
         </section>

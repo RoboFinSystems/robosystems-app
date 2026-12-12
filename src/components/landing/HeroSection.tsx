@@ -65,9 +65,9 @@ export default function HeroSection() {
               engineer.
             </p>
             <p className="mx-auto mt-4 max-w-3xl text-base leading-relaxed text-white sm:text-lg md:text-xl xl:mx-0 xl:text-lg">
-              Keep your ERP and your books where they are today, or keep your
-              books on RoboLedger. Either way, your AI works from a knowledge
-              graph of them.
+              The knowledge layer for finance AI: on top of the ledger and
+              documents you already have, with no need to replace your system of
+              record. If you choose, RoboLedger can keep the books too.
             </p>
             <p className="mx-auto mt-4 max-w-3xl text-sm text-gray-400 sm:text-base xl:mx-0">
               Built by a former Workiva principal financial knowledge engineer
@@ -106,8 +106,8 @@ export default function HeroSection() {
               </a>
             </div>
             <p className="mx-auto mt-4 max-w-2xl text-sm text-gray-400 xl:mx-0">
-              14 days on the SEC repository, no card. Graphs start at $99 a
-              month.
+              Free to self-host. Or 14 days on the SEC repository, no card;
+              managed graphs from $99 a month.
             </p>
           </div>
 
