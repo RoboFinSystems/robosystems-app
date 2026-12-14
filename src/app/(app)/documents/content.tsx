@@ -576,6 +576,8 @@ export function DocumentsPageContent() {
           ) : selectedDoc?.file ? (
             <div className="h-full overflow-y-auto">
               <DocumentFilePanel
+                graphId={selectedGraphId ?? ''}
+                documentId={selectedDoc.id}
                 file={selectedDoc.file}
                 evidenceFor={citedBy}
                 downloading={downloading}
