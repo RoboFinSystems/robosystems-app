@@ -1,5 +1,7 @@
 # RoboSystems App
 
+![RoboSystems App: create graphs, connect your AI agents over MCP, and query them](.github/cover.png)
+
 **The web app for [RoboSystems](https://github.com/RoboFinSystems/robosystems), the open-source knowledge graph for finance.** Served at [robosystems.ai](https://robosystems.ai): the public site, the docs and the blog, and the signed-in app where you create graphs, connect your AI agents to them over MCP, query them, keep documents on them and manage the subscription.
 
 It works with all three kinds of graph the platform runs: your company's graph, shared repositories of public data (today, the SEC repository of 8,000+ filers), and generic graphs you define from your own schema. Ledger work happens in [roboledger-app](https://github.com/RoboFinSystems/roboledger-app) and portfolio work in [roboinvestor-app](https://github.com/RoboFinSystems/roboinvestor-app); one sign-in covers all three.
