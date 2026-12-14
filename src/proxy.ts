@@ -35,6 +35,13 @@ export function proxy(_request: NextRequest) {
     process.env.NEXT_PUBLIC_ROBOSYSTEMS_API_URL
   )
 
+  // Where this build's presigned links point when storage is not AWS S3 (the
+  // development stack's S3 server, a self-host's own). The file viewer and the
+  // Data Lake upload reach those links from the page.
+  const CONFIGURED_STORAGE_ORIGIN = originOf(
+    process.env.NEXT_PUBLIC_S3_ENDPOINT_URL
+  )
+
   // Comprehensive CSP configuration for modern web apps
   const cspDirectives = [
     "default-src 'self'",
@@ -80,6 +87,7 @@ export function proxy(_request: NextRequest) {
         'https://api.robosystems.ai https://staging.api.robosystems.ai ' +
         (CONFIGURED_API_ORIGIN ? `${CONFIGURED_API_ORIGIN} ` : '') +
         `${S3_UPLOAD_HOSTS} ` +
+        (CONFIGURED_STORAGE_ORIGIN ? `${CONFIGURED_STORAGE_ORIGIN} ` : '') +
         'https://cloudflareinsights.com https://static.cloudflareinsights.com ' +
         'https://www.google-analytics.com https://analytics.google.com ' +
         'https://region1.google-analytics.com https://www.googletagmanager.com ' +
