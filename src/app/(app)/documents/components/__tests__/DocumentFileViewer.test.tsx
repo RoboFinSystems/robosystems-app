@@ -50,7 +50,8 @@ describe('DocumentFileViewer', () => {
       path: { graph_id: 'g1', document_id: 'doc_1' },
     })
     expect(fetch).toHaveBeenCalledWith(
-      'https://files.example.com/statements.pdf'
+      'https://files.example.com/statements.pdf',
+      { signal: expect.any(AbortSignal) }
     )
     await waitFor(() =>
       expect(draw).toHaveBeenCalledWith(1, canvas, expect.any(Function))
@@ -86,6 +87,72 @@ describe('DocumentFileViewer', () => {
     expect(draw).toHaveBeenCalledTimes(1)
   })
 
+  it('lets the page box be cleared and retyped', async () => {
+    render(<DocumentFileViewer {...pdfProps} />)
+    await screen.findByRole('img', { name: 'Page 1 of statements.pdf' })
+    const box = screen.getByLabelText('Page number') as HTMLInputElement
+
+    // Cleared: the box is empty and the page stays where it was.
+    fireEvent.change(box, { target: { value: '' } })
+    expect(box.value).toBe('')
+    expect(
+      screen.getByRole('img', { name: 'Page 1 of statements.pdf' })
+    ).toBeInTheDocument()
+
+    fireEvent.change(box, { target: { value: '2' } })
+    expect(
+      await screen.findByRole('img', { name: 'Page 2 of statements.pdf' })
+    ).toBeInTheDocument()
+
+    // Left holding a page the file does not have: it goes back to the page shown.
+    fireEvent.change(box, { target: { value: '22' } })
+    fireEvent.blur(box)
+    expect(box.value).toBe('2')
+  })
+
+  it('stops a download it no longer needs', async () => {
+    const { unmount } = render(<DocumentFileViewer {...pdfProps} />)
+    await waitFor(() => expect(fetch).toHaveBeenCalled())
+    const { signal } = vi.mocked(fetch).mock.calls[0][1] as {
+      signal?: AbortSignal
+    }
+    unmount()
+    expect(signal?.aborted).toBe(true)
+  })
+
+  it.each(['text/csv', 'image/tiff', 'application/octet-stream'])(
+    'offers the download for a kind it does not show (%s)',
+    async (contentType) => {
+      render(
+        <DocumentFileViewer
+          {...pdfProps}
+          fileName="other.bin"
+          contentType={contentType}
+        />
+      )
+      expect(
+        screen.getByText(
+          'A file of this kind is not shown here. Download it to read it.'
+        )
+      ).toBeInTheDocument()
+      expect(getDocumentFile).not.toHaveBeenCalled()
+      expect(fetch).not.toHaveBeenCalled()
+    }
+  )
+
+  it('reads a media type through its parameters', async () => {
+    render(
+      <DocumentFileViewer
+        {...pdfProps}
+        contentType="Application/PDF; charset=binary"
+      />
+    )
+    expect(
+      await screen.findByRole('img', { name: 'Page 1 of statements.pdf' })
+    ).toBeInTheDocument()
+    expect(openPdf).toHaveBeenCalled()
+  })
+
   it('lets go of the file when the viewer goes away', async () => {
     const { unmount } = render(<DocumentFileViewer {...pdfProps} />)
     await screen.findByRole('img', { name: 'Page 1 of statements.pdf' })
@@ -118,7 +185,7 @@ describe('DocumentFileViewer', () => {
 
     expect(
       await screen.findByText(
-        /This file cannot be shown here: The file did not load \(403\)\. Download it to read it\./
+        /This file cannot be shown here: the file did not load \(403\)\. Download it to read it\./
       )
     ).toBeInTheDocument()
     expect(openPdf).not.toHaveBeenCalled()
@@ -129,7 +196,7 @@ describe('DocumentFileViewer', () => {
     render(<DocumentFileViewer {...pdfProps} />)
 
     expect(
-      await screen.findByText(/The file has no link to read it from\./)
+      await screen.findByText(/the file has no link to read it from\./)
     ).toBeInTheDocument()
     expect(fetch).not.toHaveBeenCalled()
   })
