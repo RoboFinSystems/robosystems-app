@@ -3,6 +3,7 @@
 import type { DocumentEvidence, DocumentFileInfo } from '@robosystems/client'
 import { Badge, Button } from '@robosystems/core/ui'
 import { HiDownload, HiPaperClip } from 'react-icons/hi'
+import { DocumentFileViewer } from './DocumentFileViewer'
 
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`
@@ -18,14 +19,19 @@ function humanize(value: string): string {
 /**
  * A stored file (a statement PDF, a receipt photo) has no markdown body: it is
  * bytes in storage behind a short-lived link. This shows what identifies the
- * file, the link to download it, and the events that cite it as evidence.
+ * file, the link to download it, the file itself, and the events that cite it
+ * as evidence.
  */
 export function DocumentFilePanel({
+  graphId,
+  documentId,
   file,
   evidenceFor,
   downloading,
   onDownload,
 }: {
+  graphId: string
+  documentId: string
   file: DocumentFileInfo
   evidenceFor: DocumentEvidence[]
   downloading: boolean
@@ -57,6 +63,14 @@ export function DocumentFilePanel({
           {file.sha256}
         </p>
       </div>
+
+      <DocumentFileViewer
+        key={documentId}
+        graphId={graphId}
+        documentId={documentId}
+        fileName={file.file_name}
+        contentType={file.content_type}
+      />
 
       <div>
         <h2 className="mb-2 text-sm font-semibold text-gray-900 dark:text-white">

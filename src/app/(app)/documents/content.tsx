@@ -573,9 +573,11 @@ export function DocumentsPageContent() {
             <div className="flex h-full items-center justify-center">
               <Spinner size="lg" />
             </div>
-          ) : selectedDoc?.file ? (
+          ) : selectedDoc?.file && selectedGraphId ? (
             <div className="h-full overflow-y-auto">
               <DocumentFilePanel
+                graphId={selectedGraphId}
+                documentId={selectedDoc.id}
                 file={selectedDoc.file}
                 evidenceFor={citedBy}
                 downloading={downloading}
