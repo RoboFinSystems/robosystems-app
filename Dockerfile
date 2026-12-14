@@ -31,10 +31,22 @@ RUN npm ci
 COPY . .
 
 # If we have a pre-built .next directory from the workflow, use it
-# Otherwise, build it in the container (for local development)
+# Otherwise, build it in the container (for local development), with the same
+# placeholders the Docker Hub workflow builds with (dockerhub.yml): the
+# entrypoint substitutes them at start. A real URL from the checkout's .env
+# cannot be used here, because the API reference reads the live spec while it
+# prerenders and the build container cannot reach the developer's API.
 RUN if [ -f next-build.tar.gz ]; then \
   tar -xzf next-build.tar.gz; \
   else \
+  NEXT_PUBLIC_ROBOSYSTEMS_API_URL=__PLACEHOLDER_ROBOSYSTEMS_API_URL__ \
+  NEXT_PUBLIC_ROBOSYSTEMS_APP_URL=__PLACEHOLDER_ROBOSYSTEMS_APP_URL__ \
+  NEXT_PUBLIC_ROBOLEDGER_APP_URL=__PLACEHOLDER_ROBOLEDGER_APP_URL__ \
+  NEXT_PUBLIC_ROBOINVESTOR_APP_URL=__PLACEHOLDER_ROBOINVESTOR_APP_URL__ \
+  NEXT_PUBLIC_MAINTENANCE_MODE=__PLACEHOLDER_MAINTENANCE_MODE__ \
+  NEXT_PUBLIC_TURNSTILE_SITE_KEY=__PLACEHOLDER_TURNSTILE_SITE_KEY__ \
+  NEXT_PUBLIC_CF_ANALYTICS_TOKEN=__PLACEHOLDER_CF_ANALYTICS_TOKEN__ \
+  NEXT_PUBLIC_S3_ENDPOINT_URL=__PLACEHOLDER_S3_ENDPOINT_URL__ \
   npm run build; \
   fi
 
