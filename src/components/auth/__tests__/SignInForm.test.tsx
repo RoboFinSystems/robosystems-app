@@ -157,6 +157,45 @@ describe('SignInForm (login home fork)', () => {
     )
   })
 
+  it('signed out here, goes back to the app the switcher names for a handoff', async () => {
+    fakeLocation('?return_to=robosystems%3A%2Fsettings&from_app=roboinvestor')
+    mockedGetCurrentAuthUser.mockRejectedValue(new Error('unauthorized'))
+
+    render(<SignInForm apiUrl="http://localhost:8000" />)
+
+    const replace = vi.mocked(window.location.replace)
+    await waitFor(() => expect(replace).toHaveBeenCalledTimes(1))
+    const asked = new URL(String(replace.mock.calls[0][0]))
+    expect(asked.origin + asked.pathname).toBe('https://roboinvestor.ai/login')
+    expect(asked.searchParams.get('return_to')).toBe('robosystems:/settings')
+    expect(asked.searchParams.get('nonce_hash')).toMatch(/^[0-9a-f]{64}$/)
+    expect(screen.queryByText('Sign in to your account')).toBeNull()
+  })
+
+  it('signed in here, a switch lands on its path without going back', async () => {
+    fakeLocation('?return_to=robosystems%3A%2Fsettings&from_app=roboinvestor')
+    mockedGetCurrentAuthUser.mockResolvedValue({
+      data: { user: mockUser },
+    } as never)
+
+    render(<SignInForm apiUrl="http://localhost:8000" />)
+
+    await waitFor(() => expect(window.location.href).toBe('/settings'))
+    expect(window.location.replace).not.toHaveBeenCalled()
+  })
+
+  it('shows the form when that app had no session either', async () => {
+    fakeLocation('?return_to=robosystems%3A%2Fsettings&reason=bridge_failed')
+    mockedGetCurrentAuthUser.mockRejectedValue(new Error('unauthorized'))
+
+    render(<SignInForm apiUrl="http://localhost:8000" />)
+
+    await waitFor(() => {
+      expect(screen.getByText('Sign in to your account')).toBeInTheDocument()
+    })
+    expect(window.location.replace).not.toHaveBeenCalled()
+  })
+
   it('lands an authenticated visit with a local return_to on that path', async () => {
     fakeLocation('?return_to=%2Fgraphs%2Fabc')
     mockedGetCurrentAuthUser.mockResolvedValue({

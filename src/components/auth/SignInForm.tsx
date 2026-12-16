@@ -4,7 +4,7 @@ import type { AuthProviders, AuthUser } from '@robosystems/core'
 import { useOptionalAuth } from '@robosystems/core/auth-components'
 import { RoboSystemsAuthClient } from '@robosystems/core/auth-core/client'
 import { getAppConfig } from '@robosystems/core/auth-core/config'
-import { useSSO } from '@robosystems/core/auth-core/sso'
+import { startHomeBridge, useSSO } from '@robosystems/core/auth-core/sso'
 import { isApiError } from '@robosystems/core/lib/sdk-errors'
 import { LogoBadge, Spinner } from '@robosystems/core/ui-components'
 import { startAuthentication } from '@simplewebauthn/browser'
@@ -235,6 +235,18 @@ export function SignInForm({
             }
           }
           await routeAfterAuth(rawReturnTo)
+          return
+        }
+
+        // 3. No session here, but the app switcher names the product app the
+        // browser came from, which has one: go back to it for a handoff.
+        const destination = parseDestination(rawReturnTo)
+        if (
+          await startHomeBridge(
+            urlParams.get('from_app'),
+            destination?.kind === 'local' ? destination.path : null
+          )
+        ) {
           return
         }
 
