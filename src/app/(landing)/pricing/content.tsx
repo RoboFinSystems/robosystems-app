@@ -1,7 +1,7 @@
 'use client'
 
-import DeploymentSection from '@/components/landing/DeploymentSection'
 import EmailForATime from '@/components/landing/EmailForATime'
+import EngineerBand from '@/components/landing/EngineerBand'
 import Footer from '@/components/landing/Footer'
 import Header from '@/components/landing/Header'
 import SalesContactModal from '@/components/landing/SalesContactModal'
@@ -178,7 +178,7 @@ export default function PricingContent({
           </div>
         </section>
 
-        <DeploymentSection />
+        <EngineerBand />
 
         {/* CTA Section */}
         <section className="relative bg-black py-16">

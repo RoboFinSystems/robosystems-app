@@ -81,7 +81,7 @@ const MODES: Mode[] = [
   {
     name: 'Self-Hosted',
     tagline: 'Your account · your operation',
-    body: 'Run it on a box you own, on bare metal, or in your own AWS account; the code is Apache 2.0 and MIT. On AWS, RoboSystems Serve puts the whole platform on one instance with one command, reachable only from an address you choose. You hold the root, the data and the audit. Harbinger FinLab can help set it up on a screenshare you control, with keys you issue and can revoke.',
+    body: 'Run the full platform in your own AWS account, or on a server you own. RoboSystems Serve puts it on one AWS instance with one command, reachable only from an address you choose. You hold the code, the data and the databases, all open source, with no license to renew. The AI can be an open-weight model. Harbinger FinLab can help set it up on a screenshare you control, with keys you issue and can revoke.',
     facts: [
       { label: 'Price', value: 'Free to run. Services priced per engagement' },
       {
@@ -259,9 +259,10 @@ export default function EnterpriseContent() {
             <div className="mb-12 text-center">
               <h2 className={sectionHeading}>Pick where it runs</h2>
               <p className={sectionLede}>
-                The three modes are a ladder, not a menu. Start managed, move to
-                Dedicated when scale, identity or procurement call for it, and
-                keep the option to take the account with you.
+                All three run the same software. Managed is the quickest start.
+                Dedicated adds a separate account and sign-in from your identity
+                provider. Self-hosting puts the code, the data and the databases
+                in your hands.
               </p>
             </div>
             <div className="mx-auto grid max-w-6xl gap-6 sm:gap-8 lg:grid-cols-3">
@@ -481,6 +482,10 @@ export default function EnterpriseContent() {
               pressure. You leave with the entire running system, in an account
               you own, still working; your integrations never notice, because
               they only ever spoke the public API.
+            </p>
+            <p className="mt-6 text-lg text-gray-300">
+              If you host it yourself, there is no license to renew and nothing
+              to transfer. It keeps running whether or not you work with us.
             </p>
           </div>
         </section>

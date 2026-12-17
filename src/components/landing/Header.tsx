@@ -1,6 +1,5 @@
 'use client'
 
-import { BOOK_PATH } from '@/lib/site'
 import { useOptionalAuth } from '@robosystems/core/auth-components'
 import { LogoBadge } from '@robosystems/core/ui-components/Logo'
 import Link from 'next/link'
@@ -122,9 +121,8 @@ export default function Header() {
               </svg>
             </a>
             {/* The account is the primary button: it is how a visitor leaves an
-                address, and it leads to the trial. "Book 20 minutes" is the
-                second ask; at lg it gives way to keep the row on one line (the
-                mobile menu, the hero and the page sections still reach it). */}
+                address, and it leads to the trial. Booking is left to the page
+                sections. */}
             {!isSignedIn && (
               <Link
                 href="/login"
@@ -133,12 +131,6 @@ export default function Header() {
                 Login
               </Link>
             )}
-            <a
-              href={BOOK_PATH}
-              className="hidden rounded-lg border border-gray-600 px-4 py-2 text-sm font-medium whitespace-nowrap text-white transition-colors hover:border-gray-500 hover:bg-white/5 xl:inline-block"
-            >
-              Book 20 minutes
-            </a>
             {isSignedIn ? (
               <Link
                 href="/home"
@@ -285,13 +277,6 @@ export default function Header() {
                     </Link>
                   </>
                 )}
-                <a
-                  href={BOOK_PATH}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="mx-4 mt-2 block rounded-lg border border-gray-600 px-4 py-2 text-center text-sm font-medium text-white"
-                >
-                  Book 20 minutes
-                </a>
               </div>
             </div>
           </nav>

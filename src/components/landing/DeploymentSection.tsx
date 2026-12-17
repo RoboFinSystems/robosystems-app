@@ -16,7 +16,7 @@ const POINTS = [
   'Your people approve every entry. Harbinger never signs in to your books.',
   'A fixed fee, quoted on a call: half up front, half at handover.',
   'The entry scope sets up your ledger and one other source as a knowledge graph, with the workflows on top; a further source is a graph of its own, quoted with it.',
-  'Larger scopes are scoped on a call and quoted: a deployment for a data team in your own cloud, or the financial statements you receive from other companies read into your own template, every value traced to its page.',
+  'Larger scopes are scoped on a call and quoted: a deployment for a data team in your own cloud, or the financial statements you receive from other companies read into your own taxonomy framework, every value traced to its page.',
   'Hosting is separate: from $99 a graph a month on the managed platform, Dedicated quoted, or free to self-host.',
   'You keep everything Harbinger builds.',
 ]
@@ -39,7 +39,7 @@ const CHECK = (
 )
 
 /**
- * The offer, on the homepage, described as a forward-deployed engineer for finance (said in
+ * The offer in full, on /enterprise (the homepage and pricing carry EngineerBand), described as a forward-deployed engineer for finance (said in
  * the singular, with no count; the Finance AI Deployment is the posted entry scope, larger scopes are quoted). A full-width band in the shape of the pricing page's
  * DedicatedDeployment: the Finance AI Deployment is a fixed-fee engagement delivered by
  * Harbinger FinLab, so it states a price range rather than a per-graph price. It is not the

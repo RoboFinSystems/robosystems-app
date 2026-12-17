@@ -13,17 +13,26 @@ export default function OpenSourceSection() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-16 text-center">
           <h2 className="font-heading mb-6 text-3xl font-bold text-white sm:text-4xl md:text-5xl">
-            Run it your way
+            Own your intelligence
           </h2>
           <p className="mx-auto max-w-3xl text-base text-gray-300 sm:text-lg md:text-xl">
-            Let us run it, or run it in a separate AWS account we operate under
-            our SOC 2 program and hand over when you say. On both, the
-            platform&apos;s own AI runs Claude through AWS Bedrock. Or self-host
-            on a box you own, on bare metal, or in your own AWS, where an
-            open-weight model is an option, with help from Harbinger FinLab if
-            you want it. Open source (Apache 2.0 and MIT): you keep the code and
-            the data whatever happens to any vendor, including us. Nothing held
-            hostage.
+            Sovereign AI needs a knowledge layer you own: your financial data,
+            your taxonomies and your team&apos;s judgment, on code and databases
+            that are yours to run.
+          </p>
+          <p className="mx-auto mt-6 max-w-3xl text-sm text-gray-400 sm:text-base">
+            RoboSystems is open source (Apache 2.0 and MIT), and so are the data
+            engines under it: LadybugDB, DuckDB and PostgreSQL. There is one
+            edition and no license to renew. Host it yourself and it keeps
+            running whatever happens to any vendor, including us. You can change
+            models without starting over, and an open-weight model is an option.
+          </p>
+          <p className="mx-auto mt-4 max-w-3xl text-sm text-gray-400 sm:text-base">
+            Use it today for free, deploy it in your own cloud, and offer it to
+            your own customers as a service. Or let us run it, on the managed
+            platform or in a separate AWS account we operate under our SOC 2
+            program and hand over when you say. On both, the platform&apos;s own
+            AI runs Claude through AWS Bedrock.
           </p>
         </div>
 

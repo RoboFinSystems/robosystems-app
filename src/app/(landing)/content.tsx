@@ -2,12 +2,13 @@
 
 import ApplicationsSection from '@/components/landing/ApplicationsSection'
 import BuildSection from '@/components/landing/BuildSection'
-import DeploymentSection from '@/components/landing/DeploymentSection'
+import EngineerBand from '@/components/landing/EngineerBand'
 import FeaturesGrid from '@/components/landing/FeaturesGrid'
 import FinalCTA from '@/components/landing/FinalCTA'
 import Footer from '@/components/landing/Footer'
 import Header from '@/components/landing/Header'
 import HeroSection from '@/components/landing/HeroSection'
+import InsideOutsideSection from '@/components/landing/InsideOutsideSection'
 import OpenSourceSection from '@/components/landing/OpenSourceSection'
 import ProductOverview from '@/components/landing/ProductOverview'
 import SECRepositorySection from '@/components/landing/SECRepositorySection'
@@ -21,10 +22,11 @@ export default function LandingPageContent() {
 
       <main>
         <HeroSection />
+        <InsideOutsideSection />
         <ProductOverview />
         <FeaturesGrid />
         <OpenSourceSection />
-        <DeploymentSection />
+        <EngineerBand />
         <ApplicationsSection />
         <SECRepositorySection />
         <BuildSection />
