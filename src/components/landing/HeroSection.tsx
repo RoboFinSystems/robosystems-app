@@ -57,9 +57,9 @@ export default function HeroSection() {
             </h1>
 
             <p className="mx-auto mt-6 max-w-3xl text-base leading-relaxed text-gray-300 sm:text-lg md:mt-8 md:text-2xl xl:mx-0 xl:mt-6 xl:text-xl">
-              The knowledge layer for finance AI. It holds financial data, the
-              documents behind it and what your team knows about it, with every
-              number traced to its source.
+              The graph is the core: your financial data, with every number
+              traced to its source. Add the documents behind it and what your
+              team knows, and it becomes the knowledge layer your AI works from.
             </p>
             <p className="mx-auto mt-4 max-w-3xl text-base leading-relaxed text-white sm:text-lg md:text-xl xl:mx-0 xl:text-lg">
               Use it inside a company, on its own books, or from outside, on the
