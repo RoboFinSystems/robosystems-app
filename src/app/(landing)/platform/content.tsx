@@ -31,18 +31,19 @@ export default function PlatformContent() {
                 Three kinds of knowledge graphs, one platform
               </h1>
               <p className="mx-auto max-w-3xl text-lg text-gray-300 sm:text-xl">
-                A graph for your company: its books, or its portfolio and the
-                reports its companies send. Shared repositories of public data
-                to compare it against: today the SEC repository, 8,000+ public
-                companies&apos; filings. And graphs you define yourself from
-                your own schema, loaded from Parquet and queried with Cypher.
-                Your company&apos;s graph and the SEC repository share the
-                RoboSystems ontology, labelled in XBRL&apos;s standard terms
-                wherever XBRL has one, so your numbers and a public
-                company&apos;s compare line for line. All three run on
-                LadybugDB. Beside any graph, a subgraph is a workspace your AI
-                extends over MCP, and semantic memory carries its work across
-                sessions.
+                The graph is the core: facts, the taxonomies that give them
+                meaning, and how they connect. The knowledge layer is that graph
+                together with your documents, your AI&apos;s memory, and
+                subgraphs, the workspaces it builds in.
+              </p>
+              <p className="mx-auto mt-6 max-w-3xl text-base text-gray-400 sm:text-lg">
+                Your company&apos;s graph holds its books, or its portfolio and
+                the reports its companies send. Shared repositories hold public
+                data: today, 8,000+ public companies&apos; SEC filings. And you
+                can define graphs of your own from your own schema. Your
+                company&apos;s graph and the SEC repository share the
+                RoboSystems ontology, so your numbers and a public
+                company&apos;s compare line for line.
               </p>
             </div>
           </div>

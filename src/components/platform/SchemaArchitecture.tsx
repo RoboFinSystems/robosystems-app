@@ -19,6 +19,11 @@ const SOURCES = [
     lines: ['10-K, 10-Q, 20-F and 40-F', 'XBRL facts and the filing text'],
   },
   {
+    name: 'Reports you receive',
+    kind: 'From other companies',
+    lines: ['PDFs and workbooks', 'Each value keeps its page or cell'],
+  },
+  {
     name: 'Documents',
     kind: 'Knowledge base',
     lines: ['Policies, contracts and workpapers', 'Indexed for search'],
@@ -41,6 +46,11 @@ const JOBS = [
     job: 'Read',
     does: "A company's statements and notes, whole, from its filing or from your ledger.",
     tools: ['Financial Statement Analysis', 'Disclosures', 'Information Block'],
+  },
+  {
+    job: 'Standardize',
+    does: "Put a company's report into your own taxonomy framework, adjusted with a reason.",
+    tools: ['Standardize Report', 'Adjust Report'],
   },
   {
     job: 'Search and recall',
