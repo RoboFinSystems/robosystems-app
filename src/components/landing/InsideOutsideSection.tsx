@@ -15,7 +15,7 @@ const SIDES = [
     name: 'RoboInvestor',
     href: 'https://roboinvestor.ai',
     side: 'Outside the company',
-    body: 'Filings, PDFs and workbooks from other companies, read into your own template. Every number opens to the filing, page or cell it came from.',
+    body: 'Filings, PDFs and workbooks from other companies, read into your own taxonomy framework. Every number opens to the filing, page or cell it came from.',
     card: 'border-green-500/30 from-green-900/20 to-emerald-900/20 hover:border-green-500/60',
     accent: 'text-green-400',
   },

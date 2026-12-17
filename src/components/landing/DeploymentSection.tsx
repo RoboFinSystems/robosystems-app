@@ -16,7 +16,7 @@ const POINTS = [
   'Your people approve every entry. Harbinger never signs in to your books.',
   'A fixed fee, quoted on a call: half up front, half at handover.',
   'The entry scope sets up your ledger and one other source as a knowledge graph, with the workflows on top; a further source is a graph of its own, quoted with it.',
-  'Larger scopes are scoped on a call and quoted: a deployment for a data team in your own cloud, or the financial statements you receive from other companies read into your own template, every value traced to its page.',
+  'Larger scopes are scoped on a call and quoted: a deployment for a data team in your own cloud, or the financial statements you receive from other companies read into your own taxonomy framework, every value traced to its page.',
   'Hosting is separate: from $99 a graph a month on the managed platform, Dedicated quoted, or free to self-host.',
   'You keep everything Harbinger builds.',
 ]
