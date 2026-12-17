@@ -39,7 +39,7 @@ const CHECK = (
 )
 
 /**
- * The offer, on the homepage, described as a forward-deployed engineer for finance (said in
+ * The offer in full, on /enterprise (the homepage and pricing carry EngineerBand), described as a forward-deployed engineer for finance (said in
  * the singular, with no count; the Finance AI Deployment is the posted entry scope, larger scopes are quoted). A full-width band in the shape of the pricing page's
  * DedicatedDeployment: the Finance AI Deployment is a fixed-fee engagement delivered by
  * Harbinger FinLab, so it states a price range rather than a per-graph price. It is not the
