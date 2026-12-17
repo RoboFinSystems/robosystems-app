@@ -10,7 +10,7 @@ import ContactModal from './ContactModal'
 
 const TRUST_ROW = [
   'Open source (Apache 2.0 and MIT)',
-  'Every number traced to its entry',
+  'Every number traced to its source',
   'Your cloud, your server, or ours',
   'Claude, ChatGPT or any MCP client',
   'SOC 2 in progress',
@@ -57,17 +57,14 @@ export default function HeroSection() {
             </h1>
 
             <p className="mx-auto mt-6 max-w-3xl text-base leading-relaxed text-gray-300 sm:text-lg md:mt-8 md:text-2xl xl:mx-0 xl:mt-6 xl:text-xl">
-              Your company&apos;s financial data, the ledger, the bank feeds and
-              the systems around them, on one ontology your AI reads, every
-              number traced to its source. Use it today for free, deploy it in
-              your own cloud, and offer it to your own customers as a service.
-              We help you get the most from it, as your forward-deployed
-              engineer.
+              The knowledge layer for finance AI. It holds financial data, the
+              documents behind it and what your team knows about it, with every
+              number traced to its source.
             </p>
             <p className="mx-auto mt-4 max-w-3xl text-base leading-relaxed text-white sm:text-lg md:text-xl xl:mx-0 xl:text-lg">
-              The knowledge layer for finance AI: on top of the ledger and
-              documents you already have, with no need to replace your system of
-              record. If you choose, RoboLedger can keep the books too.
+              Use it inside a company, on its own books, or from outside, on the
+              companies you own, lend to or follow. It&apos;s open source, so
+              you can run it in your own cloud.
             </p>
             <p className="mx-auto mt-4 max-w-3xl text-sm text-gray-400 sm:text-base xl:mx-0">
               Built by a former Workiva principal financial knowledge engineer
