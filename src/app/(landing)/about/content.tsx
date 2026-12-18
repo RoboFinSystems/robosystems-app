@@ -206,7 +206,7 @@ export default function AboutContent() {
                       Joseph T. French
                     </h3>
                     <div className="text-sm font-medium text-cyan-400">
-                      Founder
+                      Founder &amp; Principal Forward Deployed Engineer
                     </div>
                   </div>
                   <a
