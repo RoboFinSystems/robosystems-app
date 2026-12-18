@@ -29,7 +29,7 @@ export const organizationJsonLd = {
     '@type': 'Person',
     '@id': FOUNDER_ID,
     name: 'Joseph T. French',
-    jobTitle: 'Founder',
+    jobTitle: 'Founder & Principal Forward Deployed Engineer',
     url: 'https://robosystems.ai/about',
     image: 'https://robosystems.ai/images/joseph-t-french.webp',
     sameAs: [
