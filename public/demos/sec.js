@@ -31,10 +31,10 @@ const SEGS = [
   ['Sustainable Sourcing & Traceability', '280,503', '191,343'],
 ]
 
-const SEG_CYPHER = `MATCH (e:Entity {ticker: 'WEST'})-[:ENTITY_HAS_REPORT]->(:Report)
-      -[:REPORT_HAS_FACT]->(f:Fact {has_dimensions: true}),
-      (f)-[:FACT_HAS_ELEMENT]->(:Element {canonical_concept: 'revenue'}),
+const SEG_CYPHER = `MATCH (e:Entity {ticker: 'WEST'})<-[:FACT_HAS_ENTITY]-(f:Fact {has_dimensions: true}),
+      (f)-[:FACT_HAS_ELEMENT]->(el:Element),
       (f)-[:FACT_HAS_DIMENSION]->(d:Dimension)
+WHERE el.qname = 'us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax'
 RETURN d.axis, d.member, f.value`
 
 const table = (head, rows, id) =>
