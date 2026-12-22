@@ -103,13 +103,13 @@ const OWN = [
   ['2026-08-31', '1,226,399.87', '718,399.87', '58.6%'],
 ]
 
-const CYPHER = `MATCH (e:Entity)-[:ENTITY_HAS_REPORT]->(:Report)
-      -[:REPORT_HAS_FACT]->(f:Fact {has_dimensions: false}),
+const CYPHER = `MATCH (e:Entity)<-[:FACT_HAS_ENTITY]-(f:Fact {has_dimensions: false}),
       (f)-[:FACT_HAS_ELEMENT]->(el:Element),
       (f)-[:FACT_HAS_PERIOD]->(p:Period {duration_type: 'annual'})
 WHERE e.ticker IN ['JVA', 'FARM', 'WEST']
-  AND el.canonical_concept IN ['revenue', 'gross_profit']
-RETURN e.ticker, p.end_date, el.canonical_concept, f.value`
+  AND el.qname IN ['rs-gaap:Revenues', 'rs-gaap:GrossProfit']
+  AND f.fiscal_period = 'FY'
+RETURN e.ticker, p.end_date, el.qname, f.value`
 
 const MARGINS = [
   ['JVA', '2025-10-31', '20.4%', '16.0%'],
