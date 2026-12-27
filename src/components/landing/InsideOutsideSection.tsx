@@ -40,7 +40,7 @@ export default function InsideOutsideSection() {
             <a
               key={s.app}
               href={s.href}
-              className={`flex flex-col rounded-2xl border bg-linear-to-br p-6 transition-colors sm:p-8 ${s.card}`}
+              className={`node-card flex flex-col rounded-2xl border bg-linear-to-br p-6 transition-colors sm:p-8 ${s.card}`}
             >
               <p
                 className={`mb-4 text-xs font-semibold tracking-wider uppercase ${s.accent}`}

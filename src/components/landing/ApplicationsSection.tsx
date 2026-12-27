@@ -71,7 +71,7 @@ export default function ApplicationsSection() {
 
         <div className="grid gap-8 sm:gap-12 lg:grid-cols-2">
           {/* RoboLedger */}
-          <div className="border-secondary-500/30 from-secondary-900/20 to-primary-900/20 hover:bg-secondary-900/20 relative flex flex-col overflow-hidden rounded-2xl border bg-linear-to-br">
+          <div className="node-card border-secondary-500/30 from-secondary-900/20 to-primary-900/20 hover:bg-secondary-900/20 relative flex flex-col overflow-hidden rounded-2xl border bg-linear-to-br">
             <div className="flex flex-1 flex-col p-5 sm:p-6 md:p-8">
               <p className="text-secondary-400 mb-3 text-xs font-semibold tracking-wider uppercase">
                 Inside your company
@@ -248,7 +248,7 @@ export default function ApplicationsSection() {
           </div>
 
           {/* RoboInvestor */}
-          <div className="to-primary-900/20 relative flex flex-col overflow-hidden rounded-2xl border border-green-500/30 bg-linear-to-br from-green-900/20 hover:bg-green-900/20">
+          <div className="node-card to-primary-900/20 relative flex flex-col overflow-hidden rounded-2xl border border-green-500/30 bg-linear-to-br from-green-900/20 hover:bg-green-900/20">
             <div className="flex flex-1 flex-col p-5 sm:p-6 md:p-8">
               <p className="mb-3 text-xs font-semibold tracking-wider text-green-400 uppercase">
                 Outside your company

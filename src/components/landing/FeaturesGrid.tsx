@@ -215,7 +215,7 @@ export default function FeaturesGrid() {
             </div>
           </div>
 
-          {/* Subgraphs and memory */}
+          {/* Documents, memory and subgraphs: the knowledge layer beside the graph */}
           <div className="node-card group relative overflow-hidden rounded-2xl border border-gray-800 bg-linear-to-br from-zinc-900 to-zinc-800/30 p-5 transition-all duration-300 sm:p-6 md:p-8">
             <div className="relative">
               <div className="node-icon mx-auto mb-4 flex h-12 w-12 items-center justify-center sm:mb-6 sm:h-14 sm:w-14">
@@ -234,26 +234,25 @@ export default function FeaturesGrid() {
                 </svg>
               </div>
               <h3 className="font-heading mb-3 text-center text-lg font-semibold text-white sm:text-xl">
-                Subgraphs &amp; Memory
+                Documents &amp; Memory
               </h3>
               <p className="mb-4 text-sm text-gray-300 sm:text-base">
-                A subgraph is a workspace beside your graph, where your AI can
-                model something new and query it without touching your books.
-                Memory keeps what your AI notes about your company between
-                conversations.
+                Your documents are indexed for search, memory keeps what your AI
+                notes between conversations, and a subgraph gives it a workspace
+                to model something new without touching your books.
               </p>
               <ul className="space-y-2 text-sm text-gray-400">
                 <li className="flex items-start">
                   <span className="mr-2 text-indigo-400">•</span>
-                  Working analysis kept apart from the books
+                  Policies, contracts and workpapers, found by meaning
                 </li>
                 <li className="flex items-start">
-                  <span className="mr-2 text-indigo-400">•</span>A peer set, a
-                  mapping decision or a note about a close, remembered
+                  <span className="mr-2 text-indigo-400">•</span>A mapping
+                  decision or a note about a close, remembered
                 </li>
                 <li className="flex items-start">
                   <span className="mr-2 text-indigo-400">•</span>
-                  Built by your AI over MCP: Claude, ChatGPT or any MCP client
+                  Working analysis kept apart from the books
                 </li>
               </ul>
             </div>

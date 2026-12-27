@@ -81,7 +81,7 @@ export default function RepositoryPricing({
       </div>
       <div className="mx-auto grid max-w-3xl gap-6 sm:gap-8 md:grid-cols-2">
         {/* Starter */}
-        <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-green-500/30 bg-linear-to-br from-green-900/50 to-green-900/20 p-4 transition-all duration-300 hover:border-green-500/50 sm:p-6 md:p-8">
+        <div className="node-card group relative flex flex-col overflow-hidden rounded-2xl border border-green-500/30 bg-linear-to-br from-green-900/50 to-green-900/20 p-4 transition-all duration-300 hover:border-green-500/50 sm:p-6 md:p-8">
           <div className="absolute inset-0 bg-linear-to-br from-green-500/5 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
           <div className="relative flex flex-1 flex-col">
             <div className="mb-8">
@@ -141,7 +141,7 @@ export default function RepositoryPricing({
         {/* Advanced: the name must match the manifest plan name the app and
             Stripe use ("Advanced"); it read "Pro" here until 2026-08-15, so a
             buyer evaluated one tier name and purchased a differently-named one. */}
-        <div className="group relative flex flex-col overflow-hidden rounded-2xl border-2 border-green-500 bg-linear-to-br from-green-900/50 to-green-900/20 p-4 transition-all duration-300 hover:border-green-400 sm:p-6 md:p-8">
+        <div className="node-card group relative flex flex-col overflow-hidden rounded-2xl border-2 border-green-500 bg-linear-to-br from-green-900/50 to-green-900/20 p-4 transition-all duration-300 hover:border-green-400 sm:p-6 md:p-8">
           <div className="absolute inset-0 bg-linear-to-br from-green-500/5 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
           <div className="relative flex flex-1 flex-col">
             <div className="mb-8">

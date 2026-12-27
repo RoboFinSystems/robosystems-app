@@ -229,7 +229,7 @@ export default function GraphPricing({
         {tiers.map((tier) => (
           <div
             key={tier.id}
-            className="group relative flex flex-col overflow-hidden rounded-2xl border border-cyan-500/30 bg-linear-to-br from-cyan-900/50 to-cyan-900/20 p-4 transition-all duration-300 hover:border-cyan-500/50 sm:p-6 md:p-8"
+            className="node-card group relative flex flex-col overflow-hidden rounded-2xl border border-cyan-500/30 bg-linear-to-br from-cyan-900/50 to-cyan-900/20 p-4 transition-all duration-300 hover:border-cyan-500/50 sm:p-6 md:p-8"
           >
             <div className="pointer-events-none absolute inset-0 bg-linear-to-br from-cyan-500/5 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
             <div className="relative flex flex-1 flex-col">
