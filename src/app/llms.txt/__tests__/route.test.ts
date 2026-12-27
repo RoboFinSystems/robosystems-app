@@ -83,5 +83,7 @@ describe('GET /llms.txt', () => {
       '- [Building Financial Context Graphs](https://robosystems.ai/blog/building-financial-context-graphs): Context graphs are the semantic layer.'
     )
     expect(body).toContain('https://robosystems.ai/about')
+    expect(body).toContain('SOC 2 Type II report on the Security criteria')
+    expect(body).toContain('https://trust.robosystems.ai')
   })
 })
