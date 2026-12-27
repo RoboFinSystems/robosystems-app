@@ -335,7 +335,7 @@ export default function OpenSourceSection() {
           {/* Right Column */}
           <div className="space-y-6 sm:space-y-8">
             {/* Fork & Deploy */}
-            <div className="group overflow-hidden rounded-2xl border border-emerald-500/30 bg-linear-to-br from-zinc-900 to-emerald-950/20 p-4 transition-all hover:border-emerald-500/50 sm:p-6 md:p-8">
+            <div className="node-card group overflow-hidden rounded-2xl border border-emerald-500/30 bg-linear-to-br from-zinc-900 to-emerald-950/20 p-4 transition-all hover:border-emerald-500/50 sm:p-6 md:p-8">
               <div className="mb-4 flex items-center gap-3">
                 <div className="node-icon flex h-10 w-10 items-center justify-center">
                   <svg

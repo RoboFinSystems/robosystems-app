@@ -271,7 +271,7 @@ export default function EnterpriseContent() {
               {MODES.map((mode) => (
                 <div
                   key={mode.name}
-                  className={`relative flex flex-col overflow-hidden rounded-2xl bg-linear-to-br from-cyan-900/40 to-cyan-900/10 p-6 sm:p-8 ${
+                  className={`node-card relative flex flex-col overflow-hidden rounded-2xl bg-linear-to-br from-cyan-900/40 to-cyan-900/10 p-6 sm:p-8 ${
                     mode.featured
                       ? 'border-2 border-cyan-500'
                       : 'border border-cyan-500/30'

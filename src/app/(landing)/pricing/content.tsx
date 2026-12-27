@@ -6,7 +6,7 @@ import Footer from '@/components/landing/Footer'
 import Header from '@/components/landing/Header'
 import SalesContactModal from '@/components/landing/SalesContactModal'
 import { BOOK_PATH } from '@/lib/site'
-import { Dust, GraphOrb } from '@robosystems/core/graph-stage'
+import { Dust, GraphOrb, NodeGlow } from '@robosystems/core/graph-stage'
 import { useUser } from '@robosystems/core/hooks'
 import Link from 'next/link'
 import { useState } from 'react'
@@ -32,6 +32,7 @@ export default function PricingContent({
   return (
     <div className="min-h-screen bg-black">
       <Header />
+      <NodeGlow />
 
       <main className="pt-24">
         {/* Hero Section */}
@@ -77,7 +78,7 @@ export default function PricingContent({
                 Frequently Asked Questions
               </h3>
               <div className="mx-auto max-w-3xl space-y-6">
-                <div className="rounded-lg border border-gray-800 bg-zinc-900 p-6 transition-all duration-300 hover:border-gray-700">
+                <div className="node-card rounded-lg border border-gray-800 bg-zinc-900 p-6 transition-all duration-300 hover:border-gray-700">
                   <h4 className="mb-2 font-semibold text-white">
                     What are credits used for?
                   </h4>
@@ -104,7 +105,7 @@ export default function PricingContent({
                     tier).
                   </p>
                 </div>
-                <div className="rounded-lg border border-gray-800 bg-zinc-900 p-6 transition-all duration-300 hover:border-gray-700">
+                <div className="node-card rounded-lg border border-gray-800 bg-zinc-900 p-6 transition-all duration-300 hover:border-gray-700">
                   <h4 className="mb-2 font-semibold text-white">
                     How do backups work?
                   </h4>
@@ -125,7 +126,7 @@ export default function PricingContent({
                     don&apos;t consume credits.
                   </p>
                 </div>
-                <div className="rounded-lg border border-gray-800 bg-zinc-900 p-6 transition-all duration-300 hover:border-gray-700">
+                <div className="node-card rounded-lg border border-gray-800 bg-zinc-900 p-6 transition-all duration-300 hover:border-gray-700">
                   <h4 className="mb-2 font-semibold text-white">
                     Can I cancel my subscription?
                   </h4>
@@ -137,7 +138,7 @@ export default function PricingContent({
                     instance with its data.
                   </p>
                 </div>
-                <div className="rounded-lg border border-gray-800 bg-zinc-900 p-6 transition-all duration-300 hover:border-gray-700">
+                <div className="node-card rounded-lg border border-gray-800 bg-zinc-900 p-6 transition-all duration-300 hover:border-gray-700">
                   <h4 className="mb-2 font-semibold text-white">
                     Is the managed platform SOC 2 audited?
                   </h4>
@@ -158,7 +159,7 @@ export default function PricingContent({
                     .
                   </p>
                 </div>
-                <div className="rounded-lg border border-gray-800 bg-zinc-900 p-6 transition-all duration-300 hover:border-gray-700">
+                <div className="node-card rounded-lg border border-gray-800 bg-zinc-900 p-6 transition-all duration-300 hover:border-gray-700">
                   <h4 className="mb-2 font-semibold text-white">
                     What&apos;s the difference between a graph subscription and
                     a Dedicated Deployment?
@@ -182,7 +183,7 @@ export default function PricingContent({
                     </Link>
                   </p>
                 </div>
-                <div className="rounded-lg border border-gray-800 bg-zinc-900 p-6 transition-all duration-300 hover:border-gray-700">
+                <div className="node-card rounded-lg border border-gray-800 bg-zinc-900 p-6 transition-all duration-300 hover:border-gray-700">
                   <h4 className="mb-2 font-semibold text-white">
                     Do you support SSO?
                   </h4>
