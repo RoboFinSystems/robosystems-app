@@ -53,12 +53,20 @@ describe('EnterpriseContent', () => {
     expect(screen.queryByText(/SAML/)).not.toBeInTheDocument()
   })
 
-  it('states SOC 2 Type II as in progress, never as completed or certified', () => {
+  it('states SOC 2 Type II as an issued report with its criteria and period, never as certified', () => {
     render(<EnterpriseContent />)
 
     expect(
-      screen.getAllByText(/SOC 2 Type II compliance (is )?in progress/i).length
+      screen.getAllByText(
+        /SOC 2 Type II report (issued )?on the Security criteria/i
+      ).length
     ).toBeGreaterThan(0)
+    expect(
+      screen.getAllByText(/August 15 to November 14, 2026/).length
+    ).toBeGreaterThan(0)
+    expect(
+      screen.queryAllByText(/SOC 2 Type II compliance (is )?in progress/i)
+    ).toHaveLength(0)
     expect(screen.queryByText(/SOC 2 certified/i)).not.toBeInTheDocument()
     expect(screen.queryByText(/completed audit/i)).not.toBeInTheDocument()
   })

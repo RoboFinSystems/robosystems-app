@@ -43,12 +43,13 @@ describe('AboutContent', () => {
     ).toHaveAttribute('href', 'https://harbinger.finance')
   })
 
-  it('states SOC 2 Type II as in progress, never as completed or certified', () => {
+  it('states SOC 2 Type II as a report on the Security criteria, never as certified', () => {
     render(<AboutContent />)
 
     expect(
-      screen.getByText(/SOC 2 Type II compliance in progress/i)
+      screen.getByText(/SOC 2 Type II report on the Security criteria/i)
     ).toBeInTheDocument()
+    expect(screen.queryAllByText(/SOC 2[^.]*in progress/i)).toHaveLength(0)
     expect(screen.queryByText(/certified/i)).not.toBeInTheDocument()
   })
 
