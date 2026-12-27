@@ -17,7 +17,7 @@ import { useState } from 'react'
 
 /**
  * Who builds RoboSystems and why. Copy discipline matches /enterprise: SOC 2
- * Type II is "in progress", never completed or certified; RoboInvestor is
+ * Type II is a report on the Security criteria, never "certified"; RoboInvestor is
  * stated as what it does today and what is being built next, and nothing
  * still to come is claimed as built. Intercompany arrangements (trademark licence, management
  * services, lending) belong in the Terms, not here.
@@ -315,8 +315,9 @@ export default function AboutContent() {
                   Trust Center
                 </h3>
                 <p className="text-sm text-gray-400">
-                  SOC 2 Type II compliance in progress with an independent CPA
-                  firm. Controls and policies on the Trust Center.
+                  SOC 2 Type II report on the Security criteria, issued by
+                  Sensiba LLP, an independent CPA firm. Controls and policies on
+                  the Trust Center.
                 </p>
               </a>
               <a

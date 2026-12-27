@@ -15,8 +15,9 @@ import { useState } from 'react'
  *
  * Copy discipline (engagement model §9): SSO/SCIM are claimed as verified
  * against Okta and scoped to Dedicated Deployments; SOC 2 Type II is stated
- * as *in progress* (never as a completed audit or "certified"), with scope
- * described and linked to the MSA and Trust Center; the no-lock-in claim
+ * as an issued report with its criteria, period and firm (never as
+ * "certified", never beyond the Security criteria), with scope described
+ * and linked to the MSA and Trust Center; the no-lock-in claim
  * rests on backups, the public API and Account Transfer, not on
  * "everything is readable over GraphQL", which awaits its audit.
  */
@@ -138,7 +139,7 @@ const COMPARISON: Array<{ row: string; m: string; d: string; s: string }> = [
   },
   {
     row: 'Attestation',
-    m: 'SOC 2 Type II compliance in progress; the managed platform is inside the scope of the examination',
+    m: 'SOC 2 Type II report issued on the Security criteria; the managed platform is inside the scope of the examination',
     d: 'Inside that scope for as long as we operate it',
     s: 'Your audit. You inherit the control design in the code and infrastructure, not our report',
   },
@@ -184,7 +185,7 @@ const SECURITY: string[] = [
   'Tenant isolation is tested, not asserted: an authenticated harness provisions two tenants on the full stack and fires a cross-tenant and privilege-escalation matrix at it (REST, Cypher, GraphQL, MCP, both extension surfaces, both directions). The cross-tenant boundary has also been probed in production, with our own tenants.',
   'A pinned supply chain: every CI action pinned to a commit, release deployments dispatch-only, provenance certified per pull request. A Dedicated Deployment runs a byte-identical, tag-pinned mirror of the public repository.',
   'Security incidents affecting your data: notice within 72 hours. Security releases: applied to every environment we operate.',
-  'SOC 2 Type II compliance is in progress with an independent CPA firm; the report will be available under NDA once the audit is complete. Its scope is the environments we operate (the managed platform, and a Dedicated Deployment for as long as we operate it), never a self-hosted one.',
+  'Sensiba LLP, an independent CPA firm, issued our SOC 2 Type II report on the Security criteria for the period August 15 to November 14, 2026. It is available under NDA on request. Its scope is the environments we operate (the managed platform, and a Dedicated Deployment for as long as we operate it), never a self-hosted one.',
 ]
 
 const BUYING: Array<{ title: string; body: string }> = [
