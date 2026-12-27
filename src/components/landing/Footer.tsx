@@ -23,7 +23,7 @@ export default function Footer() {
       contactModal={ContactModal}
       attestation={{
         ...SOC2_BADGE,
-        caption: 'SOC 2 Type II report (Security criteria)',
+        caption: 'SOC 2 Type II report',
         href: 'https://trust.robosystems.ai',
       }}
     />
