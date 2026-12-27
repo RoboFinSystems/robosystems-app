@@ -5,6 +5,7 @@ import EmailForATime from '@/components/landing/EmailForATime'
 import Footer from '@/components/landing/Footer'
 import Header from '@/components/landing/Header'
 import SalesContactModal from '@/components/landing/SalesContactModal'
+import Soc2Badge from '@/components/landing/Soc2Badge'
 import { BOOK_PATH } from '@/lib/site'
 import { Dust, GraphOrb, NodeGlow } from '@robosystems/core/graph-stage'
 import Link from 'next/link'
@@ -434,9 +435,16 @@ export default function EnterpriseContent() {
                   The managed platform and a Dedicated Deployment are built from
                   the same templates and run the same controls. What we claim
                   about them is stated in the contract you sign and on the Trust
-                  Center, not only here, and we say &ldquo;in progress&rdquo;
-                  until the auditor says otherwise.
+                  Center, not only here.
                 </p>
+                <div className="mt-6 flex items-center gap-4">
+                  <Soc2Badge className="h-12 w-auto shrink-0" />
+                  <p className="text-sm text-gray-400">
+                    SOC 2 Type II report on the Security criteria, for August 15
+                    to November 14, 2026. Available under NDA through the Trust
+                    Center.
+                  </p>
+                </div>
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-col">
                   <a
                     href="https://trust.robosystems.ai"
@@ -444,7 +452,7 @@ export default function EnterpriseContent() {
                     rel="noopener noreferrer"
                     className={secondaryButton + ' text-center'}
                   >
-                    Trust Center
+                    Request the report
                   </a>
                   <Link
                     href="/pages/msa"

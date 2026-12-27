@@ -4,6 +4,7 @@ import ContactModal from '@/components/landing/ContactModal'
 import EmailForATime from '@/components/landing/EmailForATime'
 import Footer from '@/components/landing/Footer'
 import Header from '@/components/landing/Header'
+import Soc2Badge from '@/components/landing/Soc2Badge'
 import { BOOK_PATH } from '@/lib/site'
 import {
   Dust,
@@ -319,6 +320,7 @@ export default function AboutContent() {
                   Sensiba LLP, an independent CPA firm. Controls and policies on
                   the Trust Center.
                 </p>
+                <Soc2Badge className="mt-4 h-10 w-auto" />
               </a>
               <a
                 href="https://status.robosystems.ai"
