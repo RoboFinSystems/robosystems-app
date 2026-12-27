@@ -122,9 +122,24 @@ describe('EnterpriseContent', () => {
     expect(
       screen.getAllByRole('link', { name: 'Read the MSA' })[0]
     ).toHaveAttribute('href', '/pages/msa')
-    expect(screen.getByRole('link', { name: 'Trust Center' })).toHaveAttribute(
-      'href',
-      'https://trust.robosystems.ai'
+    expect(
+      screen.getByRole('link', { name: 'Request the report' })
+    ).toHaveAttribute('href', 'https://trust.robosystems.ai')
+  })
+
+  it('shows the auditor badge as issued, beside the scope of the report', () => {
+    render(<EnterpriseContent />)
+
+    expect(
+      screen.getByRole('img', { name: 'Sensiba SOC 2 Type 2 badge' })
+    ).toHaveAttribute(
+      'src',
+      expect.stringContaining('sensiba-soc2-type2-white-h.png')
     )
+    expect(
+      screen.getByText(/Available under NDA through the Trust Center/)
+    ).toBeInTheDocument()
+    // The pre-report wording must not come back.
+    expect(screen.queryAllByText(/in progress/i)).toHaveLength(0)
   })
 })

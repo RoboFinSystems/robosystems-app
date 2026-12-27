@@ -51,6 +51,12 @@ describe('AboutContent', () => {
     ).toBeInTheDocument()
     expect(screen.queryAllByText(/SOC 2[^.]*in progress/i)).toHaveLength(0)
     expect(screen.queryByText(/certified/i)).not.toBeInTheDocument()
+    expect(
+      screen.getByRole('img', { name: 'Sensiba SOC 2 Type 2 badge' })
+    ).toHaveAttribute(
+      'src',
+      expect.stringContaining('sensiba-soc2-type2-white-h.png')
+    )
   })
 
   it('states ownership as a present fact, never as a promise not to raise', () => {
