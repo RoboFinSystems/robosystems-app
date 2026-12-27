@@ -139,6 +139,27 @@ export default function PricingContent({
                 </div>
                 <div className="rounded-lg border border-gray-800 bg-zinc-900 p-6 transition-all duration-300 hover:border-gray-700">
                   <h4 className="mb-2 font-semibold text-white">
+                    Is the managed platform SOC 2 audited?
+                  </h4>
+                  <p className="text-gray-400">
+                    Yes. Sensiba LLP, an independent CPA firm, issued our SOC 2
+                    Type II report on the Security criteria for the period
+                    August 15 to November 14, 2026. It covers the managed
+                    platform, where every graph subscription runs. The report is
+                    available under NDA through the{' '}
+                    <a
+                      href="https://trust.robosystems.ai"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-cyan-400 hover:text-cyan-300"
+                    >
+                      Trust Center
+                    </a>
+                    .
+                  </p>
+                </div>
+                <div className="rounded-lg border border-gray-800 bg-zinc-900 p-6 transition-all duration-300 hover:border-gray-700">
+                  <h4 className="mb-2 font-semibold text-white">
                     What&apos;s the difference between a graph subscription and
                     a Dedicated Deployment?
                   </h4>
