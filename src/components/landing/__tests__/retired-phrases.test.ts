@@ -51,6 +51,11 @@ const files = [
     '../../../app/(landing)/pricing/DedicatedDeployment.tsx'
   ),
   path.resolve(__dirname, '../../../app/(landing)/pricing/GraphPricing.tsx'),
+  // A search page that once carried a retired line of its own.
+  path.resolve(
+    __dirname,
+    '../../../app/(pages)/knowledge-graph-for-finance/page.tsx'
+  ),
   // The animated demos carry landing copy of their own.
   ...readdirSync(demosDir)
     .filter((f) => f.endsWith('.js'))
