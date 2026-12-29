@@ -242,7 +242,7 @@ const secPanel = `<div class="term">
       <div class="foot" id="cf">Query completed in 412ms · Rows returned: 3</div>
     </div><div class="hl" id="hl1"></div>`
 
-const searchView = `<div class="view" id="v2">${pageHeader('Document Search', 'Search indexed documents and knowledge base content')}
+const searchView = `<div class="view" id="v2">${pageHeader('Document Search', 'Search indexed documents and filing text')}
     <div class="sbar"><span id="sq"></span><span class="btn go">Search</span></div>
     <div class="rmeta" id="rm">Showing 1 to 3 of 3 results for “gross margin” · 10-K · JVA, FARM, WEST</div>
     ${HITS.map(

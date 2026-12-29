@@ -32,7 +32,7 @@ const NAV = {
     ['dashboard', 'Dashboard'],
     ['console', 'Console'],
     ['search', 'Search'],
-    ['documents', 'Knowledge Base'],
+    ['documents', 'Documents'],
     ['memory', 'Memory'],
     ['tables', 'Data Lake'],
     ['schema', 'Schema'],

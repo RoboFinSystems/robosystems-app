@@ -427,7 +427,7 @@ export function DocumentsPageContent() {
           <EmptyState
             icon={HiDocumentText}
             title="No graph selected"
-            description="Please select a graph to manage your knowledge base."
+            description="Please select a graph to manage its documents."
           />
         </Card>
       </PageLayout>
@@ -646,7 +646,7 @@ export function DocumentsPageContent() {
       {/* Header */}
       <PageHeader
         icon={HiDocumentText}
-        title="Knowledge Base"
+        title="Documents"
         subtitle={
           <>
             {totalDocuments} document{totalDocuments !== 1 ? 's' : ''} indexed.{' '}
@@ -668,11 +668,11 @@ export function DocumentsPageContent() {
         <Card>
           <EmptyState
             icon={HiDocumentAdd}
-            title="Knowledge base is empty"
+            title="No documents yet"
             description={
               isRepository
                 ? 'No documents have been indexed yet.'
-                : 'Upload policies, procedures, or reference documents to build your knowledge base.'
+                : 'Upload policies, procedures, or reference documents to make them searchable.'
             }
           />
         </Card>

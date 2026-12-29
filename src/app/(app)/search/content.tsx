@@ -9,7 +9,7 @@ import { useMemo } from 'react'
 
 const REPO_CONFIG: SearchConfig = {
   title: 'Document Search',
-  description: 'Search indexed documents and knowledge base content',
+  description: 'Search indexed documents and filing text',
   placeholder: 'Search documents, filings, disclosures...',
   filters: {
     sourceType: true,

@@ -64,7 +64,7 @@ export const getNavigationItems = (
           ? [
               {
                 icon: HiDocumentText,
-                label: 'Knowledge Base',
+                label: 'Documents',
                 href: '/documents',
               },
               {
