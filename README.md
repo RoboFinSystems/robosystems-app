@@ -11,7 +11,7 @@ It works with all three kinds of graph the platform runs: your company's graph, 
 - **Graphs**: create an entity graph or a generic graph, choose its tier, and see its size, details and members
 - **MCP**: connect any MCP client (Claude, ChatGPT, Cursor) to a graph or one of its subgraphs, by OAuth or with a key scoped to that graph
 - **Console**: ask questions of the selected graph, in plain language or Cypher, from a drawer on every page; `/do` makes a change instead. It runs on the platform's AI, so it uses credits
-- **Search and Knowledge Base**: full-text and semantic search across a graph's documents or the SEC filings, and documents of your own to create and edit
+- **Search and Documents**: full-text and semantic search across a graph's documents or the SEC filings, and documents of your own to create and edit
 - **Memory**: browse and edit the per-graph store your AI agents remember to and recall from
 - **Data Lake**: the graph's DuckDB staging tables, from Parquet you upload or from a ledger's or portfolio's records, ingested into the graph
 - **Schema**: the node and relationship types in the graph, with their properties

@@ -179,9 +179,9 @@ export default function PlatformContent() {
                   Documents &amp; Memory
                 </h3>
                 <p className="text-sm text-gray-400">
-                  Search your graph&apos;s document knowledge base and recall
-                  semantic memories that persist across sessions: the same
-                  context available to any AI assistant over MCP.
+                  Search your graph&apos;s documents and recall semantic
+                  memories that persist across sessions: the same context
+                  available to any AI assistant over MCP.
                 </p>
               </div>
             </div>

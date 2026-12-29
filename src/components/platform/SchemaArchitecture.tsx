@@ -25,7 +25,7 @@ const SOURCES = [
   },
   {
     name: 'Documents',
-    kind: 'Knowledge base',
+    kind: 'Kept on your graph',
     lines: ['Policies, contracts and workpapers', 'Indexed for search'],
   },
   {

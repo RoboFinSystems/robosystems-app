@@ -300,11 +300,11 @@ describe('DocumentsPageContent', () => {
     expect(screen.getByText('2 sections')).toBeInTheDocument()
   })
 
-  test('shows the empty knowledge base state', async () => {
+  test('shows the empty documents state', async () => {
     render(<DocumentsPageContent />)
 
     await waitFor(() => {
-      expect(screen.getByText('Knowledge base is empty')).toBeInTheDocument()
+      expect(screen.getByText('No documents yet')).toBeInTheDocument()
     })
   })
 
@@ -488,7 +488,7 @@ describe('DocumentsPageContent', () => {
       // returns a loading state while fetching, which unmounts the modal on its
       // own — asserting during that window would pass with or without the fix.
       await waitFor(() => {
-        expect(screen.getByText('Knowledge base is empty')).toBeInTheDocument()
+        expect(screen.getByText('No documents yet')).toBeInTheDocument()
       })
 
       expect(screen.queryByTestId('editor-modal')).not.toBeInTheDocument()
@@ -517,7 +517,7 @@ describe('DocumentsPageContent', () => {
 
       // Settled view, for the same reason as above.
       await waitFor(() => {
-        expect(screen.getByText('Knowledge base is empty')).toBeInTheDocument()
+        expect(screen.getByText('No documents yet')).toBeInTheDocument()
       })
 
       expect(screen.queryByTestId('confirm-modal')).not.toBeInTheDocument()
@@ -542,7 +542,7 @@ describe('DocumentsPageContent', () => {
       rerender(<DocumentsPageContent />)
 
       await waitFor(() => {
-        expect(screen.getByText('Knowledge base is empty')).toBeInTheDocument()
+        expect(screen.getByText('No documents yet')).toBeInTheDocument()
       })
 
       resolveSlow({
@@ -551,7 +551,7 @@ describe('DocumentsPageContent', () => {
       })
 
       await waitFor(() => {
-        expect(screen.getByText('Knowledge base is empty')).toBeInTheDocument()
+        expect(screen.getByText('No documents yet')).toBeInTheDocument()
       })
       expect(screen.queryByText('Revenue Policy')).not.toBeInTheDocument()
     })
