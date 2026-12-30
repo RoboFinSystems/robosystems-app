@@ -172,7 +172,9 @@ export default function KnowledgeGraphForFinancePage() {
               </strong>{' '}
               The graph is open source. Run it in your cloud, on your own
               server, or let us run it, and point it at the model you choose.
-              Your data trains no one&apos;s model.
+              Sovereign AI needs a knowledge layer you own: your financial data,
+              your taxonomies and your team&apos;s judgment, on code and
+              databases that are yours to run.
             </p>
             <p>
               <strong className="text-white">

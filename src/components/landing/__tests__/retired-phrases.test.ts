@@ -30,6 +30,10 @@ const RETIRED = [
   // The Dedicated Deployment runs in a separate AWS account. "Segregated AWS
   // account" is not a term anyone searches for (retired 2026-12-10).
   'segregated',
+  // The data line until 2026-12-29. It also promised for whatever chat client a
+  // user connects, whose training settings are not ours to promise. The line is
+  // now "Our AI doesn't train on your data".
+  'trains no one',
 ]
 
 const landingDir = path.resolve(__dirname, '..')
@@ -47,6 +51,11 @@ const files = [
     '../../../app/(landing)/pricing/DedicatedDeployment.tsx'
   ),
   path.resolve(__dirname, '../../../app/(landing)/pricing/GraphPricing.tsx'),
+  // A search page that once carried a retired line of its own.
+  path.resolve(
+    __dirname,
+    '../../../app/(pages)/knowledge-graph-for-finance/page.tsx'
+  ),
   // The animated demos carry landing copy of their own.
   ...readdirSync(demosDir)
     .filter((f) => f.endsWith('.js'))
