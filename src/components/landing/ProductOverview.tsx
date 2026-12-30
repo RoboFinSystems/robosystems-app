@@ -89,11 +89,12 @@ export default function ProductOverview() {
                 Your books stay where they are
               </h4>
               <p className="flex-1 text-sm text-gray-400">
-                Your system of record can stay where it is. An ERP is only ever
-                read, nothing writes to QuickBooks until you post an entry, and
-                nothing changes for the people who close there. If the data
-                can&apos;t leave your control, run the whole platform in your
-                own cloud. Our AI doesn&apos;t train on your data.
+                Your system of record can stay where it is. RoboLedger only
+                reads an ERP, and with QuickBooks it writes nothing until you
+                post an entry. Nothing changes for the people who close there.
+                If the data can&apos;t leave your control, run the whole
+                platform in your own cloud. Our AI doesn&apos;t train on your
+                data.
               </p>
             </div>
 
