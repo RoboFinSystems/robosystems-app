@@ -96,17 +96,15 @@ describe('Usage query limits', () => {
       ['MCP', '30', '1,000', '30s'],
       ['SQL', '30', '10,000', '30s'],
     ])
-    expect(screen.getByText(/shared by everyone on the graph/)).toBeVisible()
   })
 
-  test('leaves SQL out on a repository, where requests are per user', async () => {
+  test('leaves SQL out on a repository', async () => {
     const rows = await renderRows(
       { ...limits, query_surfaces: { ...surfaces, sql: null } },
       true
     )
     expect(rows.map(([label]) => label)).toEqual(['Cypher', 'MCP'])
-    expect(screen.getByText(/counted per user/)).toBeVisible()
-    expect(screen.queryByText('Subscription')).toBeNull()
+    expect(screen.queryByText('LadybugDB')).toBeNull()
   })
 
   test('shows the Cypher limits alone when the API has no surfaces', async () => {
@@ -114,12 +112,9 @@ describe('Usage query limits', () => {
     expect(rows).toEqual([['Cypher', '60', '10,000', '30s']])
   })
 
-  test('lists the engine above the tier', async () => {
+  test('names the engine, then the tier, beside the title', async () => {
     await renderRows({ ...limits, query_surfaces: surfaces })
-    const engine = screen.getByText('Engine')
-    expect(
-      engine.compareDocumentPosition(screen.getByText('Tier')) &
-        Node.DOCUMENT_POSITION_FOLLOWING
-    ).toBeTruthy()
+    const engine = screen.getByText('LadybugDB')
+    expect(engine.nextElementSibling).toHaveTextContent('Standard')
   })
 })

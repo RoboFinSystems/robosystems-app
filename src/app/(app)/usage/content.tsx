@@ -909,123 +909,65 @@ export function UsageContent() {
         </Card>
       )}
 
-      {/* Graph Limits & Quotas */}
+      {/* Query Limits, one row per way of querying */}
       {data.graphLimits && (
         <Card>
-          <h3 className="font-heading mb-4 text-lg font-semibold text-gray-900 dark:text-white">
-            {isRepository ? 'Repository' : 'Graph'} Limits & Quotas
-          </h3>
-          <div
-            className={`grid grid-cols-1 gap-6 ${isRepository ? '' : 'lg:grid-cols-3'}`}
-          >
-            {/* Query Limits, one row per way of querying */}
-            <div
-              className={`rounded-lg bg-gray-50 p-4 dark:bg-zinc-800 ${isRepository ? '' : 'lg:col-span-2'}`}
-            >
-              <div className="mb-3 flex items-center gap-2">
-                <HiServer className="text-secondary-600 dark:text-secondary-400 h-5 w-5" />
-                <h4 className="font-medium text-gray-900 dark:text-white">
-                  Query Limits
-                </h4>
-              </div>
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr className="align-bottom text-gray-600 dark:text-gray-400">
-                      <th scope="col" className="pb-2 text-left font-normal">
-                        <span className="sr-only">Query method</span>
-                      </th>
-                      <th
-                        scope="col"
-                        className="pb-2 pl-4 text-right font-normal"
-                      >
-                        Requests / min
-                      </th>
-                      <th
-                        scope="col"
-                        className="pb-2 pl-4 text-right font-normal"
-                      >
-                        Max Rows
-                      </th>
-                      <th
-                        scope="col"
-                        className="pb-2 pl-4 text-right font-normal"
-                      >
-                        Timeout
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {surfaceRows.map(({ label, limits }) => (
-                      <tr key={label}>
-                        <th
-                          scope="row"
-                          className="py-1 text-left font-normal text-gray-600 dark:text-gray-400"
-                        >
-                          {label}
-                        </th>
-                        <td className="py-1 pl-4 text-right font-medium text-gray-900 dark:text-white">
-                          {formatNumber(limits.requests_per_minute)}
-                        </td>
-                        <td className="py-1 pl-4 text-right font-medium text-gray-900 dark:text-white">
-                          {formatNumber(limits.max_rows)}
-                        </td>
-                        <td className="py-1 pl-4 text-right font-medium text-gray-900 dark:text-white">
-                          {limits.timeout_seconds}s
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              {surfaces && (
-                <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">
-                  {isRepository
-                    ? 'Requests are counted per user, and your plan’s own limits also apply.'
-                    : 'Cypher and MCP requests are shared by everyone on the graph; SQL requests are counted per user.'}{' '}
-                  The MCP budget covers every tool; its rows and timeout apply
-                  to Cypher run through MCP.
-                </p>
-              )}
-            </div>
-
-            {/* Tier Information - only show for user graphs, not shared repositories */}
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <h3 className="font-heading text-lg font-semibold text-gray-900 dark:text-white">
+              Query Limits
+            </h3>
+            {/* A shared repository has no engine or tier of the user's own. */}
             {!isRepository && (
-              <div className="rounded-lg bg-gray-50 p-4 dark:bg-zinc-800">
-                <div className="mb-3 flex items-center gap-2">
-                  <HiTrendingUp className="h-5 w-5 text-green-600 dark:text-green-400" />
-                  <h4 className="font-medium text-gray-900 dark:text-white">
-                    Subscription
-                  </h4>
-                </div>
-                <div className="space-y-2 text-sm">
-                  <div className="flex justify-between">
-                    <span className="text-gray-600 dark:text-gray-400">
-                      Engine
-                    </span>
-                    <Badge color="gray">
-                      {formatEngineName(data.graphLimits.graph_tier)}
-                    </Badge>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-600 dark:text-gray-400">
-                      Tier
-                    </span>
-                    <Badge color="purple">
-                      {formatTierName(data.graphLimits.subscription_tier)}
-                    </Badge>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-600 dark:text-gray-400">
-                      Access
-                    </span>
-                    <span className="font-medium text-gray-900 dark:text-white">
-                      Full
-                    </span>
-                  </div>
-                </div>
+              <div className="flex items-center gap-2">
+                <Badge color="gray">
+                  {formatEngineName(data.graphLimits.graph_tier)}
+                </Badge>
+                <Badge color="purple">
+                  {formatTierName(data.graphLimits.subscription_tier)}
+                </Badge>
               </div>
             )}
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead className="border-b border-gray-200 dark:border-gray-700">
+                <tr className="align-bottom">
+                  <th className="pb-3 text-left font-medium text-gray-700 dark:text-gray-300">
+                    Interface
+                  </th>
+                  <th className="pb-3 pl-4 text-right font-medium text-gray-700 dark:text-gray-300">
+                    Requests / min
+                  </th>
+                  <th className="pb-3 pl-4 text-right font-medium text-gray-700 dark:text-gray-300">
+                    Max Rows
+                  </th>
+                  <th className="pb-3 pl-4 text-right font-medium text-gray-700 dark:text-gray-300">
+                    Timeout
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
+                {surfaceRows.map(({ label, limits }) => (
+                  <tr key={label}>
+                    <th
+                      scope="row"
+                      className="py-3 text-left font-normal text-gray-600 dark:text-gray-400"
+                    >
+                      {label}
+                    </th>
+                    <td className="py-3 pl-4 text-right text-gray-900 dark:text-white">
+                      {formatNumber(limits.requests_per_minute)}
+                    </td>
+                    <td className="py-3 pl-4 text-right text-gray-900 dark:text-white">
+                      {formatNumber(limits.max_rows)}
+                    </td>
+                    <td className="py-3 pl-4 text-right text-gray-900 dark:text-white">
+                      {limits.timeout_seconds}s
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </Card>
       )}
