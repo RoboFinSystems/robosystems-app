@@ -216,7 +216,8 @@ export default function PlatformContent() {
               </a>
             </div>
             <p className="mt-6 text-sm text-gray-400">
-              Or read the{' '}
+              The trial is 14 days on the SEC repository, no card. Graphs start
+              at $99 a month. Or read the{' '}
               <Link
                 href="/docs/technical"
                 className="text-secondary-400 hover:text-secondary-300"

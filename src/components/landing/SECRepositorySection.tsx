@@ -39,8 +39,8 @@ export default function SECRepositorySection() {
           {[
             { value: '8,000+', label: 'Public Companies' },
             { value: '75K+', label: 'XBRL Filings' },
-            { value: '40+', label: 'Canonical Concepts' },
-            { value: 'Daily', label: 'Updates' },
+            { value: '80+', label: 'Canonical Concepts' },
+            { value: 'Weekdays', label: 'Updated' },
           ].map((stat) => (
             <div
               key={stat.label}

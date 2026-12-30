@@ -62,7 +62,8 @@ export default function ApplicationsSection() {
               </div>
               <p className="mt-6 text-center text-sm text-gray-400">
                 RoboLedger keeps the books in the ledger graph. RoboInvestor
-                tracks positions beside the SEC repository. Both expose MCP
+                reads the reports you receive into your own taxonomy framework,
+                beside your positions and the SEC repository. Both expose MCP
                 tools.
               </p>
             </div>
@@ -269,17 +270,19 @@ export default function ApplicationsSection() {
                     RoboInvestor
                   </h3>
                   <p className="text-gray-400">
-                    Equity research, fund positions and portfolio reports
+                    The reports you receive, in your own taxonomy framework
                   </p>
                 </div>
               </Link>
 
               <p className="mb-6 text-gray-300">
-                Equity research on public companies, your fund&apos;s positions
-                with their terms, and your portfolio companies&apos; reports:
-                shared from RoboLedger, or read from the PDF or spreadsheet they
-                send. Building next: positions linked to the ledger, brokerage
-                sync and portfolio analytics.
+                For firms that own, lend to, rate or research a company:
+                borrower and portfolio-company reports read from the PDF or
+                spreadsheet they send, or shared from RoboLedger, and put into
+                your own taxonomy framework, every value traced to its page.
+                Beside them, your positions with their terms and equity research
+                on public companies. Building next: positions linked to the
+                ledger, brokerage sync and portfolio analytics.
               </p>
 
               <div className="mb-8 space-y-4">

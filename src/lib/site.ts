@@ -14,7 +14,7 @@ export const SITE_TITLE =
   'RoboSystems: the open-source knowledge graph for finance'
 
 export const SITE_DESCRIPTION =
-  'The open-source knowledge graph for finance: your ledger, bank feeds and the systems around them on one ontology your AI reads, every number traced.'
+  "The open-source knowledge graph for finance: a company's own books, or the reports a firm receives, on one ontology your AI reads, every number traced."
 
 // The public booking page (Thursday and Friday afternoons). Pages link to BOOK_PATH, never
 // to this URL: next.config.js redirects /book here, so the scheduler can change without a

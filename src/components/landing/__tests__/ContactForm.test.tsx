@@ -7,9 +7,9 @@ vi.mock('@robosystems/core/auth-components/TurnstileWidget', () => ({
 }))
 
 describe('ContactForm copy by intent', () => {
-  it('asks the default (integration) question for unknown types', () => {
+  it('asks the default question for unknown types', () => {
     expect(copyForFormType('general').messageLabel).toBe(
-      'Tell us about your integration needs'
+      'What are you working on?'
     )
     expect(copyForFormType('enterprise_sales').success).toBe(
       "We'll reply within one business day."

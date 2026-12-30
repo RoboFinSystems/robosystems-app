@@ -46,7 +46,8 @@ const FALLBACK_TIERS: Tier[] = [
   {
     id: 'ladybug-standard',
     name: 'Standard',
-    description: 'Its own isolated graph instance for a single entity',
+    description:
+      "Its own graph instance, for one company's books, a reporting group's, or a portfolio",
     monthlyPrice: 99,
     monthlyCredits: 8000,
     maxSubgraphs: 3,

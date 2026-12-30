@@ -29,9 +29,9 @@ interface FormCopy {
 const FORM_COPY: Record<'default' | 'inquiry' | 'sales' | 'meeting', FormCopy> =
   {
     default: {
-      messageLabel: 'Tell us about your integration needs',
+      messageLabel: 'What are you working on?',
       placeholder:
-        'What systems do you need to integrate? What data needs to flow between them?',
+        'Your own books, or reports you receive from other companies? Roughly how many, and in what form?',
       success: "We'll reply within one business day.",
     },
     inquiry: {
@@ -43,7 +43,7 @@ const FORM_COPY: Record<'default' | 'inquiry' | 'sales' | 'meeting', FormCopy> =
     sales: {
       messageLabel: 'Tell us about your organization',
       placeholder:
-        'How many entities or clients? Which identity provider? Any residency, procurement, or isolation requirements?',
+        'Your own books, or reports you receive? How many companies? Which identity provider? Any residency, procurement, or isolation requirements?',
       success: "Thanks, we'll get back to you within one business day.",
     },
     meeting: {

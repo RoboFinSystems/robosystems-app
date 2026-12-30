@@ -19,7 +19,7 @@ const LANES = [
     name: 'Ledger',
     border: 'border-secondary-500/30 hover:border-secondary-500/50',
     label: 'text-secondary-400',
-    send: 'Business events from any system you run (invoices, payments, payroll) landed in an inbox for approval.',
+    send: 'Business events from the systems you run (invoices, payments, payroll) landed in an inbox for approval.',
     enforced: [
       'Double-entry balance',
       'Capture, then approve',
@@ -122,8 +122,8 @@ export default function BuildSection() {
               <p className="text-sm text-gray-400">
                 XBRL facts from 8,000+ public companies in a shared graph,
                 full-text and semantic search across the filings, and the AI
-                analyst for plain-English questions. Updated daily, nothing to
-                import.
+                analyst for plain-English questions. Updated every weekday,
+                nothing to import.
               </p>
               <Link
                 href="#sec-repository"
