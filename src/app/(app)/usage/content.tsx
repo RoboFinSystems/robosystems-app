@@ -1,7 +1,11 @@
 'use client'
 
 import { GuideLink } from '@/components/docs/GuideLink'
-import type { GraphInfo } from '@robosystems/client'
+import type {
+  GraphInfo,
+  QuerySurfaceLimits,
+  SurfaceLimits,
+} from '@robosystems/client'
 import {
   getCreditSummary,
   getDatabaseHealth,
@@ -50,13 +54,6 @@ interface StorageItem {
   bytes: number
 }
 
-/** One way of querying the graph, from `/limits`. */
-interface SurfaceLimits {
-  requests_per_minute: number
-  max_rows: number
-  timeout_seconds: number
-}
-
 interface GraphLimits {
   subscription_tier: string
   graph_tier: string
@@ -79,11 +76,7 @@ interface GraphLimits {
     requests_per_minute: number
   }
   /** Absent from an API older than the field; `sql` is null on a repository. */
-  query_surfaces?: {
-    cypher: SurfaceLimits
-    mcp: SurfaceLimits
-    sql?: SurfaceLimits | null
-  } | null
+  query_surfaces?: QuerySurfaceLimits | null
   credits?: {
     current_balance: number
     monthly_ai_credits: number
@@ -550,7 +543,10 @@ export function UsageContent() {
   const storage = data.graphLimits?.storage
 
   const surfaces = data.graphLimits?.query_surfaces
-  const surfaceRows: { label: string; limits: SurfaceLimits }[] = []
+  const surfaceRows: {
+    label: string
+    limits: Omit<SurfaceLimits, 'counted_per'>
+  }[] = []
   if (surfaces) {
     surfaceRows.push(
       { label: 'Cypher', limits: surfaces.cypher },
