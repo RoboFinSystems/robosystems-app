@@ -43,8 +43,8 @@
   "dependencies": {
     "@aws-sdk/client-sns": "^3.1176.0",
     "@monaco-editor/react": "^4.7.0",
-    "@robosystems/client": "^2.53.0",
-    "@robosystems/core": "^0.23.1",
+    "@robosystems/client": "^2.55.1",
+    "@robosystems/core": "^0.23.2",
     "@simplewebauthn/browser": "14.0.0",
     "date-fns": "^4.1.0",
     "lru-cache": "^11.5.3",
