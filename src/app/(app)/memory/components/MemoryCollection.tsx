@@ -187,7 +187,9 @@ export function MemoryCollection({
         const records: Record<string, MemoryRecord> = {}
         const missing: string[] = []
         for (const { document_id: id } of nextHits) {
-          const loaded = memoriesById.get(id)
+          // A list still being re-read may hold a record from before an edit.
+          const loaded =
+            listLoading || listError ? undefined : memoriesById.get(id)
           if (loaded) records[id] = loaded
           else missing.push(id)
         }

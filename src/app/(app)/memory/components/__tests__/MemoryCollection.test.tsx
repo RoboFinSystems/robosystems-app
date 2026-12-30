@@ -354,4 +354,30 @@ describe('MemoryCollection', () => {
     expect(screen.getByTestId('card-1')).toBeInTheDocument()
     expect(screen.getByText(/2 results for "invoices"/)).toBeInTheDocument()
   })
+
+  test('a recall during a list refresh does not copy the old records', async () => {
+    const props = {
+      graphId: 'kg_test',
+      onLoaded: vi.fn(),
+      onEdit: vi.fn(),
+      onDelete: vi.fn(),
+    }
+    const { rerender } = render(<MemoryCollection {...props} refreshKey={0} />)
+    await screen.findByTestId('card-1')
+
+    mockList.mockReturnValue(new Promise(() => {}) as any)
+    rerender(<MemoryCollection {...props} refreshKey={1} />)
+    mockRecall.mockResolvedValue({
+      data: { total: 1, hits: [{ document_id: '1', score: 0.9 }] },
+      error: undefined,
+    } as any)
+    mockGetMemory.mockResolvedValue({
+      data: memory('1', { text: 'Edited text' }),
+    } as any)
+    fireEvent.change(screen.getByPlaceholderText('Search your memories...'), {
+      target: { value: 'invoices' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Recall' }))
+    expect(await screen.findByText('Edited text')).toBeInTheDocument()
+  })
 })

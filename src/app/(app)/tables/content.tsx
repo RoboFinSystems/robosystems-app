@@ -39,11 +39,12 @@ import {
   HiTrash,
 } from 'react-icons/hi'
 import type { FileInfo, QueryResult, TableInfo } from './types'
-import { useFollowedOperation } from './useFollowedOperation'
+import { useOperationNotices } from './useOperationNotices'
 
 const NOTICE_COLORS = {
   running: 'info',
   completed: 'success',
+  empty: 'warning',
   failed: 'failure',
   unknown: 'warning',
 } as const
@@ -91,10 +92,7 @@ export function TablesContent() {
   })
   // Shown inside the ingest modal, which covers the page-level error.
   const [ingestError, setIngestError] = useState<string | null>(null)
-  const ingestion = useFollowedOperation()
-  const staging = useFollowedOperation()
-  // A file that was stored but whose rows are not in its table.
-  const [stagingWarning, setStagingWarning] = useState<string | null>(null)
+  const { notices, notify, follow, dismiss } = useOperationNotices()
 
   // Delete state
   const [showDeleteModal, setShowDeleteModal] = useState(false)
@@ -142,14 +140,14 @@ export function TablesContent() {
     setDeleteError(null)
     setSelectedExistingTable('')
     setError(null)
-    setStagingWarning(null)
     setShowIngestModal(false)
     setIngestError(null)
   }, [graphId])
 
   // Load tables
   const fetchTables = useCallback(async () => {
-    if (!graphId) return
+    // A callback from the graph just left must not touch the new one's state.
+    if (!graphId || loadedGraphIdRef.current !== graphId) return
 
     try {
       setLoading(true)
@@ -393,16 +391,17 @@ export function TablesContent() {
         | undefined
       const staged =
         ingested?.staged === true || ingested?.duckdb_status === 'staged'
-      setStagingWarning(null)
       if (!staged && ingested?.operation_id) {
-        void staging.follow(ingested.operation_id, {
+        void follow(ingested.operation_id, {
           label: `Loading ${uploadFile.name} into ${finalTableName} on ${graphLabel}`,
           onCompleted: () => fetchTables(),
         })
       } else if (!staged) {
-        setStagingWarning(
-          `${uploadFile.name} was stored, but its rows could not be loaded into ${finalTableName}. Queries and ingestion will leave them out. Check that its columns match the table, then delete the file and upload it again.`
-        )
+        notify({
+          id: fileId,
+          outcome: 'failed',
+          message: `${uploadFile.name} was stored on ${graphLabel}, but its rows could not be loaded into ${finalTableName}. Queries and ingestion will leave them out. Check that its columns match the table, then delete the file and upload it again.`,
+        })
       }
 
       await fetchTables()
@@ -441,7 +440,7 @@ export function TablesContent() {
       )
 
       setShowIngestModal(false)
-      void ingestion.follow(envelope.operationId, {
+      void follow(envelope.operationId, {
         label: isEntityGraph
           ? `Sync to ${graphLabel}`
           : `Ingestion into ${graphLabel}`,
@@ -573,32 +572,16 @@ export function TablesContent() {
     setShowIngestModal(true)
   }
 
-  const operationNotices = (
-    <>
-      {stagingWarning && (
-        <Alert
-          color="failure"
-          icon={HiInformationCircle}
-          onDismiss={() => setStagingWarning(null)}
-        >
-          {stagingWarning}
-        </Alert>
-      )}
-      {[staging, ingestion].map(
-        ({ followed, dismiss }, i) =>
-          followed && (
-            <Alert
-              key={i}
-              color={NOTICE_COLORS[followed.outcome]}
-              icon={HiInformationCircle}
-              onDismiss={followed.outcome === 'running' ? undefined : dismiss}
-            >
-              {followed.message}
-            </Alert>
-          )
-      )}
-    </>
-  )
+  const operationNotices = notices.map(({ id, outcome, message }) => (
+    <Alert
+      key={id}
+      color={NOTICE_COLORS[outcome]}
+      icon={HiInformationCircle}
+      onDismiss={outcome === 'running' ? undefined : () => dismiss(id)}
+    >
+      {message}
+    </Alert>
+  ))
 
   if (!graphId) {
     return (

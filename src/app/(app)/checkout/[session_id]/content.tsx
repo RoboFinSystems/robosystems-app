@@ -52,8 +52,8 @@ const PAYMENT_FAILED_STATUSES = new Set(['unpaid', 'past_due'])
 
 function toCheckoutStatus(raw: string): CheckoutStatus {
   if (PAYMENT_FAILED_STATUSES.has(raw)) return 'payment_failed'
-  // `failed` is set only on an order that was paid and whose setup then
-  // stalled, never on a refused payment.
+  // `failed` is set only on an order whose checkout completed (paid, or a free
+  // trial) and whose setup then stalled, never on a refused payment.
   if (raw === 'failed') return 'setup_failed'
   switch (raw) {
     case 'pending_payment':
@@ -229,7 +229,7 @@ export function CheckoutContent({ sessionId }: CheckoutContentProps) {
       case 'payment_failed':
         return 'Payment processing failed.'
       case 'setup_failed':
-        return 'Your payment went through, but setup did not finish.'
+        return 'Your order was received, but setup did not finish.'
       case 'canceled':
         return 'Payment was canceled.'
       default:
@@ -353,7 +353,7 @@ export function CheckoutContent({ sessionId }: CheckoutContentProps) {
 
             {status === 'setup_failed' && (
               <Alert color="warning" icon={HiExclamationCircle}>
-                Please do not pay again. Our team has been alerted; contact
+                Please do not order again. Our team has been alerted; contact
                 support and we will sort it out with you.
               </Alert>
             )}

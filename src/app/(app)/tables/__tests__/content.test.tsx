@@ -32,9 +32,13 @@ vi.mock('@robosystems/client', () => ({
   getOperationStatus: vi.fn(),
 }))
 
-const startMonitoring = vi.fn()
-vi.mock('@robosystems/core/task-monitoring/operationHooks', () => ({
-  useOperationMonitoring: () => ({ startMonitoring, isMonitoring: false }),
+const { monitorOperation, cancelOperation } = vi.hoisted(() => ({
+  monitorOperation: vi.fn(),
+  cancelOperation: vi.fn(),
+}))
+vi.mock('@robosystems/core/task-monitoring/operationMonitor', () => ({
+  MONITORING_STOPPED: 'Monitoring stopped',
+  operationMonitor: { monitorOperation, cancelOperation },
 }))
 
 vi.mock('@monaco-editor/react', () => ({
@@ -342,7 +346,7 @@ describe('background work on the tables page', () => {
     mockTables([{ name: 'Item', rows: 2 }])
     mockListFiles.mockResolvedValue(sdkOk({ files: [] }))
     mockExecuteSql.mockResolvedValue(sdkOk({ columns: [], rows: [] }))
-    startMonitoring.mockResolvedValue({})
+    monitorOperation.mockResolvedValue({ status: 'completed', result: {} })
     vi.mocked(RoboClient.createFileUpload).mockResolvedValue(
       sdkOk({ result: { upload_url: 'https://s3.test/', file_id: 'gf_2' } })
     )
@@ -350,28 +354,36 @@ describe('background work on the tables page', () => {
   })
   afterEach(() => vi.unstubAllGlobals())
 
-  async function upload(result: Record<string, unknown>) {
-    vi.mocked(RoboClient.ingestFile).mockResolvedValue(sdkOk({ result }))
-    const { container } = render(<TablesContent />)
-    await waitFor(() => expect(mockListFiles).toHaveBeenCalled())
+  async function sendFile(container: HTMLElement, name: string) {
     fireEvent.click(screen.getByText('Upload File'))
-    const file = new File(['x'], 'q2.parquet')
+    const file = new File(['x'], name)
     file.arrayBuffer = async () => new ArrayBuffer(1)
     fireEvent.change(container.querySelector('input[type=file]')!, {
       target: { files: [file] },
     })
+    const tableInput = screen.queryByPlaceholderText(/table/i)
+    if (tableInput) {
+      fireEvent.change(tableInput, { target: { value: 'Item' } })
+    }
     fireEvent.submit(container.querySelector('form')!)
     await waitFor(() =>
       expect(screen.queryByText('Upload Parquet File')).toBeNull()
     )
   }
 
+  async function upload(result: Record<string, unknown>) {
+    vi.mocked(RoboClient.ingestFile).mockResolvedValue(sdkOk({ result }))
+    const { container } = render(<TablesContent />)
+    await waitFor(() => expect(mockListFiles).toHaveBeenCalled())
+    await sendFile(container, 'q2.parquet')
+  }
+
   test('says so when an uploaded file was stored but its rows were not loaded', async () => {
     await upload({ status: 'success', upload_status: 'uploaded' })
     expect(
-      screen.getByText(/q2\.parquet was stored, but its rows could not/)
+      screen.getByText(/q2\.parquet was stored on kg_a, but its rows could not/)
     ).toBeInTheDocument()
-    expect(startMonitoring).not.toHaveBeenCalled()
+    expect(monitorOperation).not.toHaveBeenCalled()
   })
 
   test('says nothing when the rows were loaded', async () => {
@@ -380,12 +392,15 @@ describe('background work on the tables page', () => {
   })
 
   test('follows a file that is loaded in the background', async () => {
-    startMonitoring.mockRejectedValue(new Error('SSE stream closed'))
+    monitorOperation.mockResolvedValue({
+      status: 'failed',
+      error: 'SSE stream closed',
+    })
     vi.mocked(RoboClient.getOperationStatus).mockResolvedValue(
-      sdkOk({ status: 'failed', error_message: 'Column type mismatch' })
+      sdkOk({ status: 'failed', error: 'Column type mismatch' })
     )
     await upload({ staged: false, operation_id: OPERATION })
-    expect(startMonitoring).toHaveBeenCalledWith(OPERATION)
+    expect(monitorOperation).toHaveBeenCalledWith({ operationId: OPERATION })
     expect(
       await screen.findByText(/Loading q2\.parquet .* failed: Column type/)
     ).toBeInTheDocument()
@@ -412,14 +427,17 @@ describe('background work on the tables page', () => {
     expect(
       await screen.findByText('Ingestion into kg_a finished.')
     ).toBeInTheDocument()
-    expect(startMonitoring).toHaveBeenCalledWith(OPERATION)
+    expect(monitorOperation).toHaveBeenCalledWith({ operationId: OPERATION })
   })
 
   test('reports an ingestion that failed, with the reason', async () => {
     accepted()
-    startMonitoring.mockRejectedValue(new Error('Operation failed'))
+    monitorOperation.mockResolvedValue({
+      status: 'failed',
+      error: 'Operation failed',
+    })
     vi.mocked(RoboClient.getOperationStatus).mockResolvedValue(
-      sdkOk({ status: 'failed', error_message: 'Table Item is invalid' })
+      sdkOk({ status: 'failed', error: 'Table Item is invalid' })
     )
     await ingest()
     expect(
@@ -431,7 +449,10 @@ describe('background work on the tables page', () => {
 
   test('does not call an ingestion failed because its stream dropped', async () => {
     accepted()
-    startMonitoring.mockRejectedValue(new Error('SSE stream closed'))
+    monitorOperation.mockResolvedValue({
+      status: 'failed',
+      error: 'SSE stream closed',
+    })
     vi.mocked(RoboClient.getOperationStatus).mockResolvedValue(
       sdkOk({ status: 'running' })
     )
@@ -478,5 +499,103 @@ describe('background work on the tables page', () => {
     )
     expect(screen.queryByText('ROW OF A')).toBeNull()
     expect(screen.queryByText(/^Results/)).toBeNull()
+  })
+
+  test('does not say finished when nothing was loaded', async () => {
+    accepted()
+    monitorOperation.mockResolvedValue({
+      status: 'completed',
+      result: {
+        status: 'success',
+        tables_materialized: [],
+        message: 'No tables with staged data to materialize',
+      },
+    })
+    await ingest()
+    expect(
+      await screen.findByText(/ended without loading anything: No tables/)
+    ).toBeInTheDocument()
+    expect(screen.queryByText(/finished/)).toBeNull()
+  })
+
+  test('keeps the notice of a graph after work starts on another', async () => {
+    const ends: Record<string, (end: unknown) => void> = {}
+    monitorOperation.mockImplementation(
+      ({ operationId }: any) =>
+        new Promise((resolve) => (ends[operationId] = resolve))
+    )
+    const start = async () => {
+      fireEvent.click(screen.getByText('Ingest to Graph'))
+      fireEvent.submit(
+        screen.getByText('Ingest Tables to Graph').closest('form')!
+      )
+      await waitFor(() =>
+        expect(screen.queryByText('Ingest Tables to Graph')).toBeNull()
+      )
+    }
+    accepted()
+    const { rerender } = render(<TablesContent />)
+    await waitFor(() => expect(mockListFiles).toHaveBeenCalled())
+    await start()
+
+    setGraph('kg_b', 'generic')
+    rerender(<TablesContent />)
+    await waitFor(() =>
+      expect(screen.getByText('Ingest to Graph')).toBeEnabled()
+    )
+    vi.mocked(RoboClient.materialize).mockResolvedValue(
+      sdkOk({ operationId: 'op_b', status: 'pending' }, 202)
+    )
+    await start()
+
+    vi.mocked(RoboClient.getOperationStatus).mockResolvedValue(
+      sdkOk({ status: 'failed', error: 'Table Item is invalid' })
+    )
+    await act(async () => ends[OPERATION]({ status: 'failed', error: 'x' }))
+    expect(
+      await screen.findByText(
+        'Ingestion into kg_a failed: Table Item is invalid'
+      )
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText('Ingestion into kg_b is running.')
+    ).toBeInTheDocument()
+  })
+
+  test('a background load that ends after a graph switch leaves the new graph usable', async () => {
+    let end: (value: unknown) => void = () => {}
+    monitorOperation.mockReturnValue(new Promise((resolve) => (end = resolve)))
+    vi.mocked(RoboClient.ingestFile).mockResolvedValue(
+      sdkOk({ result: { staged: false, operation_id: OPERATION } })
+    )
+    const { container, rerender } = render(<TablesContent />)
+    await waitFor(() => expect(mockListFiles).toHaveBeenCalled())
+    await sendFile(container, 'big.parquet')
+
+    setGraph('kg_b', 'generic')
+    rerender(<TablesContent />)
+    await waitFor(() =>
+      expect(screen.queryByText('Executing query...')).toBeNull()
+    )
+    await act(async () => end({ status: 'completed', result: {} }))
+    expect(screen.queryByText('Executing query...')).toBeNull()
+  })
+
+  test('keeps the warning about one file when a later one loads', async () => {
+    vi.mocked(RoboClient.ingestFile).mockResolvedValueOnce(
+      sdkOk({ result: { status: 'success' } })
+    )
+    const { container } = render(<TablesContent />)
+    await waitFor(() => expect(mockListFiles).toHaveBeenCalled())
+    await sendFile(container, 'bad.parquet')
+    vi.mocked(RoboClient.createFileUpload).mockResolvedValue(
+      sdkOk({ result: { upload_url: 'https://s3.test/', file_id: 'gf_3' } })
+    )
+    vi.mocked(RoboClient.ingestFile).mockResolvedValue(
+      sdkOk({ result: { staged: true } })
+    )
+    await sendFile(container, 'good.parquet')
+    expect(screen.getByText(/bad\.parquet was stored/)).toBeInTheDocument()
+    expect(screen.queryByText(/good\.parquet was stored/)).toBeNull()
   })
 })
