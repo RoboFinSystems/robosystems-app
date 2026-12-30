@@ -59,7 +59,8 @@ export default function DedicatedDeployment({
             </div>
             <p className="text-gray-400">
               The whole platform in a separate, single-tenant AWS account, run
-              by us under our SOC 2 program and handed over when you say.
+              by us under our SOC 2 program and handed over to you if you ask,
+              on the terms in our MSA.
             </p>
           </div>
           <div className="lg:col-span-3">

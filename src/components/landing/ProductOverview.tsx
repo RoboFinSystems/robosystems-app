@@ -58,8 +58,9 @@ export default function ProductOverview() {
               </h4>
               <p className="flex-1 text-sm text-gray-400">
                 When your AI says gross margin fell two points, you click the
-                figure and see the entries behind it. Nobody redoes the work to
-                trust the answer.
+                figure and see the entries behind it. In a report you received,
+                you see the page or cell it was read from. Nobody redoes the
+                work to trust the answer.
               </p>
             </div>
 
@@ -88,11 +89,11 @@ export default function ProductOverview() {
                 Your books stay where they are
               </h4>
               <p className="flex-1 text-sm text-gray-400">
-                Your ERP stays the book of record: nothing is written back
-                unless you post an entry from RoboLedger, and nothing changes
-                for the people who close in it. If the data can&apos;t leave
-                your control, run the whole platform in your own cloud. Our AI
-                doesn&apos;t train on your data.
+                Your system of record can stay where it is. An ERP is only ever
+                read, nothing writes to QuickBooks until you post an entry, and
+                nothing changes for the people who close there. If the data
+                can&apos;t leave your control, run the whole platform in your
+                own cloud. Our AI doesn&apos;t train on your data.
               </p>
             </div>
 

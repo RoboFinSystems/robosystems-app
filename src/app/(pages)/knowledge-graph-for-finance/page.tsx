@@ -147,13 +147,13 @@ export default function KnowledgeGraphForFinancePage() {
             <Code>{FACT_GRID_CALL}</Code>
             <p>
               Ask for &quot;revenue&quot; with NVIDIA&apos;s ticker and the
-              graph resolves the phrase to the tag NVIDIA actually reports,{' '}
-              <code className="text-base text-gray-200">us-gaap:Revenues</code>,
-              with 35 facts behind it. Ask for NVIDIA&apos;s income statement
-              and it resolves the latest 10-K, filed February 25, 2026: gross
-              profit of $153,463 million and operating income of $130,387
-              million for the fiscal year ended January 25, 2026, each traced to
-              its tagged fact.{' '}
+              graph returns one standardized line, with the tag NVIDIA filed it
+              under beside it:{' '}
+              <code className="text-base text-gray-200">us-gaap:Revenues</code>.
+              Ask for NVIDIA&apos;s income statement and it resolves the latest
+              10-K, filed February 25, 2026: gross profit of $153,463 million
+              and operating income of $130,387 million for the fiscal year ended
+              January 25, 2026, each traced to its tagged fact.{' '}
               <TextLink href={NVDA_VIEWER}>Open that filing →</TextLink>
             </p>
           </Section>

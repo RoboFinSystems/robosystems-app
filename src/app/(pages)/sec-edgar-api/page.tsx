@@ -174,9 +174,10 @@ export default function SecEdgarApiPage() {
                 <strong className="text-white">
                   The same concept, different tags.
                 </strong>{' '}
-                Companies tag revenue several ways. A comparison names each
-                company&apos;s own tag, and a phrase like &quot;operating lease
-                liability&quot; resolves to the tags filers actually use.
+                Companies tag revenue several ways. For common lines such as
+                revenue or total assets, a comparison takes the plain name,
+                reads one standardized row across US GAAP filers, and shows the
+                tag each company filed it under.
               </li>
               <li>
                 <strong className="text-white">Flows and balances.</strong>{' '}

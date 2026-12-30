@@ -25,14 +25,15 @@ export default function OpenSourceSection() {
             engines under it: LadybugDB, DuckDB and PostgreSQL. There is one
             edition and no license to renew. Host it yourself and it keeps
             running whatever happens to any vendor, including us. You can change
-            models without starting over, and an open-weight model is an option.
+            models without starting over, and when you host it yourself, an
+            open-weight model is an option.
           </p>
           <p className="mx-auto mt-4 max-w-3xl text-sm text-gray-400 sm:text-base">
             Use it today for free, deploy it in your own cloud, and offer it to
             your own customers as a service. Or let us run it, on the managed
             platform or in a separate AWS account we operate under our SOC 2
-            program and hand over when you say. On both, the platform&apos;s own
-            AI runs Claude through AWS Bedrock.
+            program and hand over to you if you ask, on the terms in our MSA. On
+            both, the platform&apos;s own AI runs Claude through AWS Bedrock.
           </p>
         </div>
 

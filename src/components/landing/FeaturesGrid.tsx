@@ -292,7 +292,7 @@ export default function FeaturesGrid() {
                 </li>
                 <li className="flex items-start">
                   <span className="text-secondary-400 mr-2">•</span>
-                  Metrics from any system, captured as facts per period
+                  Metrics from your other systems, captured as facts per period
                 </li>
                 <li className="flex items-start">
                   <span className="text-secondary-400 mr-2">•</span>

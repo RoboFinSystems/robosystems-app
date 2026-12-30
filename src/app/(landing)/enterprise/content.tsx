@@ -65,7 +65,7 @@ const MODES: Mode[] = [
   {
     name: 'Dedicated Deployment',
     tagline: 'A separate AWS account · run by us',
-    body: 'The same platform in a separate, single-tenant AWS account, run by us under our SOC 2 program and handed over when you say. The platform’s own AI runs Claude through AWS Bedrock. Sign in from your identity provider and provision users from it. Read-only visibility into the account, always.',
+    body: 'The same platform in a separate, single-tenant AWS account, run by us under our SOC 2 program and handed over to you if you ask, on the terms in our MSA. The platform’s own AI runs Claude through AWS Bedrock. Sign in from your identity provider and provision users from it. Read-only visibility into the account, always.',
     facts: [
       {
         label: 'Price',
@@ -250,6 +250,10 @@ export default function EnterpriseContent() {
                   Talk to us about a Dedicated Deployment
                 </button>
               </div>
+              <p className="mt-6 text-sm text-gray-400">
+                The trial is 14 days on the SEC repository, no card. Graphs
+                start at $99 a month.
+              </p>
             </div>
           </div>
         </section>
