@@ -1,8 +1,8 @@
 import { sdkError, sdkOk } from '@/test-utils/sdk'
 import * as RoboClient from '@robosystems/client'
 import { useGraphContext } from '@robosystems/core'
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { beforeEach, describe, expect, test, vi } from 'vitest'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { TablesContent } from '../content'
 
 vi.mock('@robosystems/core', () => ({
@@ -28,11 +28,22 @@ vi.mock('@robosystems/client', () => ({
   ingestFile: vi.fn(),
   ingestFiles: vi.fn(),
   uploadFile: vi.fn(),
+  materialize: vi.fn(),
+  getOperationStatus: vi.fn(),
+}))
+
+const startMonitoring = vi.fn()
+vi.mock('@robosystems/core/task-monitoring/operationHooks', () => ({
+  useOperationMonitoring: () => ({ startMonitoring, isMonitoring: false }),
 }))
 
 vi.mock('@monaco-editor/react', () => ({
-  default: ({ value }: any) => (
-    <textarea data-testid="sql-editor" readOnly value={value} />
+  default: ({ value, onChange }: any) => (
+    <textarea
+      data-testid="sql-editor"
+      value={value}
+      onChange={(e) => onChange?.(e.target.value)}
+    />
   ),
   loader: { config: () => {} },
 }))
@@ -319,5 +330,153 @@ describe('TablesContent', () => {
       expect(RoboClient.ingestFile).toHaveBeenCalled()
       expect(screen.getByText('Upload Parquet File')).toBeInTheDocument()
     })
+  })
+})
+
+describe('background work on the tables page', () => {
+  const OPERATION = '11111111-2222-3333-4444-555555555555'
+
+  beforeEach(() => {
+    vi.clearAllMocks()
+    setGraph('kg_a', 'generic')
+    mockTables([{ name: 'Item', rows: 2 }])
+    mockListFiles.mockResolvedValue(sdkOk({ files: [] }))
+    mockExecuteSql.mockResolvedValue(sdkOk({ columns: [], rows: [] }))
+    startMonitoring.mockResolvedValue({})
+    vi.mocked(RoboClient.createFileUpload).mockResolvedValue(
+      sdkOk({ result: { upload_url: 'https://s3.test/', file_id: 'gf_2' } })
+    )
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true }))
+  })
+  afterEach(() => vi.unstubAllGlobals())
+
+  async function upload(result: Record<string, unknown>) {
+    vi.mocked(RoboClient.ingestFile).mockResolvedValue(sdkOk({ result }))
+    const { container } = render(<TablesContent />)
+    await waitFor(() => expect(mockListFiles).toHaveBeenCalled())
+    fireEvent.click(screen.getByText('Upload File'))
+    const file = new File(['x'], 'q2.parquet')
+    file.arrayBuffer = async () => new ArrayBuffer(1)
+    fireEvent.change(container.querySelector('input[type=file]')!, {
+      target: { files: [file] },
+    })
+    fireEvent.submit(container.querySelector('form')!)
+    await waitFor(() =>
+      expect(screen.queryByText('Upload Parquet File')).toBeNull()
+    )
+  }
+
+  test('says so when an uploaded file was stored but its rows were not loaded', async () => {
+    await upload({ status: 'success', upload_status: 'uploaded' })
+    expect(
+      screen.getByText(/q2\.parquet was stored, but its rows could not/)
+    ).toBeInTheDocument()
+    expect(startMonitoring).not.toHaveBeenCalled()
+  })
+
+  test('says nothing when the rows were loaded', async () => {
+    await upload({ staged: true, duckdb_status: 'staged' })
+    expect(screen.queryByText(/could not be loaded/)).toBeNull()
+  })
+
+  test('follows a file that is loaded in the background', async () => {
+    startMonitoring.mockRejectedValue(new Error('SSE stream closed'))
+    vi.mocked(RoboClient.getOperationStatus).mockResolvedValue(
+      sdkOk({ status: 'failed', error_message: 'Column type mismatch' })
+    )
+    await upload({ staged: false, operation_id: OPERATION })
+    expect(startMonitoring).toHaveBeenCalledWith(OPERATION)
+    expect(
+      await screen.findByText(/Loading q2\.parquet .* failed: Column type/)
+    ).toBeInTheDocument()
+  })
+
+  async function ingest() {
+    render(<TablesContent />)
+    await waitFor(() => expect(mockListFiles).toHaveBeenCalled())
+    fireEvent.click(screen.getByText('Ingest to Graph'))
+    fireEvent.submit(
+      screen.getByText('Ingest Tables to Graph').closest('form')!
+    )
+  }
+  const accepted = () =>
+    vi
+      .mocked(RoboClient.materialize)
+      .mockResolvedValue(
+        sdkOk({ operationId: OPERATION, status: 'pending' }, 202)
+      )
+
+  test('reports the end of an ingestion', async () => {
+    accepted()
+    await ingest()
+    expect(
+      await screen.findByText('Ingestion into kg_a finished.')
+    ).toBeInTheDocument()
+    expect(startMonitoring).toHaveBeenCalledWith(OPERATION)
+  })
+
+  test('reports an ingestion that failed, with the reason', async () => {
+    accepted()
+    startMonitoring.mockRejectedValue(new Error('Operation failed'))
+    vi.mocked(RoboClient.getOperationStatus).mockResolvedValue(
+      sdkOk({ status: 'failed', error_message: 'Table Item is invalid' })
+    )
+    await ingest()
+    expect(
+      await screen.findByText(
+        'Ingestion into kg_a failed: Table Item is invalid'
+      )
+    ).toBeInTheDocument()
+  })
+
+  test('does not call an ingestion failed because its stream dropped', async () => {
+    accepted()
+    startMonitoring.mockRejectedValue(new Error('SSE stream closed'))
+    vi.mocked(RoboClient.getOperationStatus).mockResolvedValue(
+      sdkOk({ status: 'running' })
+    )
+    await ingest()
+    expect(
+      await screen.findByText(/It may still be running/)
+    ).toBeInTheDocument()
+    expect(screen.queryByText(/failed/)).toBeNull()
+  })
+
+  test('shows a refused ingestion inside its modal', async () => {
+    vi.mocked(RoboClient.materialize).mockResolvedValue(
+      sdkError(409, 'Another write is in progress')
+    )
+    await ingest()
+    expect(
+      await screen.findByText('Could not start: Another write is in progress')
+    ).toBeInTheDocument()
+    expect(screen.getByText('Ingest Tables to Graph')).toBeInTheDocument()
+  })
+
+  test('drops a query answered after the graph was switched', async () => {
+    let answer: (value: unknown) => void = () => {}
+    const { rerender } = render(<TablesContent />)
+    await waitFor(() => expect(mockListFiles).toHaveBeenCalled())
+    fireEvent.change(screen.getByTestId('sql-editor'), {
+      target: { value: 'SELECT name FROM Item' },
+    })
+    mockExecuteSql.mockImplementation(((options: any) =>
+      options.body.sql === 'SELECT name FROM Item'
+        ? new Promise((resolve) => (answer = resolve))
+        : Promise.resolve(sdkOk({ columns: [], rows: [] }))) as any)
+    fireEvent.click(screen.getByText('Execute'))
+
+    setGraph('kg_b', 'generic')
+    rerender(<TablesContent />)
+    await waitFor(() =>
+      expect(mockListTables).toHaveBeenLastCalledWith({
+        path: { graph_id: 'kg_b' },
+      })
+    )
+    await act(async () =>
+      answer(sdkOk({ columns: ['name'], rows: [['ROW OF A']] }))
+    )
+    expect(screen.queryByText('ROW OF A')).toBeNull()
+    expect(screen.queryByText(/^Results/)).toBeNull()
   })
 })

@@ -1,6 +1,6 @@
 import { sdkError, sdkOk } from '@/test-utils/sdk'
 import * as SDK from '@robosystems/client'
-import { act, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const handleApiError = vi.fn()
@@ -19,6 +19,9 @@ vi.mock('@robosystems/core', async () => {
     ),
     useApiError: () => ({ handleApiError }),
     useGraphContext: () => ({ refreshGraphs: vi.fn() }),
+    useOrg: () => ({ currentOrg: { id: 'org_1' } }),
+    SupportModal: ({ isOpen }: { isOpen: boolean }) =>
+      isOpen ? <div data-testid="support-modal" /> : null,
     useToast: () => ({
       showError,
       showSuccess: vi.fn(),
@@ -50,6 +53,26 @@ describe('checkout status polling', () => {
     await advance(10_000)
     expect(screen.getByText('Payment processing failed.')).toBeInTheDocument()
     expect(SDK.getCheckoutStatus).toHaveBeenCalledTimes(1)
+  })
+
+  it('does not call a paid order whose setup stalled a failed payment', async () => {
+    vi.mocked(SDK.getCheckoutStatus).mockResolvedValue(
+      sdkOk({
+        status: 'failed',
+        subscription_id: 'sub_1',
+        error: 'Provisioning stalled and was written off',
+      })
+    )
+    render(<CheckoutContent sessionId="cs_1" />)
+    await advance(10_000)
+    expect(screen.getByText(/Your payment went through/)).toBeInTheDocument()
+    expect(screen.getByText(/do not pay again/)).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Try Again/ })).toBeNull()
+    expect(showError).not.toHaveBeenCalled()
+    expect(SDK.getCheckoutStatus).toHaveBeenCalledTimes(1)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Contact Support' }))
+    expect(screen.getByTestId('support-modal')).toBeInTheDocument()
   })
 
   it('gives up on a session that keeps failing instead of toasting every 3 seconds', async () => {
