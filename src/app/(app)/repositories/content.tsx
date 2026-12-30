@@ -6,6 +6,7 @@ import CancelSubscriptionModal, {
 import TrialBanner from '@/components/app/TrialBanner'
 import {
   cancelRepositorySubscription,
+  resumeOrgSubscription,
   type GraphSubscriptionResponse,
 } from '@robosystems/client'
 import {
@@ -13,14 +14,18 @@ import {
   BrowseRepositories,
   openConsoleDrawer,
   PageLayout,
+  useOrg,
   useToast,
 } from '@robosystems/core'
+import { isApiError, unwrapSdk } from '@robosystems/core/lib/sdk-errors'
 import { useRouter } from 'next/navigation'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 
 export function SharedRepositoriesContent() {
   const router = useRouter()
   const { showSuccess, showError } = useToast()
+  const { currentOrg } = useOrg()
+  const keepingRef = useRef(false)
   const [subToCancel, setSubToCancel] =
     useState<GraphSubscriptionResponse | null>(null)
   const [cancelling, setCancelling] = useState(false)
@@ -65,6 +70,29 @@ export function SharedRepositoriesContent() {
     }
   }
 
+  const handleKeep = async (subscription: GraphSubscriptionResponse) => {
+    if (!currentOrg?.id || keepingRef.current) return
+    keepingRef.current = true
+    try {
+      unwrapSdk(
+        await resumeOrgSubscription({
+          path: { org_id: currentOrg.id, subscription_id: subscription.id },
+        })
+      )
+      showSuccess('Cancellation taken back. The subscription renews as before.')
+      setRefreshKey((k) => k + 1)
+    } catch (error) {
+      console.error('Failed to keep repo subscription:', error)
+      showError(
+        isApiError(error) && error.detail
+          ? error.detail
+          : 'Failed to keep the subscription. Please try again.'
+      )
+    } finally {
+      keepingRef.current = false
+    }
+  }
+
   return (
     <PageLayout>
       <ActiveSubscriptions
@@ -79,6 +107,7 @@ export function SharedRepositoriesContent() {
         onBilling={() => router.push('/organization?tab=subscriptions')}
         onBrowse={() => router.push('/repositories/browse')}
         onCancel={(subscription) => setSubToCancel(subscription)}
+        onKeep={handleKeep}
         emptyState={<BrowseRepositoriesContent />}
       />
 
@@ -94,6 +123,7 @@ export function SharedRepositoriesContent() {
         priceCents={subToCancel?.base_price_cents}
         billingInterval={subToCancel?.billing_interval}
         currentPeriodEnd={subToCancel?.current_period_end ?? null}
+        status={subToCancel?.status}
       />
     </PageLayout>
   )

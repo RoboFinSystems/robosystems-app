@@ -3,13 +3,16 @@ import { describe, expect, it, vi } from 'vitest'
 
 import CancelSubscriptionModal from '../CancelSubscriptionModal'
 
-const renderModal = (status: string) =>
+const renderModal = (
+  status: string,
+  resourceType: 'graph' | 'repository' = 'graph'
+) =>
   render(
     <CancelSubscriptionModal
       show
       onClose={vi.fn()}
       onConfirm={vi.fn()}
-      resourceType="graph"
+      resourceType={resourceType}
       resourceName="Acme Books"
       resourceId="kg1"
       status={status}
@@ -42,6 +45,22 @@ describe('CancelSubscriptionModal', () => {
 
       expect(screen.queryByText(/At end of billing period/)).toBeNull()
       expect(screen.getByText(/Nothing is credited/)).toBeInTheDocument()
+    }
+  )
+
+  it('offers an unpaid repository seat no period to keep', () => {
+    renderModal('unpaid', 'repository')
+
+    expect(screen.queryByText(/At end of billing period/)).toBeNull()
+    expect(screen.getByText(/Access already ended/)).toBeInTheDocument()
+  })
+
+  it.each(['active', 'past_due'])(
+    'offers a %s repository seat the end of its period',
+    (status) => {
+      renderModal(status, 'repository')
+
+      expect(screen.getByText(/At end of billing period/)).toBeInTheDocument()
     }
   )
 

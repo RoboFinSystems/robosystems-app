@@ -474,6 +474,17 @@ describe('background work on the tables page', () => {
     expect(screen.getByText('Ingest Tables to Graph')).toBeInTheDocument()
   })
 
+  test('shows what to do about a graph that needs a rebuild', async () => {
+    vi.mocked(RoboClient.materialize).mockResolvedValue(
+      sdkError(409, {
+        error: 'This graph already contains materialized data.',
+        resolution: 'Pass rebuild=true to rebuild the graph.',
+      })
+    )
+    await ingest()
+    expect(await screen.findByText(/Pass rebuild=true/)).toBeInTheDocument()
+  })
+
   test('drops a query answered after the graph was switched', async () => {
     let answer: (value: unknown) => void = () => {}
     const { rerender } = render(<TablesContent />)
