@@ -128,6 +128,32 @@ export function MemoryCollection({
     fetchAll()
   }, [fetchAll, refreshKey])
 
+  // After a create, edit or forget, the recalled records are re-read too: they
+  // are copies, so an edited one would keep its old text and a forgotten one
+  // would stay listed.
+  const refreshedKeyRef = useRef(refreshKey)
+  useEffect(() => {
+    if (refreshedKeyRef.current === refreshKey) return
+    refreshedKeyRef.current = refreshKey
+    hits?.forEach(async ({ document_id: id }) => {
+      try {
+        const res = await getMemory({
+          path: { graph_id: graphId, memory_id: id },
+        })
+        const gone = res.response?.status === 404
+        if (!activeRef.current || (!res.data && !gone)) return
+        setHitMemories((current) => {
+          const next = { ...current }
+          if (res.data) next[id] = res.data
+          else delete next[id]
+          return next
+        })
+      } catch {
+        // Keep the record already shown.
+      }
+    })
+  }, [refreshKey, hits, graphId])
+
   const memoriesById = useMemo(() => {
     const map = new Map<string, MemoryRecord>()
     memories.forEach((m) => map.set(m.id, m))
@@ -158,23 +184,28 @@ export function MemoryCollection({
         const nextHits = res.data.hits
         // Resolve each hit to its full record — from the loaded page when
         // possible, else fetch the stragglers so every card has full data.
-        const missing = nextHits
-          .map((h) => h.document_id)
-          .filter((id) => !memoriesById.has(id))
-        const fetched: Record<string, MemoryRecord> = {}
+        const records: Record<string, MemoryRecord> = {}
+        const missing: string[] = []
+        for (const { document_id: id } of nextHits) {
+          // A list still being re-read may hold a record from before an edit.
+          const loaded =
+            listLoading || listError ? undefined : memoriesById.get(id)
+          if (loaded) records[id] = loaded
+          else missing.push(id)
+        }
         await Promise.all(
           missing.map(async (id) => {
             try {
               const r = await getMemory({
                 path: { graph_id: graphId, memory_id: id },
               })
-              if (r.data) fetched[id] = r.data
+              if (r.data) records[id] = r.data
             } catch {
               // Skip a hit we can't resolve.
             }
           })
         )
-        setHitMemories(fetched)
+        setHitMemories(records)
         setHits(nextHits)
         setSearchedQuery(trimmed)
       } else {
@@ -213,7 +244,7 @@ export function MemoryCollection({
     setExpandedId((cur) => (cur === id ? null : id))
 
   const resolveHit = (hit: SearchHit): MemoryRecord | null =>
-    memoriesById.get(hit.document_id) ?? hitMemories[hit.document_id] ?? null
+    hitMemories[hit.document_id] ?? null
 
   // --- Render helpers ---
 

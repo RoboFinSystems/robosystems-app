@@ -39,12 +39,22 @@ import {
   HiTrash,
 } from 'react-icons/hi'
 import type { FileInfo, QueryResult, TableInfo } from './types'
+import { useOperationNotices } from './useOperationNotices'
+
+const NOTICE_COLORS = {
+  running: 'info',
+  completed: 'success',
+  empty: 'warning',
+  failed: 'failure',
+  unknown: 'warning',
+} as const
 
 export function TablesContent() {
   const { state: graphState } = useGraphContext()
   const graphId = graphState.currentGraphId
   const currentGraph = graphState.graphs.find((g) => g.graphId === graphId)
   const isEntityGraph = currentGraph?.graphType === 'entity'
+  const graphLabel = currentGraph?.graphName || graphId
 
   // State
   const [tables, setTables] = useState<TableInfo[]>([])
@@ -80,6 +90,9 @@ export function TablesContent() {
   const [ingestOptions, setIngestOptions] = useState({
     rebuild: false,
   })
+  // Shown inside the ingest modal, which covers the page-level error.
+  const [ingestError, setIngestError] = useState<string | null>(null)
+  const { notices, notify, follow, dismiss } = useOperationNotices()
 
   // Delete state
   const [showDeleteModal, setShowDeleteModal] = useState(false)
@@ -127,11 +140,14 @@ export function TablesContent() {
     setDeleteError(null)
     setSelectedExistingTable('')
     setError(null)
+    setShowIngestModal(false)
+    setIngestError(null)
   }, [graphId])
 
   // Load tables
   const fetchTables = useCallback(async () => {
-    if (!graphId) return
+    // A callback from the graph just left must not touch the new one's state.
+    if (!graphId || loadedGraphIdRef.current !== graphId) return
 
     try {
       setLoading(true)
@@ -287,6 +303,9 @@ export function TablesContent() {
         body: { sql: sqlQuery },
       })
 
+      // Rows from the graph just left must not show under the new one's name.
+      if (loadedGraphIdRef.current !== graphId) return
+
       const executionTime = Date.now() - startTime
 
       if (response.data) {
@@ -301,10 +320,11 @@ export function TablesContent() {
         setError('Query failed: ' + JSON.stringify(response.error))
       }
     } catch (err) {
+      if (loadedGraphIdRef.current !== graphId) return
       console.error('Query execution failed:', err)
       setError('Failed to execute query')
     } finally {
-      setLoading(false)
+      if (loadedGraphIdRef.current === graphId) setLoading(false)
     }
   }
 
@@ -353,7 +373,7 @@ export function TablesContent() {
       }
 
       // Step 3: Ingest the uploaded file (content op — file_id in the body)
-      unwrapSdk(
+      const ingestEnvelope = unwrapSdk(
         await SDK.ingestFile({
           path: { graph_id: graphId },
           body: {
@@ -362,7 +382,28 @@ export function TablesContent() {
         })
       )
 
-      // Success - refresh tables
+      // The file is stored either way; whether its rows reached the table is
+      // in the result. Closing without saying so would leave them out of every
+      // query and ingestion unnoticed.
+      const ingested = ingestEnvelope?.result as
+        | { staged?: boolean; duckdb_status?: string; operation_id?: string }
+        | null
+        | undefined
+      const staged =
+        ingested?.staged === true || ingested?.duckdb_status === 'staged'
+      if (!staged && ingested?.operation_id) {
+        void follow(ingested.operation_id, {
+          label: `Loading ${uploadFile.name} into ${finalTableName} on ${graphLabel}`,
+          onCompleted: () => fetchTables(),
+        })
+      } else if (!staged) {
+        notify({
+          id: fileId,
+          outcome: 'failed',
+          message: `${uploadFile.name} was stored on ${graphLabel}, but its rows could not be loaded into ${finalTableName}. Queries and ingestion will leave them out. Check that its columns match the table, then delete the file and upload it again.`,
+        })
+      }
+
       await fetchTables()
       setShowUploadModal(false)
       setUploadFile(null)
@@ -386,24 +427,31 @@ export function TablesContent() {
 
     try {
       setIngesting(true)
-      setError(null)
+      setIngestError(null)
 
-      const response = await SDK.materialize({
-        path: { graph_id: graphId },
-        body: {
-          rebuild: ingestOptions.rebuild,
-          ...(isEntityGraph && { source: 'extensions' }),
-        },
+      const envelope = unwrapSdk(
+        await SDK.materialize({
+          path: { graph_id: graphId },
+          body: {
+            rebuild: ingestOptions.rebuild,
+            ...(isEntityGraph && { source: 'extensions' }),
+          },
+        })
+      )
+
+      setShowIngestModal(false)
+      void follow(envelope.operationId, {
+        label: isEntityGraph
+          ? `Sync to ${graphLabel}`
+          : `Ingestion into ${graphLabel}`,
       })
-
-      if (response.data) {
-        setShowIngestModal(false)
-      } else if (response.error) {
-        setError('Ingest failed: ' + JSON.stringify(response.error))
-      }
     } catch (err) {
       console.error('Ingest failed:', err)
-      setError('Failed to start ingestion')
+      setIngestError(
+        isApiError(err) && err.detail
+          ? `Could not start: ${err.detail}`
+          : 'Failed to start ingestion'
+      )
     } finally {
       setIngesting(false)
     }
@@ -519,6 +567,22 @@ export function TablesContent() {
         },
       ]
 
+  const openIngestModal = () => {
+    setIngestError(null)
+    setShowIngestModal(true)
+  }
+
+  const operationNotices = notices.map(({ id, outcome, message }) => (
+    <Alert
+      key={id}
+      color={NOTICE_COLORS[outcome]}
+      icon={HiInformationCircle}
+      onDismiss={outcome === 'running' ? undefined : () => dismiss(id)}
+    >
+      {message}
+    </Alert>
+  ))
+
   if (!graphId) {
     return (
       <PageLayout className="space-y-0">
@@ -544,7 +608,7 @@ export function TablesContent() {
             </>
           }
           actions={
-            <Button color="green" onClick={() => setShowIngestModal(true)}>
+            <Button color="green" onClick={openIngestModal}>
               <HiChip className="mr-2 h-4 w-4" />
               Sync to Graph
             </Button>
@@ -556,6 +620,7 @@ export function TablesContent() {
             {error}
           </Alert>
         )}
+        {operationNotices}
 
         {/* Sample Queries */}
         <div className="flex flex-wrap gap-2">
@@ -691,6 +756,11 @@ export function TablesContent() {
             <ModalHeader>Sync Extensions to Graph</ModalHeader>
             <ModalBody>
               <div className="space-y-4">
+                {ingestError && (
+                  <Alert color="failure" icon={HiInformationCircle}>
+                    {ingestError}
+                  </Alert>
+                )}
                 <Alert color="info" icon={HiInformationCircle}>
                   This will sync data from the extensions database into the
                   graph. The operation runs in the background.
@@ -719,8 +789,8 @@ export function TablesContent() {
                 <div className="bg-primary-50 dark:bg-primary-900/20 rounded-lg p-3">
                   <p className="text-primary-800 dark:text-primary-200 text-xs">
                     <strong>Note:</strong> Sync may take several minutes
-                    depending on data volume. You'll be notified when the
-                    operation completes.
+                    depending on data volume. This page shows the outcome while
+                    it stays open.
                   </p>
                 </div>
               </div>
@@ -760,7 +830,7 @@ export function TablesContent() {
         actions={
           <Button
             color="green"
-            onClick={() => setShowIngestModal(true)}
+            onClick={openIngestModal}
             disabled={tables.length === 0}
           >
             <HiChip className="mr-2 h-4 w-4" />
@@ -774,6 +844,7 @@ export function TablesContent() {
           {error}
         </Alert>
       )}
+      {operationNotices}
 
       {/* Overview Metrics */}
       <div className="grid grid-cols-2 gap-3 sm:gap-4 md:gap-6 lg:grid-cols-4">
@@ -1521,6 +1592,11 @@ export function TablesContent() {
           </ModalHeader>
           <ModalBody>
             <div className="space-y-4">
+              {ingestError && (
+                <Alert color="failure" icon={HiInformationCircle}>
+                  {ingestError}
+                </Alert>
+              )}
               <Alert color="info" icon={HiInformationCircle}>
                 {isEntityGraph
                   ? 'This will sync data from the extensions database into the graph. The operation runs in the background.'
@@ -1550,8 +1626,8 @@ export function TablesContent() {
               <div className="bg-primary-50 dark:bg-primary-900/20 rounded-lg p-3">
                 <p className="text-primary-800 dark:text-primary-200 text-xs">
                   <strong>Note:</strong> {isEntityGraph ? 'Sync' : 'Ingestion'}{' '}
-                  may take several minutes depending on data volume. You'll be
-                  notified when the operation completes.
+                  may take several minutes depending on data volume. This page
+                  shows the outcome while it stays open.
                 </p>
               </div>
             </div>

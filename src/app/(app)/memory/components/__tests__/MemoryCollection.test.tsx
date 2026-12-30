@@ -308,4 +308,76 @@ describe('MemoryCollection', () => {
     fireEvent.click(screen.getByText('delete-2'))
     expect(onDelete).toHaveBeenCalledWith(expect.objectContaining({ id: '2' }))
   })
+
+  test('re-reads recalled memories after an edit or a forget', async () => {
+    const hit = (id: string) => ({
+      document_id: id,
+      score: 0.9,
+      snippet: 'x',
+      source_type: 'memory',
+    })
+    mockRecall.mockResolvedValue({
+      data: { total: 3, hits: [hit('1'), hit('98'), hit('99')] },
+      error: undefined,
+    } as any)
+    mockGetMemory.mockImplementation((({ path }: any) =>
+      Promise.resolve({ data: memory(path.memory_id) })) as any)
+    const props = {
+      graphId: 'kg_test',
+      onLoaded: vi.fn(),
+      onEdit: vi.fn(),
+      onDelete: vi.fn(),
+    }
+    const { rerender } = render(<MemoryCollection {...props} refreshKey={0} />)
+    await screen.findByTestId('card-1')
+    fireEvent.change(screen.getByPlaceholderText('Search your memories...'), {
+      target: { value: 'invoices' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Recall' }))
+    await screen.findByTestId('card-99')
+
+    // 98 is edited, 99 is forgotten, and 1 cannot be read this time.
+    mockGetMemory.mockImplementation((({ path }: any) =>
+      Promise.resolve(
+        path.memory_id === '98'
+          ? { data: memory('98', { text: 'Edited text' }) }
+          : {
+              data: undefined,
+              error: {},
+              response: { status: path.memory_id === '99' ? 404 : 500 },
+            }
+      )) as any)
+    rerender(<MemoryCollection {...props} refreshKey={1} />)
+
+    expect(await screen.findByText('Edited text')).toBeInTheDocument()
+    await waitFor(() => expect(screen.queryByTestId('card-99')).toBeNull())
+    expect(screen.getByTestId('card-1')).toBeInTheDocument()
+    expect(screen.getByText(/2 results for "invoices"/)).toBeInTheDocument()
+  })
+
+  test('a recall during a list refresh does not copy the old records', async () => {
+    const props = {
+      graphId: 'kg_test',
+      onLoaded: vi.fn(),
+      onEdit: vi.fn(),
+      onDelete: vi.fn(),
+    }
+    const { rerender } = render(<MemoryCollection {...props} refreshKey={0} />)
+    await screen.findByTestId('card-1')
+
+    mockList.mockReturnValue(new Promise(() => {}) as any)
+    rerender(<MemoryCollection {...props} refreshKey={1} />)
+    mockRecall.mockResolvedValue({
+      data: { total: 1, hits: [{ document_id: '1', score: 0.9 }] },
+      error: undefined,
+    } as any)
+    mockGetMemory.mockResolvedValue({
+      data: memory('1', { text: 'Edited text' }),
+    } as any)
+    fireEvent.change(screen.getByPlaceholderText('Search your memories...'), {
+      target: { value: 'invoices' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Recall' }))
+    expect(await screen.findByText('Edited text')).toBeInTheDocument()
+  })
 })

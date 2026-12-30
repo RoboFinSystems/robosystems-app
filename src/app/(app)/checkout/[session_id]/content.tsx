@@ -3,8 +3,10 @@
 import * as SDK from '@robosystems/client'
 import {
   PageLayout,
+  SupportModal,
   useApiError,
   useGraphContext,
+  useOrg,
   useToast,
 } from '@robosystems/core'
 import { Alert, Button, Card, Progress, Spinner } from '@robosystems/core/ui'
@@ -25,7 +27,8 @@ type CheckoutStatus =
   | 'pending_payment'
   | 'provisioning'
   | 'active'
-  | 'failed'
+  | 'payment_failed'
+  | 'setup_failed'
   | 'canceled'
   | 'unknown'
 
@@ -48,12 +51,14 @@ const MAX_POLL_MS = 10 * 60 * 1000
 const PAYMENT_FAILED_STATUSES = new Set(['unpaid', 'past_due'])
 
 function toCheckoutStatus(raw: string): CheckoutStatus {
-  if (PAYMENT_FAILED_STATUSES.has(raw)) return 'failed'
+  if (PAYMENT_FAILED_STATUSES.has(raw)) return 'payment_failed'
+  // `failed` is set only on an order whose checkout completed (paid, or a free
+  // trial) and whose setup then stalled, never on a refused payment.
+  if (raw === 'failed') return 'setup_failed'
   switch (raw) {
     case 'pending_payment':
     case 'provisioning':
     case 'active':
-    case 'failed':
     case 'canceled':
       return raw
     default:
@@ -69,6 +74,8 @@ export function CheckoutContent({ sessionId }: CheckoutContentProps) {
   const { handleApiError } = useApiError()
   const { showError, showSuccess, ToastContainer } = useToast()
   const { refreshGraphs } = useGraphContext()
+  const { currentOrg } = useOrg()
+  const [supportOpen, setSupportOpen] = useState(false)
   const [status, setStatus] = useState<CheckoutStatus>('pending_payment')
   const [, setSubscriptionId] = useState<string | null>(null)
   const [resourceId, setResourceId] = useState<string | null>(null)
@@ -126,7 +133,8 @@ export function CheckoutContent({ sessionId }: CheckoutContentProps) {
 
         if (
           checkoutStatus === 'active' ||
-          checkoutStatus === 'failed' ||
+          checkoutStatus === 'payment_failed' ||
+          checkoutStatus === 'setup_failed' ||
           checkoutStatus === 'canceled'
         ) {
           stopPolling()
@@ -168,7 +176,7 @@ export function CheckoutContent({ sessionId }: CheckoutContentProps) {
                 window.location.href = '/dashboard'
               }, 2000)
             }
-          } else if (checkoutStatus === 'failed') {
+          } else if (checkoutStatus === 'payment_failed') {
             showError('Payment processing failed. Please try again.')
           }
         }
@@ -218,8 +226,10 @@ export function CheckoutContent({ sessionId }: CheckoutContentProps) {
         return 'Payment confirmed! Setting up your resources...'
       case 'active':
         return 'All done! Your subscription is active.'
-      case 'failed':
+      case 'payment_failed':
         return 'Payment processing failed.'
+      case 'setup_failed':
+        return 'Your order was received, but setup did not finish.'
       case 'canceled':
         return 'Payment was canceled.'
       default:
@@ -244,7 +254,8 @@ export function CheckoutContent({ sessionId }: CheckoutContentProps) {
     switch (status) {
       case 'active':
         return <HiCheckCircle className="h-16 w-16 text-green-500" />
-      case 'failed':
+      case 'payment_failed':
+      case 'setup_failed':
       case 'canceled':
         return <HiXCircle className="h-16 w-16 text-red-500" />
       case 'provisioning':
@@ -277,6 +288,16 @@ export function CheckoutContent({ sessionId }: CheckoutContentProps) {
   return (
     <PageLayout>
       <ToastContainer />
+      <SupportModal
+        isOpen={supportOpen}
+        onClose={() => setSupportOpen(false)}
+        metadata={{
+          graphId: resourceId ?? undefined,
+          orgId: currentOrg?.id,
+          orgName: currentOrg?.name,
+          orgType: currentOrg?.org_type,
+        }}
+      />
 
       <div className="mx-auto max-w-2xl">
         <Card>
@@ -296,7 +317,8 @@ export function CheckoutContent({ sessionId }: CheckoutContentProps) {
             </div>
 
             {status !== 'active' &&
-              status !== 'failed' &&
+              status !== 'payment_failed' &&
+              status !== 'setup_failed' &&
               status !== 'canceled' &&
               !pollingStopped && (
                 <div className="space-y-2">
@@ -329,7 +351,14 @@ export function CheckoutContent({ sessionId }: CheckoutContentProps) {
               </Alert>
             )}
 
-            {error && (
+            {status === 'setup_failed' && (
+              <Alert color="warning" icon={HiExclamationCircle}>
+                Please do not order again. Our team has been alerted; contact
+                support and we will sort it out with you.
+              </Alert>
+            )}
+
+            {error && status !== 'setup_failed' && (
               <Alert color="failure" icon={HiExclamationCircle}>
                 <span className="font-medium">Error:</span> {error}
               </Alert>
@@ -365,7 +394,17 @@ export function CheckoutContent({ sessionId }: CheckoutContentProps) {
               </Button>
             )}
 
-            {(status === 'failed' || status === 'canceled') && (
+            {status === 'setup_failed' && (
+              <Button
+                color="blue"
+                onClick={() => setSupportOpen(true)}
+                className="w-full"
+              >
+                Contact Support
+              </Button>
+            )}
+
+            {(status === 'payment_failed' || status === 'canceled') && (
               <div className="flex gap-3">
                 <Button color="blue" onClick={handleRetry} className="flex-1">
                   <HiRefresh className="mr-2 h-5 w-5" />
