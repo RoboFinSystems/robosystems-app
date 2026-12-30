@@ -53,8 +53,6 @@ interface StorageItem {
 /** One way of querying the graph, from `/limits`. */
 interface SurfaceLimits {
   requests_per_minute: number
-  /** Whether the budget is shared by the whole graph or belongs to the user. */
-  counted_per: 'graph' | 'user'
   max_rows: number
   timeout_seconds: number
 }
@@ -79,8 +77,6 @@ interface GraphLimits {
   }
   rate_limits: {
     requests_per_minute: number
-    requests_per_hour: number
-    burst_capacity: number
   }
   /** Absent from an API older than the field; `sql` is null on a repository. */
   query_surfaces?: {
@@ -568,7 +564,6 @@ export function UsageContent() {
       label: 'Cypher',
       limits: {
         requests_per_minute: rate_limits.requests_per_minute,
-        counted_per: isRepository ? 'user' : 'graph',
         max_rows: queries.max_rows_per_query,
         timeout_seconds: queries.max_timeout_seconds,
       },
