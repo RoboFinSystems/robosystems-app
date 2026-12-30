@@ -1,7 +1,11 @@
 'use client'
 
 import { GuideLink } from '@/components/docs/GuideLink'
-import type { GraphInfo } from '@robosystems/client'
+import type {
+  GraphInfo,
+  QuerySurfaceLimits,
+  SurfaceLimits,
+} from '@robosystems/client'
 import {
   getCreditSummary,
   getDatabaseHealth,
@@ -23,7 +27,6 @@ import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import {
   HiChartBar,
-  HiClock,
   HiCurrencyDollar,
   HiExclamationCircle,
   HiRefresh,
@@ -71,9 +74,9 @@ interface GraphLimits {
   }
   rate_limits: {
     requests_per_minute: number
-    requests_per_hour: number
-    burst_capacity: number
   }
+  /** Absent from an API older than the field; `sql` is null on a repository. */
+  query_surfaces?: QuerySurfaceLimits | null
   credits?: {
     current_balance: number
     monthly_ai_credits: number
@@ -538,6 +541,30 @@ export function UsageContent() {
     .filter((item) => item.type === 'transient')
     .reduce((sum, item) => sum + item.bytes, 0)
   const storage = data.graphLimits?.storage
+
+  const surfaces = data.graphLimits?.query_surfaces
+  const surfaceRows: {
+    label: string
+    limits: Omit<SurfaceLimits, 'counted_per'>
+  }[] = []
+  if (surfaces) {
+    surfaceRows.push(
+      { label: 'Cypher', limits: surfaces.cypher },
+      { label: 'MCP', limits: surfaces.mcp }
+    )
+    if (surfaces.sql) surfaceRows.push({ label: 'SQL', limits: surfaces.sql })
+  } else if (data.graphLimits) {
+    // An API without the field reports only the Cypher limits.
+    const { queries, rate_limits } = data.graphLimits
+    surfaceRows.push({
+      label: 'Cypher',
+      limits: {
+        requests_per_minute: rate_limits.requests_per_minute,
+        max_rows: queries.max_rows_per_query,
+        timeout_seconds: queries.max_timeout_seconds,
+      },
+    })
+  }
   const durableUsageGb = storage
     ? Math.max(storage.current_usage_gb - transientBytes / 1024 ** 3, 0)
     : 0
@@ -889,72 +916,77 @@ export function UsageContent() {
             {isRepository ? 'Repository' : 'Graph'} Limits & Quotas
           </h3>
           <div
-            className={`grid grid-cols-1 gap-6 ${isRepository ? 'md:grid-cols-2' : 'md:grid-cols-2 lg:grid-cols-3'}`}
+            className={`grid grid-cols-1 gap-6 ${isRepository ? '' : 'lg:grid-cols-3'}`}
           >
-            {/* Query Limits */}
-            <div className="rounded-lg bg-gray-50 p-4 dark:bg-zinc-800">
+            {/* Query Limits, one row per way of querying */}
+            <div
+              className={`rounded-lg bg-gray-50 p-4 dark:bg-zinc-800 ${isRepository ? '' : 'lg:col-span-2'}`}
+            >
               <div className="mb-3 flex items-center gap-2">
                 <HiServer className="text-secondary-600 dark:text-secondary-400 h-5 w-5" />
                 <h4 className="font-medium text-gray-900 dark:text-white">
                   Query Limits
                 </h4>
               </div>
-              <div className="space-y-2 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-gray-600 dark:text-gray-400">
-                    Max Rows
-                  </span>
-                  <span className="font-medium text-gray-900 dark:text-white">
-                    {formatNumber(data.graphLimits.queries.max_rows_per_query)}
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-600 dark:text-gray-400">
-                    Timeout
-                  </span>
-                  <span className="font-medium text-gray-900 dark:text-white">
-                    {data.graphLimits.queries.max_timeout_seconds}s
-                  </span>
-                </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="align-bottom text-gray-600 dark:text-gray-400">
+                      <th scope="col" className="pb-2 text-left font-normal">
+                        <span className="sr-only">Query method</span>
+                      </th>
+                      <th
+                        scope="col"
+                        className="pb-2 pl-4 text-right font-normal"
+                      >
+                        Requests / min
+                      </th>
+                      <th
+                        scope="col"
+                        className="pb-2 pl-4 text-right font-normal"
+                      >
+                        Max Rows
+                      </th>
+                      <th
+                        scope="col"
+                        className="pb-2 pl-4 text-right font-normal"
+                      >
+                        Timeout
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {surfaceRows.map(({ label, limits }) => (
+                      <tr key={label}>
+                        <th
+                          scope="row"
+                          className="py-1 text-left font-normal text-gray-600 dark:text-gray-400"
+                        >
+                          {label}
+                        </th>
+                        <td className="py-1 pl-4 text-right font-medium text-gray-900 dark:text-white">
+                          {formatNumber(limits.requests_per_minute)}
+                        </td>
+                        <td className="py-1 pl-4 text-right font-medium text-gray-900 dark:text-white">
+                          {formatNumber(limits.max_rows)}
+                        </td>
+                        <td className="py-1 pl-4 text-right font-medium text-gray-900 dark:text-white">
+                          {limits.timeout_seconds}s
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
-            </div>
-
-            {/* Rate Limits */}
-            <div className="rounded-lg bg-gray-50 p-4 dark:bg-zinc-800">
-              <div className="mb-3 flex items-center gap-2">
-                <HiClock className="text-primary-600 dark:text-primary-400 h-5 w-5" />
-                <h4 className="font-medium text-gray-900 dark:text-white">
-                  Rate Limits
-                </h4>
-              </div>
-              <div className="space-y-2 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-gray-600 dark:text-gray-400">
-                    Per Minute
-                  </span>
-                  <span className="font-medium text-gray-900 dark:text-white">
-                    {data.graphLimits.rate_limits.requests_per_minute}
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-600 dark:text-gray-400">
-                    Per Hour
-                  </span>
-                  <span className="font-medium text-gray-900 dark:text-white">
-                    {formatNumber(
-                      data.graphLimits.rate_limits.requests_per_hour
-                    )}
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-600 dark:text-gray-400">
-                    Burst
-                  </span>
-                  <span className="font-medium text-gray-900 dark:text-white">
-                    {data.graphLimits.rate_limits.burst_capacity}
-                  </span>
-                </div>
-              </div>
+              {surfaces && (
+                <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">
+                  {isRepository
+                    ? 'Requests are counted per user, and your plan’s own limits also apply.'
+                    : 'Cypher and MCP requests are shared by everyone on the graph; SQL requests are counted per user.'}{' '}
+                  The MCP budget covers every tool; its rows and timeout apply
+                  to Cypher run through MCP.
+                </p>
+              )}
             </div>
 
             {/* Tier Information - only show for user graphs, not shared repositories */}
@@ -969,18 +1001,18 @@ export function UsageContent() {
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
                     <span className="text-gray-600 dark:text-gray-400">
-                      Tier
-                    </span>
-                    <Badge color="purple">
-                      {formatTierName(data.graphLimits.subscription_tier)}
-                    </Badge>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-600 dark:text-gray-400">
                       Engine
                     </span>
                     <Badge color="gray">
                       {formatEngineName(data.graphLimits.graph_tier)}
+                    </Badge>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-600 dark:text-gray-400">
+                      Tier
+                    </span>
+                    <Badge color="purple">
+                      {formatTierName(data.graphLimits.subscription_tier)}
                     </Badge>
                   </div>
                   <div className="flex justify-between">
