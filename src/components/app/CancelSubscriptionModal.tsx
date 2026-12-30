@@ -75,7 +75,9 @@ export default function CancelSubscriptionModal({
   // The server defers a graph's teardown, and credits unused time, only for
   // an active subscription; any other is deleted now or not at all.
   const paidPeriod = status === 'active'
-  const periodEndAllowed = !isGraph || paidPeriod
+  // An unpaid repository seat has already lost its access, so there is no
+  // period left to keep it for.
+  const periodEndAllowed = isGraph ? paidPeriod : status !== 'unpaid'
   const defaultMode: CancelMode = periodEndAllowed ? 'period_end' : 'immediate'
   const [mode, setMode] = useState<CancelMode>(defaultMode)
   const [confirmText, setConfirmText] = useState('')
@@ -108,7 +110,9 @@ export default function CancelSubscriptionModal({
     ? !paidPeriod
       ? `Subscription is canceled immediately. The graph database is torn down within ~10 minutes — data cannot be recovered without a backup. Nothing is credited: ${paymentFailed ? 'the current period was not paid' : 'only an active subscription has a paid period to credit'}.`
       : 'Subscription is canceled immediately. The graph database is torn down within ~10 minutes — data cannot be recovered without a backup. The unused part of this billing period is credited, not refunded: to your organization’s account balance on a card-billed plan, or on this period’s invoice on an invoiced plan.'
-    : 'Subscription is canceled immediately. Access to the repository ends now; remaining paid time is forfeited.'
+    : periodEndAllowed
+      ? 'Subscription is canceled immediately. Access to the repository ends now; remaining paid time is forfeited.'
+      : 'Subscription is canceled immediately. Access already ended when the payment failed.'
 
   return (
     <Modal show={show} onClose={handleClose} size="lg">
