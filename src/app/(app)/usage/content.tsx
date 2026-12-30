@@ -978,15 +978,6 @@ export function UsageContent() {
                   </tbody>
                 </table>
               </div>
-              {surfaces && (
-                <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">
-                  {isRepository
-                    ? 'Requests are counted per user, and your plan’s own limits also apply.'
-                    : 'Cypher and MCP requests are shared by everyone on the graph; SQL requests are counted per user.'}{' '}
-                  The MCP budget covers every tool; its rows and timeout apply
-                  to Cypher run through MCP.
-                </p>
-              )}
             </div>
 
             {/* Tier Information - only show for user graphs, not shared repositories */}
@@ -1014,14 +1005,6 @@ export function UsageContent() {
                     <Badge color="purple">
                       {formatTierName(data.graphLimits.subscription_tier)}
                     </Badge>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-600 dark:text-gray-400">
-                      Access
-                    </span>
-                    <span className="font-medium text-gray-900 dark:text-white">
-                      Full
-                    </span>
                   </div>
                 </div>
               </div>

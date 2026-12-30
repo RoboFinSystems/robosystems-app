@@ -96,16 +96,14 @@ describe('Usage query limits', () => {
       ['MCP', '30', '1,000', '30s'],
       ['SQL', '30', '10,000', '30s'],
     ])
-    expect(screen.getByText(/shared by everyone on the graph/)).toBeVisible()
   })
 
-  test('leaves SQL out on a repository, where requests are per user', async () => {
+  test('leaves SQL out on a repository', async () => {
     const rows = await renderRows(
       { ...limits, query_surfaces: { ...surfaces, sql: null } },
       true
     )
     expect(rows.map(([label]) => label)).toEqual(['Cypher', 'MCP'])
-    expect(screen.getByText(/counted per user/)).toBeVisible()
     expect(screen.queryByText('Subscription')).toBeNull()
   })
 
