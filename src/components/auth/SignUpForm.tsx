@@ -244,6 +244,9 @@ export function SignUpForm({
         : redirectTo
     } catch (error: unknown) {
       const err = error as { message?: string }
+      // A token verifies once, so any refusal may have spent it. The widget
+      // redraws after the attempt and brings a new one.
+      setCaptchaToken(null)
       // Check if it's a CAPTCHA-related error
       if (
         err?.message?.includes('CAPTCHA') ||
@@ -252,8 +255,6 @@ export function SignUpForm({
         setError(
           err.message || 'CAPTCHA verification failed. Please try again.'
         )
-        // Reset CAPTCHA on failure
-        setCaptchaToken(null)
       } else {
         setError(err?.message || 'Registration failed. Please try again.')
       }
