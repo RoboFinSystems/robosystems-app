@@ -1,5 +1,5 @@
 import { getAuthProviders, registerUser } from '@robosystems/client'
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { SignUpForm } from '../SignUpForm'
 
@@ -154,6 +154,72 @@ describe('SignUpForm (login home fork)', () => {
       ).toBeInTheDocument()
     })
     expect(screen.queryByPlaceholderText('Full name')).not.toBeInTheDocument()
+  })
+})
+
+describe('SignUpForm CAPTCHA', () => {
+  const renderWidget = vi.fn()
+  const script = document.createElement('script')
+
+  // Cloudflare calls back with a token some time after each draw.
+  const solveLatest = (token: string) =>
+    act(() => renderWidget.mock.lastCall?.[1].callback(token))
+
+  beforeEach(() => {
+    vi.clearAllMocks()
+    sessionStorage.clear()
+    mockedGetAuthProviders.mockRejectedValue(new Error('no network'))
+    fakeLocation('')
+    // The widget skips loading the script when its tag is already there.
+    script.setAttribute(
+      'src',
+      'https://challenges.cloudflare.com/turnstile/v0/api.js'
+    )
+    script.type = 'text/plain'
+    document.head.appendChild(script)
+    renderWidget.mockReturnValue('widget-1')
+    window.turnstile = {
+      render: renderWidget,
+      reset: vi.fn(),
+      remove: vi.fn(),
+      getResponse: vi.fn(),
+    }
+  })
+
+  afterEach(() => {
+    script.remove()
+    delete window.turnstile
+    ;(window as { location: unknown }).location = originalLocation
+  })
+
+  it('never resends a used token after a refused registration', async () => {
+    mockedRegisterUser.mockRejectedValue(new Error('Email already registered'))
+    render(
+      <SignUpForm apiUrl="http://localhost:8000" turnstileSiteKey="site-key" />
+    )
+    await waitFor(() => expect(renderWidget).toHaveBeenCalledTimes(1))
+    solveLatest('token-1')
+    fillAndSubmit()
+    await screen.findByText(/Email already registered/)
+    expect(mockedRegisterUser).toHaveBeenCalledTimes(1)
+
+    // Before the redrawn widget is solved, there is no token to send.
+    const submit = screen.getByRole('button', { name: 'Create account' })
+    expect(submit).toBeDisabled()
+    fireEvent.click(submit)
+    expect(mockedRegisterUser).toHaveBeenCalledTimes(1)
+
+    await waitFor(() => expect(renderWidget).toHaveBeenCalledTimes(2))
+    solveLatest('token-2')
+    expect(submit).toBeEnabled()
+    fireEvent.click(submit)
+    await waitFor(() => expect(mockedRegisterUser).toHaveBeenCalledTimes(2))
+    expect(JSON.stringify(mockedRegisterUser.mock.calls[0])).toContain(
+      'token-1'
+    )
+    const second = JSON.stringify(mockedRegisterUser.mock.calls[1])
+    expect(second).toContain('token-2')
+    expect(second).not.toContain('token-1')
   })
 })
 
