@@ -131,6 +131,16 @@ describe('BackupManagementContent', () => {
     )
   })
 
+  it('asks for a download link without naming a lifetime', async () => {
+    vi.mocked(getBackupDownloadUrl).mockResolvedValue(sdkError(429, 'refused'))
+    render(<BackupManagementContent />)
+    fireEvent.click(await screen.findByRole('button', { name: /Download/ }))
+    await waitFor(() => expect(getBackupDownloadUrl).toHaveBeenCalled())
+    expect(vi.mocked(getBackupDownloadUrl).mock.calls[0][0]).not.toHaveProperty(
+      'query'
+    )
+  })
+
   it('shows the quota detail when a download is refused', async () => {
     vi.mocked(getBackupDownloadUrl).mockResolvedValue(
       sdkError(429, 'Daily download limit reached; resets at 00:00 UTC')

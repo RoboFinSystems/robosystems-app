@@ -324,7 +324,8 @@ export default function BackupManagementContent() {
             graph_id: backup.graph_id,
             backup_id: backup.backup_id,
           },
-          query: { expires_in: 3600 },
+          // No lifetime asked for: the API issues its own, and the link is
+          // opened at once.
         })
       )
 
