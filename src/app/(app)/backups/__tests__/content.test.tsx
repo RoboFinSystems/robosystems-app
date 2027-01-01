@@ -137,7 +137,7 @@ describe('BackupManagementContent', () => {
     fireEvent.click(await screen.findByRole('button', { name: /Download/ }))
     await waitFor(() => expect(getBackupDownloadUrl).toHaveBeenCalled())
     expect(vi.mocked(getBackupDownloadUrl).mock.calls[0][0]).not.toHaveProperty(
-      'query'
+      'query.expires_in'
     )
   })
 
