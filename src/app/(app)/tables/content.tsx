@@ -465,27 +465,42 @@ export function TablesContent() {
       setDeleting(true)
       setDeleteError(null)
 
-      const response = await SDK.deleteFile({
-        path: { graph_id: graphId },
-        body: { file_id: fileToDelete.file_id },
-      })
+      const file = fileToDelete
+      const table = selectedTable
+      const envelope = unwrapSdk(
+        await SDK.deleteFile({
+          path: { graph_id: graphId },
+          body: { file_id: file.file_id },
+        })
+      )
 
-      if (
-        response.data ||
-        (response.error && (response.error as any).status === 200)
-      ) {
-        setShowDeleteModal(false)
-        setFileToDelete(null)
-
-        // Refresh tables and files
+      // A large table is rebuilt without the file in the background; the file
+      // is gone only when that finishes, and a failure leaves it in place.
+      const deleted = envelope?.result as
+        { status?: string; operation_id?: string | null } | null | undefined
+      const refresh = async () => {
         await fetchTables()
-        await fetchTableFiles(selectedTable)
-      } else if (response.error) {
-        setDeleteError('Delete failed: ' + JSON.stringify(response.error))
+        await fetchTableFiles(table)
       }
+      if (deleted?.status === 'deleting' && deleted.operation_id) {
+        void follow(deleted.operation_id, {
+          label: `Removing ${file.file_name} from ${table.tableName} on ${graphLabel}`,
+          onCompleted: () => void refresh(),
+        })
+      }
+
+      setShowDeleteModal(false)
+      setFileToDelete(null)
+      await refresh()
     } catch (err) {
       console.error('Delete failed:', err)
-      setDeleteError('Failed to delete file')
+      // The API's reason when it gave one: the file is still loading, its
+      // rows could not be taken out of staging, it is already being deleted.
+      setDeleteError(
+        isApiError(err) && err.detail
+          ? `Delete failed: ${err.detail}`
+          : 'Failed to delete file'
+      )
     } finally {
       setDeleting(false)
     }
@@ -1668,8 +1683,8 @@ export function TablesContent() {
           <div className="rounded-lg bg-red-50 p-3 dark:bg-red-900/30">
             <p className="text-sm text-red-800 dark:text-red-300">
               <strong>⚠️ Warning:</strong> This action cannot be undone. The
-              file and its data will be permanently removed from the staging
-              table.
+              file is removed and its rows leave the staging table. The graph
+              keeps them until it is rebuilt.
             </p>
           </div>
 
