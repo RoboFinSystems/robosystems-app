@@ -1,7 +1,14 @@
 import { sdkError, sdkOk } from '@/test-utils/sdk'
 import * as RoboClient from '@robosystems/client'
 import { useGraphContext } from '@robosystems/core'
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { TablesContent } from '../content'
 
@@ -15,8 +22,13 @@ vi.mock('@robosystems/core', () => ({
     </div>
   ),
   EmptyState: ({ title }: any) => <div data-testid="empty-state">{title}</div>,
-  ConfirmModal: ({ show, children }: any) =>
-    show ? <div data-testid="confirm-modal">{children}</div> : null,
+  ConfirmModal: ({ show, children, onConfirm, confirmLabel }: any) =>
+    show ? (
+      <div data-testid="confirm-modal">
+        {children}
+        <button onClick={onConfirm}>Confirm {confirmLabel}</button>
+      </div>
+    ) : null,
 }))
 
 vi.mock('@robosystems/client', () => ({
@@ -403,6 +415,86 @@ describe('background work on the tables page', () => {
     expect(monitorOperation).toHaveBeenCalledWith({ operationId: OPERATION })
     expect(
       await screen.findByText(/Loading q2\.parquet .* failed: Column type/)
+    ).toBeInTheDocument()
+  })
+
+  async function deleteTheFile() {
+    mockListFiles.mockResolvedValue(
+      sdkOk({
+        files: [
+          {
+            file_id: 'gf_1',
+            file_name: 'q1.parquet',
+            row_count: 2,
+            size_bytes: 10,
+            upload_status: 'uploaded',
+            created_at: '2026-12-01T00:00:00Z',
+          },
+        ],
+      })
+    )
+    render(<TablesContent />)
+    const row = (await screen.findByText('q1.parquet')).closest('tr')!
+    fireEvent.click(within(row).getByRole('button'))
+    fireEvent.click(screen.getByText('Confirm Delete File'))
+  }
+
+  test('a delete sends the file alone and closes on success', async () => {
+    vi.mocked(RoboClient.deleteFile).mockResolvedValue(
+      sdkOk({ result: { status: 'deleted', operation_id: null } })
+    )
+    await deleteTheFile()
+    await waitFor(() =>
+      expect(screen.queryByTestId('confirm-modal')).toBeNull()
+    )
+    expect(vi.mocked(RoboClient.deleteFile).mock.calls[0][0]).toMatchObject({
+      path: { graph_id: 'kg_a' },
+      body: { file_id: 'gf_1' },
+    })
+    expect(monitorOperation).not.toHaveBeenCalled()
+  })
+
+  test('follows a delete that rebuilds a large table in the background', async () => {
+    vi.mocked(RoboClient.deleteFile).mockResolvedValue(
+      sdkOk({ result: { status: 'deleting', operation_id: OPERATION } })
+    )
+    await deleteTheFile()
+    await waitFor(() =>
+      expect(monitorOperation).toHaveBeenCalledWith({ operationId: OPERATION })
+    )
+    expect(screen.queryByTestId('confirm-modal')).toBeNull()
+  })
+
+  test.each([
+    [
+      409,
+      'File gf_1 is still being loaded. Delete it once the load has finished.',
+    ],
+    [
+      503,
+      'The file was not deleted: its rows could not be removed from staging.',
+    ],
+  ])(
+    'keeps the dialog open and gives the reason on a %i',
+    async (status, detail) => {
+      vi.mocked(RoboClient.deleteFile).mockResolvedValue(
+        sdkError(status, detail)
+      )
+      await deleteTheFile()
+      expect(
+        await screen.findByText(`Delete failed: ${detail}`)
+      ).toBeInTheDocument()
+      expect(screen.getByTestId('confirm-modal')).toBeInTheDocument()
+    }
+  )
+
+  test('the dialog says the graph keeps the rows until a rebuild', async () => {
+    vi.mocked(RoboClient.deleteFile).mockReturnValue(
+      new Promise(() => {}) as never
+    )
+    await deleteTheFile()
+    expect(
+      screen.getByText(/The graph\s+keeps them until it is rebuilt/)
     ).toBeInTheDocument()
   })
 
